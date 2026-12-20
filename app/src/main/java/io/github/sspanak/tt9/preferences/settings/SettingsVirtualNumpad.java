@@ -27,8 +27,9 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 	public final static int NUMPAD_SHAPE_V = 1;
 	public final static int NUMPAD_SHAPE_LONG_SPACE = 2;
 
-	public static final String DEFAULT_LFN_KEY_ORDER = "1234";
-	public static final String DEFAULT_RFN_KEY_ORDER = "5678";
+	// fork: left = add word, voice, emoji, settings; right = backspace, predictive toggle, shift, enter
+	public static final String DEFAULT_LFN_KEY_ORDER = "2VE1";
+	public static final String DEFAULT_RFN_KEY_ORDER = "5T38";
 
 	public static final HashMap<Character, Integer> KEY_ORDER_MAP = new HashMap<>() {{
 		put('1', R.id.soft_key_wrapper_1);
@@ -127,7 +128,7 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 	}
 
 	public int getNumpadShape() {
-		return getStringifiedInt(DropDownNumpadShape.NAME, NUMPAD_SHAPE_SQUARE);
+		return getStringifiedInt(DropDownNumpadShape.NAME, NUMPAD_SHAPE_LONG_SPACE); // fork: ", [space] ." bottom row
 	}
 
 	public boolean isNumpadShapeLongSpace() { return getNumpadShape() == NUMPAD_SHAPE_LONG_SPACE; }

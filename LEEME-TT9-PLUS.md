@@ -19,6 +19,12 @@ Fork personal de [Traditional T9](https://github.com/sspanak/tt9) (licencia Apac
 3. **Se instala junto al TT9 original**
    La versión de depuración usa el paquete `io.github.sspanak.tt9.plus`, así que no choca con el TT9 de Play Store.
 
+4. **Teclado en pantalla parecido al de la captura de referencia** (valores por defecto; todo se puede cambiar en Ajustes)
+   - Columna derecha: borrar, cambio de modo predictivo/ABC (muestra el modo actual, como la tecla "T9"), mayúsculas e intro.
+   - Columna izquierda: añadir palabra, dictado por voz, emojis y ajustes (en la referencia están en la barra superior).
+   - Fila inferior con la forma "espacio largo": coma, espacio y punto.
+   - Diferencias que quedan: no hay columna de ¡ ¿ @ SYM ni barra de herramientas encima de las teclas.
+
 ## Resultados (simulación con el diccionario español de TT9)
 
 Palabras comunes con una tecla vecina mal pulsada:
