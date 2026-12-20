@@ -6,6 +6,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -34,3 +37,14 @@ jobs:
       with:
         name: TT9-Plus-apk
         path: app/build/outputs/apk/full/debug/*.apk
+
+    # Public direct link, no GitHub account needed:
+    # https://github.com/rbeenv/tt9-rbeenv/releases/latest/download/TT9-Plus.apk
+    - name: Publish release with the APK
+      if: github.ref == 'refs/heads/master'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        cp app/build/outputs/apk/full/debug/*.apk TT9-Plus.apk
+        TAG="build-${{ github.run_number }}"
+        gh release create "$TAG" TT9-Plus.apk --title "TT9 Plus $TAG" --notes "APK de TT9 Plus compilado desde ${{ github.sha }}." --latest
