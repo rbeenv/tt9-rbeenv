@@ -1,0 +1,37 @@
+# TT9 Plus
+
+Fork personal de [Traditional T9](https://github.com/sspanak/tt9) (licencia Apache 2.0) con un texto predictivo más parecido al de TouchPal.
+
+## Cambios respecto al original
+
+1. **Corrección de teclas equivocadas** (nuevo, activado por defecto)
+   Si pulsas sin querer una tecla vecina del teclado 3x4 (por ejemplo, el 5 en vez del 6), el teclado también busca las palabras que habrías escrito con la tecla correcta. Si una de ellas es mucho más común que lo que has tecleado literalmente, aparece antes.
+   - Solo cuenta una tecla equivocada por palabra y solo vecinas en horizontal o vertical (2↔3, 2↔5, 5↔4/6/8...).
+   - No toca las secuencias con puntuación (1) ni con espacio (0).
+   - Si nada encaja, las letras literales siguen disponibles al final de la lista para escribir palabras nuevas.
+   - La búsqueda se corta si sigues tecleando o si pasan 350 ms, así que no ralentiza la escritura.
+   - Se puede desactivar en Ajustes → Teclado → Lectura de mente → "Corrección de teclas equivocadas".
+   - Código: `db/words/FuzzyKeys.java` (lógica pura) y `WordStore.getFuzzy()` (consultas a la base de datos).
+
+2. **Predicción de la palabra siguiente y autocompletado activados por defecto**
+   TT9 ya tenía esta función ("Lectura de mente", con n-gramas de español), pero venía desactivada.
+
+3. **Se instala junto al TT9 original**
+   La versión de depuración usa el paquete `io.github.sspanak.tt9.plus`, así que no choca con el TT9 de Play Store.
+
+## Resultados (simulación con el diccionario español de TT9)
+
+Palabras comunes con una tecla vecina mal pulsada:
+
+| | 1ª sugerencia | Entre las 3 primeras |
+|---|---|---|
+| TT9 original | 0 % | 0 % |
+| TT9 Plus | 85-86 % | 97-98 % |
+
+Palabras bien escritas que pierden el primer puesto: 0,1-0,3 %. El margen de penalización (`FUZZY_PENALTY = 45`) se eligió probando 30, 45, 60 y 80.
+
+## Cómo conseguir el APK
+
+En GitHub, el workflow `.github/workflows/build-fork.yml` compila el APK en cada push. Para descargarlo: pestaña Actions → la última ejecución → artefacto `TT9-Plus-apk`.
+
+En local: `./gradlew generateDocs buildDefinition buildDictionaryDownloads copyDownloadsToAssets assembleFullDebug`. El APK sale en `app/build/outputs/apk/full/debug/`.

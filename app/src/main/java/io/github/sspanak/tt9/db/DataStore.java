@@ -16,6 +16,7 @@ import java.util.function.Consumer;
 import io.github.sspanak.tt9.db.entities.AddWordResult;
 import io.github.sspanak.tt9.db.entities.CustomWord;
 import io.github.sspanak.tt9.db.wordPairs.WordPairStore;
+import io.github.sspanak.tt9.db.words.FuzzyKeys;
 import io.github.sspanak.tt9.db.words.WordStore;
 import io.github.sspanak.tt9.languages.Language;
 import io.github.sspanak.tt9.preferences.settings.SettingsStore;
@@ -107,19 +108,27 @@ public class DataStore {
 
 
 	public static void getWords(Consumer<ArrayList<String>> dataHandler, Language language, String sequence, boolean onlyExactSequence, String filter, boolean orderByLength, int minWords, int maxWords) {
+		getWords(dataHandler, language, sequence, onlyExactSequence, filter, orderByLength, minWords, maxWords, false);
+	}
+
+
+	public static void getWords(Consumer<ArrayList<String>> dataHandler, Language language, String sequence, boolean onlyExactSequence, String filter, boolean orderByLength, int minWords, int maxWords, boolean fuzzy) {
 		if (getWordsTask != null && !getWordsTask.isDone()) {
 			getWordsCancellationSignal.cancel();
 		}
 
 		getWordsCancellationSignal = new CancellationSignal();
-		getWordsTask = runInThread(() -> getWordsSync(dataHandler, language, sequence, onlyExactSequence, filter, orderByLength, minWords, maxWords));
+		getWordsTask = runInThread(() -> getWordsSync(dataHandler, language, sequence, onlyExactSequence, filter, orderByLength, minWords, maxWords, fuzzy));
 		runInThread(DataStore::setGetWordsTimeout);
 	}
 
 
-	private static void getWordsSync(Consumer<ArrayList<String>> dataHandler, Language language, String sequence, boolean onlyExactSequence, String filter, boolean orderByLength, int minWords, int maxWords) {
+	private static void getWordsSync(Consumer<ArrayList<String>> dataHandler, Language language, String sequence, boolean onlyExactSequence, String filter, boolean orderByLength, int minWords, int maxWords, boolean fuzzy) {
 		try {
 			ArrayList<String> data = words.getMany(getWordsCancellationSignal, language, sequence, onlyExactSequence, filter, orderByLength, minWords, maxWords);
+			if (fuzzy && !onlyExactSequence && (filter == null || filter.isEmpty()) && FuzzyKeys.isLetterSequence(sequence)) {
+				data = words.getFuzzy(getWordsCancellationSignal, language, sequence, data);
+			}
 			dataHandler.accept(data);
 		} catch (Exception e) {
 			Logger.e(LOG_TAG, "Error fetching words: " + e.getMessage());

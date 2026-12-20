@@ -159,8 +159,17 @@ abstract public class Predictions {
 			stem,
 			orderWordsByLength,
 			minWords,
-			maxWords
+			maxWords,
+			useFuzzyMatching()
 		);
+	}
+
+
+	/**
+	 * Whether to also suggest words for sequences with one mistyped neighbouring key.
+	 */
+	protected boolean useFuzzyMatching() {
+		return false;
 	}
 
 

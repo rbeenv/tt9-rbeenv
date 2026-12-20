@@ -21,6 +21,12 @@ public class IdeogramPredictions extends WordPredictions {
 	@NonNull protected ArrayList<String> lastTranscriptions = new ArrayList<>();
 
 
+	@Override
+	protected boolean useFuzzyMatching() {
+		return false;
+	}
+
+
 	public IdeogramPredictions(SettingsStore settings) {
 		super(settings);
 		minWords = 1;

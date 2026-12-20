@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import io.github.sspanak.tt9.db.BaseSyncStore;
 import io.github.sspanak.tt9.db.entities.AddWordResult;
@@ -76,6 +77,56 @@ public class WordStore extends BaseSyncStore {
 		} else {
 			return null;
 		}
+	}
+
+
+	/**
+	 * getFuzzy
+	 * Looks up words for all sequences that differ from the typed one by a single neighbouring key
+	 * (see FuzzyKeys). Returns the exact words followed by the best fuzzy ones. Stops early if the
+	 * user keeps typing (cancel) or if the time budget runs out, so typing never feels slow.
+	 */
+	public FuzzyResult getFuzzy(@NonNull CancellationSignal cancel, @NonNull Language language, @NonNull String sequence, @NonNull ArrayList<String> exactWords) {
+		final long FUZZY_TIME_BUDGET_NS = 350_000_000L; // 350 ms
+		final int MAX_POSITIONS_PER_VARIANT = 4;
+
+		ArrayList<FuzzyKeys.Candidate> candidates = new ArrayList<>();
+		if (!checkOrNotify()) {
+			return FuzzyKeys.merge(exactWords, new HashMap<>(), candidates, sequence.length(), language.getLocale());
+		}
+
+		final long start = System.nanoTime();
+		Timer.start("get_fuzzy");
+
+		// frequencies of the exact matches, to decide if a fuzzy word is common enough to go before them
+		HashMap<String, Integer> exactFrequencies = new HashMap<>();
+		String exactPositions = readOps.getSimilarWordPositions(sqlite.getDb(), cancel, language, sequence, true, "", 0, SettingsStore.SUGGESTIONS_MAX);
+		if (!cancel.isCanceled() && !exactPositions.isEmpty() && !exactPositions.equals(sequence)) {
+			for (Word w : readOps.getWords(sqlite.getDb(), cancel, language, exactPositions, "", true, true)) {
+				exactFrequencies.put(w.word, w.frequency);
+			}
+		}
+
+		for (String variant : FuzzyKeys.variants(sequence)) {
+			if (cancel.isCanceled() || System.nanoTime() - start > FUZZY_TIME_BUDGET_NS) {
+				break;
+			}
+
+			String positions = readOps.getSimilarWordPositions(sqlite.getDb(), cancel, language, variant, false, "", 0, MAX_POSITIONS_PER_VARIANT);
+			// on cancellation, getSimilarWordPositions() returns the sequence itself, which is not a position list
+			if (cancel.isCanceled() || positions.isEmpty() || positions.equals(variant)) {
+				continue;
+			}
+
+			for (Word w : readOps.getWords(sqlite.getDb(), cancel, language, positions, "", true, true)) {
+				candidates.add(new FuzzyKeys.Candidate(w.word, w.frequency));
+			}
+		}
+
+		FuzzyResult result = FuzzyKeys.merge(exactWords, exactFrequencies, candidates, sequence.length(), language.getLocale());
+		Logger.d(LOG_TAG, "Fuzzy search for: " + sequence + " added " + (result.size() - result.exactCount) + " words in " + Timer.stop("get_fuzzy") + " ms");
+
+		return result;
 	}
 
 

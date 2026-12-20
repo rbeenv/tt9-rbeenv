@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:orderingFromXml="true">
 	<SwitchPreferenceCompat
-		android:defaultValue="false"
+		android:defaultValue="true"
+		android:key="fuzzy_keys"
+		android:summary="@string/pref_fuzzy_keys_summary"
+		android:title="@string/pref_fuzzy_keys" />
+
+	<SwitchPreferenceCompat
+		android:defaultValue="true"
 		android:key="auto_mind_reading_guess"
 		android:summary="@string/pref_auto_mind_reading_guess_summary"
 		android:title="@string/pref_auto_mind_reading_guess" />
 
 	<SwitchPreferenceCompat
-		android:defaultValue="false"
+		android:defaultValue="true"
 		android:key="auto_mind_reading_complete"
 		android:summary="@string/pref_auto_mind_reading_complete_summary"
 		android:title="@string/pref_auto_mind_reading_complete" />

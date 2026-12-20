@@ -25,15 +25,19 @@ public class SettingsMindReading extends SettingsKeyChars {
 	}
 
 	public boolean getMindReadingGuess() {
-		return prefs.getBoolean("auto_mind_reading_guess", false);
+		return prefs.getBoolean("auto_mind_reading_guess", true);
 	}
 
 	public boolean getMindReadingComplete() {
-		return prefs.getBoolean("auto_mind_reading_complete", false);
+		return prefs.getBoolean("auto_mind_reading_complete", true);
 	}
 
 	public boolean getMindReadingSortPredictionsLast() {
 		return getMindReadingComplete() && prefs.getBoolean("auto_mind_reading_sort_predictions_last", true);
+	}
+
+	public boolean getFuzzyKeys() {
+		return prefs.getBoolean("fuzzy_keys", true);
 	}
 
 	public boolean getMindReadingInAllFields() {

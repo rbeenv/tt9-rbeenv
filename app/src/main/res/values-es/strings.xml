@@ -328,4 +328,6 @@
 	<string name="backup_import_failed">Error al importar los ajustes.</string>
 	<string name="backup_import_success">Los ajustes se han importado correctamente.</string>
 	<string name="backup_import_summary">Importar una copia de seguridad exportada anteriormente.\n ● ¡ADVERTENCIA! Nunca importes archivos creados por otras personas, ya que podrían provocar que la aplicación se cierre inesperadamente.\n ● Algunos ajustes se omitirán si la copia de seguridad se creó en un dispositivo de otra marca o modelo.</string>
+	<string name="pref_fuzzy_keys">Corrección de teclas equivocadas</string>
+	<string name="pref_fuzzy_keys_summary">Sugerir también palabras como si hubieras pulsado por error una tecla vecina.</string>
 </resources>

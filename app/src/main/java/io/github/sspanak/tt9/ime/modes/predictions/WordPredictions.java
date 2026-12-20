@@ -6,6 +6,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 
 import io.github.sspanak.tt9.db.DataStore;
+import io.github.sspanak.tt9.db.words.FuzzyResult;
 import io.github.sspanak.tt9.languages.Language;
 import io.github.sspanak.tt9.languages.LanguageKind;
 import io.github.sspanak.tt9.preferences.settings.SettingsStore;
@@ -94,6 +95,17 @@ public class WordPredictions extends Predictions {
 		return true;
 	}
 
+
+	@Override
+	protected boolean useFuzzyMatching() {
+		return
+			settings.getFuzzyKeys()
+			&& stem.isEmpty()
+			&& !onlyExactMatches
+			&& language.hasABC()
+			&& !language.isTranscribed();
+	}
+
 	/**
 	 * dbWordsHandler
 	 * Callback for when the database has finished loading words. If there were no matches in the database,
@@ -102,7 +114,10 @@ public class WordPredictions extends Predictions {
 	 */
 	protected void onDbWords(ArrayList<String> dbWords, boolean isRetryAllowed) {
 		// only the first round matters, the second one is just for getting the letters for a given key
-		areThereDbWords = !dbWords.isEmpty() && isRetryAllowed;
+		// Fuzzy results (one mistyped key) are not real matches for what was typed. The rest of the
+		// logic must still treat the sequence as unknown, so that new words can be typed.
+		final int exactCount = dbWords instanceof FuzzyResult ? ((FuzzyResult) dbWords).exactCount : dbWords.size();
+		areThereDbWords = exactCount > 0 && isRetryAllowed;
 
 		// If there were no database words for ",a", try getting the letters only (e.g. "a", "b", "c").
 		// We do this to display them in the correct order.
@@ -116,7 +131,11 @@ public class WordPredictions extends Predictions {
 		dbWords = localeWordsSorter.shouldSort(stem, digitSequence) ? localeWordsSorter.sort(dbWords) : dbWords;
 		dbWords = rearrangeByPairFrequency(dbWords);
 		suggestMissingWords(generatePossibleStemVariations(dbWords), newWords);
-		suggestMissingWords(dbWords.isEmpty() ? generateWordVariations(inputWord) : dbWords, newWords);
+		suggestMissingWords(dbWords, newWords);
+		if (exactCount == 0) {
+			// keep the literal letters available, after the fuzzy guesses, for typing new words
+			suggestMissingWords(generateWordVariations(inputWord), newWords);
+		}
 		if (digitSequence.length() == 1 && digitSequence.charAt(0) >= '2' && digitSequence.charAt(0) <= '9') {
 			suggestMissingWords(settings.getOrderedKeyChars(language, digitSequence.charAt(0) - '0'), newWords);
 		}

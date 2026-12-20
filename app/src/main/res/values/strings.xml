@@ -382,4 +382,6 @@
 	<string name="voice_input_error_network_failed">Network connection failed</string>
 	<string name="voice_input_error_no_network">No Internet connection</string>
 	<string name="voice_input_error_not_available">Voice input is not available</string>
+	<string name="pref_fuzzy_keys">Mistyped key correction</string>
+	<string name="pref_fuzzy_keys_summary">Also suggest words as if you had pressed a neighbouring key by mistake.</string>
 </resources>

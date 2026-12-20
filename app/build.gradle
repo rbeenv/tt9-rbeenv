@@ -177,6 +177,8 @@ android {
 	buildTypes {
 		debug {
 			buildConfigField 'String', 'VERSION_FULL', "\"${getVersionString('debug')}\""
+			// fork: install next to the original Traditional T9 without signature conflicts
+			applicationIdSuffix = '.plus'
 		}
 		release {
 			buildConfigField 'String', 'VERSION_FULL', "\"${getVersionString('release')}\""
