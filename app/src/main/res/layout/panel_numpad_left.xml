@@ -56,6 +56,30 @@
 		<include layout="@layout/key_overlay_icons" />
 	</RelativeLayout>
 
+	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_i">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCharInvertedExclamation
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_extra_inverted_exclamation"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+	</RelativeLayout>
+
+	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_q">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCharInvertedQuestion
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_extra_inverted_question"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+	</RelativeLayout>
+
+	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_a">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCharAt
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_extra_at"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+	</RelativeLayout>
+
 	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_v">
 		<io.github.sspanak.tt9.ui.main.keys.SoftKeyVoiceInput
 			style="@style/TTheme.Numpad.Key.Large"

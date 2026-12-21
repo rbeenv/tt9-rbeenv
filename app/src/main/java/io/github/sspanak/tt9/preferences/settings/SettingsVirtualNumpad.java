@@ -27,8 +27,8 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 	public final static int NUMPAD_SHAPE_V = 1;
 	public final static int NUMPAD_SHAPE_LONG_SPACE = 2;
 
-	// fork: left = add word, voice, emoji, settings; right = backspace, predictive toggle, shift, enter
-	public static final String DEFAULT_LFN_KEY_ORDER = "2VE1";
+	// fork: left = ¡ ¿ @ and add word (TyNi / TouchPal style); right = backspace, predictive toggle, shift, enter
+	public static final String DEFAULT_LFN_KEY_ORDER = "IQA2";
 	public static final String DEFAULT_RFN_KEY_ORDER = "5T38";
 
 	public static final HashMap<Character, Integer> KEY_ORDER_MAP = new HashMap<>() {{
@@ -47,6 +47,10 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 		put('R', R.id.soft_key_wrapper_r);
 		put('T', R.id.soft_key_wrapper_t);
 		put('V', R.id.soft_key_wrapper_v);
+		// TT9 Plus: ¡ ¿ @
+		put('I', R.id.soft_key_wrapper_i);
+		put('Q', R.id.soft_key_wrapper_q);
+		put('A', R.id.soft_key_wrapper_a);
 	}};
 
 	SettingsVirtualNumpad(Context context) {

@@ -25,6 +25,12 @@ Fork personal de [Traditional T9](https://github.com/sspanak/tt9) (licencia Apac
    - Fila inferior con la forma "espacio largo": coma, espacio y punto.
    - Diferencias que quedan: no hay columna de ¡ ¿ @ SYM ni barra de herramientas encima de las teclas.
 
+5. **Versión 2 (tras las pruebas de uso real)**
+   - Frecuencias del diccionario español recalculadas con [wordfreq](https://github.com/rspeer/wordfreq) (subtítulos, redes, Wikipedia, noticias). En palabras ambiguas del teclado 3x4, la primera sugerencia acierta el 88,8 % de las veces (antes 83,6 %), ponderado por lo que se usa cada palabra.
+   - Pares y tríos de palabras para la palabra siguiente: se añaden 6.071 de Google Books Ngram (vía [orgtre/google-books-ngram-frequency](https://github.com/orgtre/google-books-ngram-frequency)), ordenados para que los más frecuentes ganen.
+   - La corrección también tiene en cuenta las teclas en diagonal (con más penalización) y tiene más margen de tiempo.
+   - Columna izquierda por defecto: ¡ ¿ @ y añadir palabra (teclas I, Q, A y 2 en "Orden de teclas").
+
 ## Resultados (simulación con el diccionario español de TT9)
 
 Palabras comunes con una tecla vecina mal pulsada:

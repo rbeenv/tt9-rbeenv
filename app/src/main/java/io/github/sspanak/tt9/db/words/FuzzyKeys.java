@@ -36,7 +36,13 @@ public class FuzzyKeys {
 	 */
 	public static final int FUZZY_PENALTY = 45;
 
-	// horizontal and vertical neighbours only; diagonals add too much noise
+	/**
+	 * A diagonal neighbour is a less likely slip than a horizontal or vertical one, so a word reached
+	 * through it is ranked as if it were this much less frequent, on top of FUZZY_PENALTY.
+	 */
+	public static final int DIAGONAL_EXTRA_PENALTY = 25;
+
+	// horizontal and vertical neighbours
 	private static final String[] NEIGHBOURS = {
 		"",     // 0
 		"",     // 1
@@ -50,14 +56,42 @@ public class FuzzyKeys {
 		"68",   // 9
 	};
 
+	// diagonal neighbours (only letter keys)
+	private static final String[] DIAGONALS = {
+		"",     // 0
+		"",     // 1
+		"46",   // 2
+		"5",    // 3
+		"28",   // 4
+		"379",  // 5
+		"28",   // 6
+		"5",    // 7
+		"46",   // 8
+		"5",    // 9
+	};
+
+
+	public static class Variant {
+		public final String sequence;
+		public final int penalty;
+
+		Variant(String sequence, int penalty) {
+			this.sequence = sequence;
+			this.penalty = penalty;
+		}
+	}
+
 
 	public static class Candidate {
 		public final String word;
 		public final int frequency;
+		/** frequency minus the cost of the mistyped key */
+		public final int score;
 
-		public Candidate(String word, int frequency) {
+		public Candidate(String word, int frequency, int penalty) {
 			this.word = word;
 			this.frequency = frequency;
+			this.score = frequency - penalty;
 		}
 	}
 
@@ -79,34 +113,41 @@ public class FuzzyKeys {
 
 
 	/**
-	 * All sequences that differ from the given one by exactly one neighbouring key. Mistakes near
-	 * the end of the word come first, so that the most useful variants are searched even if the
-	 * lookup is cut short because the user keeps typing.
+	 * All sequences that differ from the given one by exactly one neighbouring key, with the cost of
+	 * that slip. Mistakes near the end of the word come first, and horizontal/vertical ones before
+	 * diagonal ones, so that the most useful variants are searched even if the lookup is cut short
+	 * because the user keeps typing.
 	 */
-	public static List<String> variants(String sequence) {
-		ArrayList<String> result = new ArrayList<>();
+	public static List<Variant> variants(String sequence) {
+		ArrayList<Variant> result = new ArrayList<>();
 		if (!isLetterSequence(sequence)) {
 			return result;
 		}
 
+		addVariants(result, sequence, NEIGHBOURS, FUZZY_PENALTY);
+		addVariants(result, sequence, DIAGONALS, FUZZY_PENALTY + DIAGONAL_EXTRA_PENALTY);
+
+		return result;
+	}
+
+
+	private static void addVariants(List<Variant> result, String sequence, String[] neighbours, int penalty) {
 		char[] chars = sequence.toCharArray();
 		for (int i = chars.length - 1; i >= 0; i--) {
 			char original = chars[i];
-			for (char n : NEIGHBOURS[original - '0'].toCharArray()) {
+			for (char n : neighbours[original - '0'].toCharArray()) {
 				chars[i] = n;
-				result.add(new String(chars));
+				result.add(new Variant(new String(chars), penalty));
 			}
 			chars[i] = original;
 		}
-
-		return result;
 	}
 
 
 	/**
 	 * Builds the final suggestion list.
 	 * 1. Exact words of the same length as the sequence, in their original order. Fuzzy words of the
-	 *    same length are slotted in between them, by (frequency - FUZZY_PENALTY).
+	 *    same length are slotted in between them, by their score (frequency minus the slip's cost).
 	 * 2. Longer exact words (completions), in their original order.
 	 * 3. Longer fuzzy words, if there is still room.
 	 *
@@ -123,7 +164,7 @@ public class FuzzyKeys {
 		}
 
 		ArrayList<Candidate> sorted = new ArrayList<>(candidates);
-		sorted.sort(Comparator.comparingInt((Candidate c) -> -c.frequency));
+		sorted.sort(Comparator.comparingInt((Candidate c) -> -c.score));
 
 		ArrayList<Candidate> fuzzySame = new ArrayList<>();
 		ArrayList<Candidate> fuzzyLonger = new ArrayList<>();
@@ -149,7 +190,7 @@ public class FuzzyKeys {
 				takeFuzzy = false;
 			} else {
 				Integer ef = exactFrequencies.get(exactSame.get(e));
-				takeFuzzy = fuzzySame.get(f).frequency - FUZZY_PENALTY > (ef == null ? 0 : ef);
+				takeFuzzy = fuzzySame.get(f).score > (ef == null ? 0 : ef);
 			}
 
 			if (takeFuzzy) {

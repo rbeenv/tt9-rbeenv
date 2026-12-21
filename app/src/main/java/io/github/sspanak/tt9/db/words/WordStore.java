@@ -87,7 +87,7 @@ public class WordStore extends BaseSyncStore {
 	 * user keeps typing (cancel) or if the time budget runs out, so typing never feels slow.
 	 */
 	public FuzzyResult getFuzzy(@NonNull CancellationSignal cancel, @NonNull Language language, @NonNull String sequence, @NonNull ArrayList<String> exactWords) {
-		final long FUZZY_TIME_BUDGET_NS = 350_000_000L; // 350 ms
+		final long FUZZY_TIME_BUDGET_NS = 600_000_000L; // 600 ms; cancelled anyway as soon as another key is pressed
 		final int MAX_POSITIONS_PER_VARIANT = 4;
 
 		ArrayList<FuzzyKeys.Candidate> candidates = new ArrayList<>();
@@ -107,7 +107,8 @@ public class WordStore extends BaseSyncStore {
 			}
 		}
 
-		for (String variant : FuzzyKeys.variants(sequence)) {
+		for (FuzzyKeys.Variant v : FuzzyKeys.variants(sequence)) {
+			final String variant = v.sequence;
 			if (cancel.isCanceled() || System.nanoTime() - start > FUZZY_TIME_BUDGET_NS) {
 				break;
 			}
@@ -119,7 +120,7 @@ public class WordStore extends BaseSyncStore {
 			}
 
 			for (Word w : readOps.getWords(sqlite.getDb(), cancel, language, positions, "", true, true)) {
-				candidates.add(new FuzzyKeys.Candidate(w.word, w.frequency));
+				candidates.add(new FuzzyKeys.Candidate(w.word, w.frequency, v.penalty));
 			}
 		}
 
