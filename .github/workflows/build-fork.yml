@@ -1,13 +1,22 @@
 name: Build TT9 Plus APK
 
-# Builds an installable (debug-signed) APK of this fork on every push,
+# Builds an installable APK of this fork on every push to master,
 # or manually from the Actions tab ("Run workflow").
+#
+# Signing: every build must use the SAME key, or Android refuses to install an update over the
+# previous one. The key lives in the repository secret TT9PLUS_KEYSTORE_B64 (a base64-encoded
+# keystore, store/key password "android", alias "androiddebugkey"). Without it, the APK is still
+# built, but no release is published, so that nobody installs an APK that can't be updated.
 on:
   push:
   workflow_dispatch:
 
 permissions:
   contents: write
+
+env:
+  # bundle only the Spanish and English dictionaries (about 260 MB less)
+  ORG_GRADLE_PROJECT_tt9Dictionaries: es,en
 
 jobs:
   apk:
@@ -22,6 +31,21 @@ jobs:
         java-version: 21
     - name: Setup Gradle
       uses: gradle/gradle-build-action@v3
+
+    - name: Install the signing key
+      id: key
+      env:
+        KEYSTORE_B64: ${{ secrets.TT9PLUS_KEYSTORE_B64 }}
+      run: |
+        if [ -z "$KEYSTORE_B64" ]; then
+          echo "::warning::Secret TT9PLUS_KEYSTORE_B64 missing: the APK will not be published."
+          echo "ok=false" >> "$GITHUB_OUTPUT"
+        else
+          mkdir -p ~/.android
+          echo "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > ~/.android/debug.keystore
+          keytool -list -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey > /dev/null
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+        fi
 
     - name: Generate Documents
       run: ./gradlew generateDocs
@@ -41,10 +65,11 @@ jobs:
     # Public direct link, no GitHub account needed:
     # https://github.com/rbeenv/tt9-rbeenv/releases/latest/download/TT9-Plus.apk
     - name: Publish release with the APK
-      if: github.ref == 'refs/heads/master'
+      if: github.ref == 'refs/heads/master' && steps.key.outputs.ok == 'true'
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
         cp app/build/outputs/apk/full/debug/*.apk TT9-Plus.apk
+        ls -la TT9-Plus.apk
         TAG="build-${{ github.run_number }}"
         gh release create "$TAG" TT9-Plus.apk --title "TT9 Plus $TAG" --notes "APK de TT9 Plus compilado desde ${{ github.sha }}." --latest

@@ -48,7 +48,13 @@ tasks.register('buildDictionaryDownloads') {
 
 tasks.register('copyDownloadsToAssets', Copy) {
 	from DICTIONARIES_DOWNLOAD_DIR
-	include '**/*.zip'
+	// TT9 Plus: -Ptt9Dictionaries=es,en bundles only those dictionaries, to keep the APK small
+	def onlyDictionaries = project.findProperty('tt9Dictionaries')
+	if (onlyDictionaries) {
+		onlyDictionaries.toString().split(',').each { include "**/${it.trim()}-*.zip" }
+	} else {
+		include '**/*.zip'
+	}
 	exclude '**/*ngrams.zip'
 	into DICTIONARIES_OUTPUT_DIR
 	dependsOn buildDictionaryDownloads
@@ -179,6 +185,8 @@ android {
 			buildConfigField 'String', 'VERSION_FULL', "\"${getVersionString('debug')}\""
 			// fork: install next to the original Traditional T9 without signature conflicts
 			applicationIdSuffix = '.plus'
+			// fork: this is the build people actually use, so let Android optimize it like a release
+			debuggable = false
 		}
 		release {
 			buildConfigField 'String', 'VERSION_FULL', "\"${getVersionString('release')}\""

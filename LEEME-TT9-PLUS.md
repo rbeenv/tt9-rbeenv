@@ -31,6 +31,12 @@ Fork personal de [Traditional T9](https://github.com/sspanak/tt9) (licencia Apac
    - La corrección también tiene en cuenta las teclas en diagonal (con más penalización) y tiene más margen de tiempo.
    - Columna izquierda por defecto: ¡ ¿ @ y añadir palabra (teclas I, Q, A y 2 en "Orden de teclas").
 
+6. **Versión 3**
+   - Palabra siguiente: pares y tríos de palabras sacados de los corpus de Universal Dependencies (AnCora y GSD, unas 32.000 frases) más ~240 frases habituales de mensajería. Con mensajes de prueba que no se usan para entrenar, la primera propuesta acierta el 19,7 % (v2: 6,6 %) y entre las 3 primeras el 33,9 % (v2: 14,8 %). Con frases de noticias de prueba (UD PUD), la primera acierta el 12,6 % (v2: 9,0 %) y entre las 3 primeras el 19,2 % (v2: 13,5 %).
+   - 62 palabras habituales que faltaban (jaja, finde, peli, porfa, tranqui, diminutivos como gatito o cosita...).
+   - El APK solo lleva los diccionarios de español e inglés (`-Ptt9Dictionaries=es,en`) y se compila sin modo depuración, para que vaya más rápido.
+   - Firma fija: el workflow usa la clave del secreto `TT9PLUS_KEYSTORE_B64`. Sin ese secreto no se publica la Release, para no repartir un APK que luego no se pueda actualizar.
+
 ## Resultados (simulación con el diccionario español de TT9)
 
 Palabras comunes con una tecla vecina mal pulsada:
