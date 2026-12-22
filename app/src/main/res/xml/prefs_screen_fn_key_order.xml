@@ -18,7 +18,7 @@
 		<EditTextPreference
 			app:key="pref_custom_key_2"
 			app:title="@string/pref_custom_key_x"
-			app:defaultValue="? …"
+			app:defaultValue="\? …"
 			app:useSimpleSummaryProvider="true" />
 		<EditTextPreference
 			app:key="pref_custom_key_3"
