@@ -384,7 +384,7 @@
 	<string name="voice_input_error_not_available">Voice input is not available</string>
 	<string name="pref_fuzzy_keys">Mistyped key correction</string>
 	<string name="pref_fuzzy_keys_summary">Also suggest words as if you had pressed a neighbouring key by mistake.</string>
-	<string name="pref_custom_keys_summary">Tap a button to change it. Write the character for a tap, a space and the character for a long press, for example: ¡ !. Write SYM to make it open the symbols and emojis. If a button is not on the keyboard, add its letter (W, X, Y or Z) in the order of the function keys.</string>
+	<string name="pref_custom_keys_summary">Tap a button to change it. It can type a symbol, an emoji, a word or a whole phrase. To get here from the keyboard, hold SYM.</string>
 	<string name="pref_custom_keys_legend">left buttons with your own characters</string>
 	<string name="pref_custom_key_w">Button 1 (W)</string>
 	<string name="pref_custom_key_x">Button 2 (X)</string>
@@ -394,7 +394,9 @@
 	<string name="pref_category_left_keys">Left buttons</string>
 	<string name="pref_reset_left_keys">Restore the original buttons</string>
 	<string name="pref_category_left_keys_summary">Choose what the four buttons on the left type</string>
-	<string name="pref_custom_keys_dialog">Tap character, a space, long-press character. Example: ¿ \?\nWrite SYM to open the symbols.</string>
+	<string name="left_key_on_tap">When tapped</string>
+	<string name="left_key_on_hold">When held (optional)</string>
+	<string name="left_key_opens_symbols">Open the symbols and emojis</string>
 	<string name="pref_custom_key_opens_symbols">Opens the symbols and emojis</string>
 	<string name="pref_custom_key_tap">Tap: %1$s</string>
 	<string name="pref_custom_key_tap_hold">Tap: %1$s · Hold: %2$s</string>

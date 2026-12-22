@@ -663,6 +663,45 @@ def left_keys(k, t):
 
 
 @test("features")
+def customize_left_keys(k, t):
+    """Hold SYM, choose what button 2 types (a tap and a hold, one of them a phrase), use it and restore it."""
+    k.open()
+    k.hold("soft_key_custom_1", 900)
+    time.sleep(2)
+    t.shot("screen")
+    row = next((n for n in k.screen().all("title", pkg=PKG) if n["text"].startswith("Botón 2")), None)
+    if not t.check(row, "holding SYM does not open the screen of the left buttons"):
+        return
+    k.tap(row)
+    time.sleep(1)
+    for id_, text in (("left_key_tap", "#"), ("left_key_hold", "voy%sde%scamino")):
+        k.tap(k.screen().one(id_, pkg=PKG))
+        time.sleep(0.8)
+        shell("input keyevent KEYCODE_MOVE_END")
+        for _ in range(4):
+            shell("input keyevent KEYCODE_DEL")
+        shell(f"input text '{text}'")
+        time.sleep(0.5)
+    t.shot("dialog")
+    ok = next((n for n in k.screen().nodes if n["id"] == "button1"), None)
+    if not t.check(ok, "no OK button in the dialog"):
+        return
+    k.tap(ok)
+    time.sleep(1)
+    t.shot("saved")
+    t.note("saved", read_prefs().get("pref_custom_key_2"))
+    got = []
+    for how in ("tap", "hold"):
+        k.open()
+        k.tap("soft_key_custom_2") if how == "tap" else k.hold("soft_key_custom_2", 800)
+        time.sleep(0.6)
+        got.append(k.text())
+    t.shot("keyboard")
+    t.note("typed", got)
+    t.check(got == ["#", "voy de camino"], f"button 2 types {got}")
+
+
+@test("features")
 def modes_cycle(k, t):
     """The mode key goes T9 -> Abc -> 123 -> T9 and each mode types."""
     k.open()

@@ -330,7 +330,7 @@
 	<string name="backup_import_summary">Importar una copia de seguridad exportada anteriormente.\n ● ¡ADVERTENCIA! Nunca importes archivos creados por otras personas, ya que podrían provocar que la aplicación se cierre inesperadamente.\n ● Algunos ajustes se omitirán si la copia de seguridad se creó en un dispositivo de otra marca o modelo.</string>
 	<string name="pref_fuzzy_keys">Corrección de teclas equivocadas</string>
 	<string name="pref_fuzzy_keys_summary">Sugerir también palabras como si hubieras pulsado por error una tecla vecina.</string>
-	<string name="pref_custom_keys_summary">Toca un botón para cambiarlo. Escribe el carácter al pulsar, un espacio y el carácter al mantener pulsado, por ejemplo: ¡ !. Escribe SYM para que abra los símbolos y emojis. Si un botón no está en el teclado, añade su letra (W, X, Y o Z) en el orden de las teclas de función.</string>
+	<string name="pref_custom_keys_summary">Toca un botón para cambiarlo. Puede escribir un signo, un emoji, una palabra o una frase entera. Para llegar aquí desde el teclado, mantén pulsado SYM.</string>
 	<string name="pref_custom_keys_legend">botones de la izquierda con tus caracteres</string>
 	<string name="pref_custom_key_w">Botón 1 (W)</string>
 	<string name="pref_custom_key_x">Botón 2 (X)</string>
@@ -340,7 +340,9 @@
 	<string name="pref_category_left_keys">Botones de la izquierda</string>
 	<string name="pref_reset_left_keys">Restaurar los botones originales</string>
 	<string name="pref_category_left_keys_summary">Elige qué escriben los cuatro botones de la izquierda</string>
-	<string name="pref_custom_keys_dialog">Carácter al pulsar, un espacio y carácter al mantener pulsado. Ejemplo: ¿ \?\nEscribe SYM para abrir los símbolos.</string>
+	<string name="left_key_on_tap">Al pulsar</string>
+	<string name="left_key_on_hold">Al mantener pulsado (opcional)</string>
+	<string name="left_key_opens_symbols">Abrir los símbolos y emojis</string>
 	<string name="pref_custom_key_opens_symbols">Abre los símbolos y emojis</string>
 	<string name="pref_custom_key_tap">Pulsar: %1$s</string>
 	<string name="pref_custom_key_tap_hold">Pulsar: %1$s · Mantener: %2$s</string>

@@ -34,7 +34,7 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 	public static final String DEFAULT_LFN_KEY_ORDER = "WXYZ";
 	public static final String DEFAULT_RFN_KEY_ORDER = "5438";
 
-	// TT9 Plus: user-defined keys. Format: "tap hold", e.g. "¡ !". "SYM" opens the symbol panel.
+	// TT9 Plus: user-defined keys. Format: "tap(new line)hold", or "tap hold", e.g. "¡ !". "SYM" opens the symbol panel.
 	public static final String CUSTOM_KEY_SYMBOLS = "SYM";
 	private static final String[] DEFAULT_CUSTOM_KEYS = { CUSTOM_KEY_SYMBOLS, "? …", "¿ ?", "¡ !" };
 
@@ -76,6 +76,10 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 		}
 		final String value = prefs.getString("pref_custom_key_" + slot, DEFAULT_CUSTOM_KEYS[slot - 1]);
 		return value != null ? value : "";
+	}
+
+	public void setCustomKey(int slot, @NonNull String value) {
+		getPrefsEditor().putString("pref_custom_key_" + slot, value).apply();
 	}
 
 	@NonNull
