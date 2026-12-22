@@ -78,6 +78,7 @@ tasks.register('generateNgramsMeta') {
 tasks.register('copyNgramsToAssets', Copy) {
 	from NGRAMS_INPUT_DIR
 	include '**/*ngrams.zip'
+	include '**/*-lm.bin' // TT9 Plus: static language models, see scripts/lm
 	into NGRAMS_OUTPUT_DIR
 	dependsOn generateNgramsMeta
 	mustRunAfter generateNgramsMeta

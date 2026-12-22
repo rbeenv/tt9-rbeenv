@@ -8,7 +8,10 @@ import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -17,6 +20,10 @@ import java.util.concurrent.atomic.AtomicLong;
 import io.github.sspanak.tt9.db.mindreader.MindReaderStore;
 import io.github.sspanak.tt9.db.words.DictionaryLoader;
 import io.github.sspanak.tt9.hacks.InputType;
+import io.github.sspanak.tt9.ime.mindreader.lm.LanguageModels;
+import io.github.sspanak.tt9.ime.mindreader.lm.LmTokenizer;
+import io.github.sspanak.tt9.ime.mindreader.lm.NextWordModel;
+import io.github.sspanak.tt9.ime.mindreader.lm.SuggestionBlender;
 import io.github.sspanak.tt9.ime.modes.InputMode;
 import io.github.sspanak.tt9.ime.modes.InputModeKind;
 import io.github.sspanak.tt9.ime.modes.helpers.AutoTextCase;
@@ -33,10 +40,15 @@ import io.github.sspanak.tt9.util.chars.Characters;
 public class MindReader {
 	private static final String LOG_TAG = MindReader.class.getSimpleName();
 
+	// Replaces the revision of the factory N-grams, once they are no longer in the database.
+	private static final String FACTORY_NGRAMS_REMOVED = "language-model-1";
+	private static final int MAX_SUGGESTIONS = 8;
+
 	private static volatile boolean clearCacheOnNextUse = false;
 
 	// dependencies
 	@Nullable private AutoTextCase autoTextCase;
+	@Nullable private volatile Context context;
 	@NonNull private final ExecutorService executor = Executors.newSingleThreadExecutor();
 	@Nullable private SettingsStore settings;
 	@NonNull public final MindReaderStats stats = MindReaderStats.getInstance();
@@ -59,6 +71,7 @@ public class MindReader {
 
 
 	public void init(@NonNull Context context) {
+		this.context = context;
 		store = new MindReaderStore(context);
 	}
 
@@ -174,11 +187,17 @@ public class MindReader {
 
 			processContext(inputMode, false);
 
-			final ArrayList<String> completions = dictionary.getAll(
-				ngrams.getNextTokens(dictionary, wordContext, SettingsStore.MIND_READER_MAX_AMOUNT_UNIGRAMS),
-				initialLetters,
-				SettingsStore.MIND_READER_MAX_UNIGRAM_SUGGESTIONS
-			);
+			final NextWordModel model = LanguageModels.get(language);
+			final List<String> completions;
+			if (model != null) {
+				completions = predict(model, language, surroundingText[0], initialLetters, SettingsStore.MIND_READER_MAX_UNIGRAM_SUGGESTIONS);
+			} else {
+				completions = dictionary.getAll(
+					ngrams.getNextTokens(dictionary, wordContext, SettingsStore.MIND_READER_MAX_AMOUNT_UNIGRAMS),
+					initialLetters,
+					SettingsStore.MIND_READER_MAX_UNIGRAM_SUGGESTIONS
+				);
+			}
 
 			if (requestVersion != completeRequestCount.get()) {
 				Timer.stop(TIMER_TAG);
@@ -236,8 +255,11 @@ public class MindReader {
 
 			processContext(inputMode, true);
 
+			final NextWordModel model = LanguageModels.get(language);
 			List<String> guesses;
-			if (wordContext.endsWithPunctuation()) {
+			if (model != null) {
+				guesses = predict(model, language, surroundingText[0], null, MAX_SUGGESTIONS);
+			} else if (wordContext.endsWithPunctuation()) {
 				// don't be too eager to guess what comes after punctuation, emoji etc...
 				guesses = new ArrayList<>();
 			} else {
@@ -260,8 +282,76 @@ public class MindReader {
 	}
 
 
+	/**
+	 * Predict the next word using both what the user has written before and the static language model.
+	 * The context must be already set and processed.
+	 */
+	@NonNull
+	@WorkerThread
+	private List<String> predict(@NonNull NextWordModel model, @NonNull Language language, @NonNull String textBefore, @Nullable List<String> firstLetters, int limit) {
+		final StringBuilder letters = firstLetters == null ? null : new StringBuilder();
+		if (letters != null) {
+			for (String letter : firstLetters) {
+				letters.append(letter.toLowerCase(language.getLocale()));
+			}
+		}
+
+		final String[] tokens = dictionary.getAll();
+		final LinkedHashMap<String, Double> learned = new LinkedHashMap<>();
+		for (Map.Entry<Integer, Double> token : ngrams.getLearnedTokens(dictionary, wordContext).entrySet()) {
+			final String word = token.getKey() < tokens.length ? tokens[token.getKey()] : null;
+			if (word != null && !word.isEmpty() && (letters == null || letters.indexOf(word.substring(0, 1).toLowerCase(language.getLocale())) >= 0)) {
+				learned.put(word, token.getValue());
+			}
+		}
+
+		final boolean isWholeText = textBefore.length() < SettingsStore.AUTO_ASSISTANCE_BEFORE_TEXT;
+		final int[] context = LmTokenizer.getContext(model, textBefore, isWholeText);
+		return SuggestionBlender.blend(learned, model.getNext(context, limit, letters == null ? null : letters.toString()), limit);
+	}
+
+
+	/**
+	 * The language model has replaced the factory N-grams, but they are still in the database, mixed
+	 * with the ones learned from the user. Remove only the first ones, so that they do not appear
+	 * before the better predictions of the model. It is necessary only once per language.
+	 */
+	@WorkerThread
+	private void removeFactoryNgrams(@NonNull Context context, @NonNull Language language) {
+		if (settings == null || settings.areMindReaderFactoryNgramsImported(language, FACTORY_NGRAMS_REMOVED)) {
+			return;
+		}
+
+		int removed = 0;
+		if (ngrams.size() > 0) {
+			final String sentenceSeparator = Characters.getChar(language, ".");
+			final String prefix = sentenceSeparator != null ? sentenceSeparator : "";
+			final HashSet<Long> factoryNgrams = new HashSet<>();
+			for (String line : new NgramsFile(context, context.getAssets(), language).getLines()) {
+				// the same as what seed() does for every line
+				final String[] tokens = ContextTokenizer.tokenize(dictionary, language, prefix + line, null, SettingsStore.MIND_READER_MAX_NGRAM_SIZE);
+				factoryNgrams.add(ngrams.getIndex(new MindReaderNgram(language, dictionary.getIndices(tokens))));
+			}
+			removed = ngrams.removeAll(factoryNgrams);
+		}
+
+		persistSync();
+		settings.setMindReaderFactoryNgramsRevision(language, FACTORY_NGRAMS_REMOVED);
+		Logger.d(LOG_TAG, "Removed " + removed + " factory N-grams for " + language.getName() + ". Remaining: " + ngrams.size());
+	}
+
+
+	private void loadLanguageModel(@Nullable Context context, @Nullable Language language) {
+		if (context != null && language != null && LanguageModels.get(language) == null) {
+			runInThread(() -> LanguageModels.load(context, language));
+		}
+	}
+
+
 	@MainThread
 	public MindReader seed(@NonNull Context context, @Nullable Language language) {
+		loadLanguageModel(context, language); // init() may have not finished when setLanguage() was called
+
 		if (isOff() || language == null) {
 			return this;
 		}
@@ -269,6 +359,11 @@ public class MindReader {
 		runInThread(() -> {
 			if (!language.equals(wordContext.language)) {
 				Logger.e(LOG_TAG, "Cannot import MindReader factory N-grams. Language is not set. Use setLanguage() first.");
+				return;
+			}
+
+			if (LanguageModels.get(language) != null) {
+				removeFactoryNgrams(context, language);
 				return;
 			}
 
@@ -407,6 +502,10 @@ public class MindReader {
 	 * Clear the current context and cache, and load the dictionary and N-grams for the given language.
 	 */
 	public MindReader setLanguage(@NonNull Language language) {
+		// The language model is also used for sorting the ordinary suggestions, so we need it even when
+		// mind reading is off.
+		loadLanguageModel(context, language);
+
 		if (isOff()) {
 			return this;
 		}
@@ -496,7 +595,7 @@ public class MindReader {
 			return;
 		}
 
-		dictionary.addAll(wordContext.language, wordContext.tokenize(dictionary));
+		dictionary.addAll(wordContext.language, wordContext.tokenize(dictionary, LanguageModels.get(wordContext.language)));
 		if (saveContext && wordContext.shouldAutoSave(inputMode)) {
 			ngrams.add(wordContext.toNgram(dictionary));
 		}
@@ -505,6 +604,11 @@ public class MindReader {
 
 	private String adjustWordTextCase(@NonNull String word) {
 		if (autoTextCase == null || (wordContext.language != null && !wordContext.language.hasUpperCase())) {
+			return word;
+		}
+
+		// "I", "I'm", "I'll"... are always the same, no matter how the sentence starts
+		if (textCase != InputMode.CASE_UPPER && LanguageKind.isEnglish(wordContext.language) && (word.equals("I") || word.startsWith("I'"))) {
 			return word;
 		}
 

@@ -4,12 +4,19 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import io.github.sspanak.tt9.db.DataStore;
+import io.github.sspanak.tt9.db.words.DictionaryWords;
 import io.github.sspanak.tt9.db.words.FuzzyResult;
+import io.github.sspanak.tt9.ime.mindreader.lm.LanguageModels;
+import io.github.sspanak.tt9.ime.mindreader.lm.LmTokenizer;
+import io.github.sspanak.tt9.ime.mindreader.lm.NextWordModel;
+import io.github.sspanak.tt9.ime.mindreader.lm.WordRanker;
 import io.github.sspanak.tt9.languages.Language;
 import io.github.sspanak.tt9.languages.LanguageKind;
 import io.github.sspanak.tt9.preferences.settings.SettingsStore;
+import io.github.sspanak.tt9.util.Logger;
 import io.github.sspanak.tt9.util.Text;
 import io.github.sspanak.tt9.util.TextTools;
 import io.github.sspanak.tt9.util.chars.Characters;
@@ -96,8 +103,17 @@ public class WordPredictions extends Predictions {
 	}
 
 
+	/**
+	 * Languages with a language model get their fuzzy words from it, see rankByContext(). It is much
+	 * faster than searching the database for every possible mistake.
+	 */
 	@Override
 	protected boolean useFuzzyMatching() {
+		return isFuzzyMatchingAllowed() && LanguageModels.get(language) == null;
+	}
+
+
+	private boolean isFuzzyMatchingAllowed() {
 		return
 			settings.getFuzzyKeys()
 			&& stem.isEmpty()
@@ -113,6 +129,8 @@ public class WordPredictions extends Predictions {
 	 * external handler it is now possible to use it with "getList()".
 	 */
 	protected void onDbWords(ArrayList<String> dbWords, boolean isRetryAllowed) {
+		dbWords = isRetryAllowed ? rankByContext(dbWords) : dbWords;
+
 		// only the first round matters, the second one is just for getting the letters for a given key
 		// Fuzzy results (one mistyped key) are not real matches for what was typed. The rest of the
 		// logic must still treat the sequence as unknown, so that new words can be typed.
@@ -142,6 +160,38 @@ public class WordPredictions extends Predictions {
 		words = insertPunctuationCompletions(newWords);
 
 		onWordsChanged.run();
+	}
+
+
+	/**
+	 * rankByContext
+	 * Sorts the words by how likely they are after the previous ones in the text field, and adds
+	 * corrections and longer words. When there is no language model for the current language, or when
+	 * the user is filtering the words, the original list is returned.
+	 * This runs in a background thread, like everything else in onDbWords().
+	 */
+	@NonNull
+	private ArrayList<String> rankByContext(@NonNull ArrayList<String> dbWords) {
+		final NextWordModel model = LanguageModels.get(language);
+		final String sequence = digitSequence;
+		if (model == null || !stem.isEmpty() || onlyExactMatches || !(dbWords instanceof DictionaryWords) || !WordRanker.isLetterSequence(sequence)) {
+			return dbWords;
+		}
+
+		try {
+			final HashMap<String, Integer> userWords = ((DictionaryWords) dbWords).userWords;
+			final String before = beforeCursor.toString();
+			final boolean isWholeText = before.length() < SettingsStore.AUTO_ASSISTANCE_BEFORE_TEXT;
+			final int[] context = LmTokenizer.getContext(model, LmTokenizer.removeCurrentWord(before), isWholeText);
+
+			final WordRanker.Result ranked = WordRanker.rank(model, context, sequence, dbWords, userWords, isFuzzyMatchingAllowed());
+			final FuzzyResult result = new FuzzyResult(ranked.exactCount);
+			result.addAll(ranked.words);
+			return result;
+		} catch (Exception e) {
+			Logger.e(getClass().getSimpleName(), "Failed sorting the words by context. " + e);
+			return dbWords;
+		}
 	}
 
 
@@ -285,6 +335,7 @@ public class WordPredictions extends Predictions {
 	 */
 	public void onAccept(String word, String sequence, boolean isSpecialCharSequence, @Nullable String previousSequence) {
 		lastAcceptedWord = word;
+		final boolean hasModel = LanguageModels.get(language) != null;
 		if (
 			word == null
 			// If the word is the first suggestion, we have already guessed it right, and it makes no
@@ -292,12 +343,19 @@ public class WordPredictions extends Predictions {
 			// set using word filtering, the user has probably tried to search for a word that has not been
 			// displayed at the beginning. In this case, we process it after all.
 			|| (!words.isEmpty() && words.get(0).equals(word) && stem.isEmpty())
+			// Same as above, but capitalized. The language model could have put it first, instead of the
+			// most frequent one, so we must not consider it a user preference.
+			|| (hasModel && !words.isEmpty() && words.get(0).equalsIgnoreCase(word) && stem.isEmpty())
 		) {
 			return;
 		}
 
 		pairWithPreviousWord(word, sequence, previousSequence);
-		if (!isSpecialCharSequence) {
+
+		// Selecting a predicted next word or a correction says nothing about which word is preferred for
+		// the given digits.
+		final boolean isTyped = previousSequence != null && previousSequence.startsWith(sequence);
+		if (!isSpecialCharSequence && (isTyped || !hasModel)) {
 			makeTopWord(word, sequence);
 		}
 	}
