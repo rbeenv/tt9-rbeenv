@@ -73,6 +73,20 @@ def digits(text):
     return "".join(str(KEYS[c]) if c in KEYS else c for c in plain(text))
 
 
+def ime_selected():
+    return IME in shell("settings get secure default_input_method")
+
+
+def select_ime():
+    for _ in range(5):
+        if not ime_selected():
+            print("  ", shell(f"ime enable {IME}; ime set {IME}"))
+        time.sleep(1.5)
+        if ime_selected():
+            return True
+    return False
+
+
 def poll(what, timeout=5.0, every=0.1):
     """Calls what() until it returns something true; returns the last value."""
     end = time.time() + timeout
@@ -81,10 +95,6 @@ def poll(what, timeout=5.0, every=0.1):
         if value or time.time() > end:
             return value
         time.sleep(every)
-
-
-class Skip(Exception):
-    pass
 
 
 class Keyboard:
@@ -203,20 +213,21 @@ class Keyboard:
     # -- situations --
     def open(self, text="", field="input", text2=""):
         """A brand-new chat screen with the given text and the cursor at its end."""
-        args = f"am start -W --activity-clear-task --activity-new-task -n {HOST}/.ChatActivity --es field {field}"
+        args = f"am start -W -f 0x10008000 -n {HOST}/.ChatActivity --es field {field}"
         if text:
             args += f" --es text {shlex.quote(text)}"
         if text2:
             args += f" --es text2 {shlex.quote(text2)}"
         for _ in range(3):
-            shell(args)
+            answer = shell(args)
             if poll(lambda: self.screen().keyboard_shown, 8):
                 time.sleep(0.4)
                 self.state(clear=True)
                 return
-            if self.close_dialogs():
-                continue
-        raise AssertionError("the keyboard does not appear")
+            if not self.close_dialogs():
+                select_ime()
+        s = self.screen()
+        raise AssertionError(f"the keyboard does not appear; windows: {[(w['type'], w['pkg']) for w in s.windows]}; {answer[-300:]}")
 
     def close_dialogs(self):
         s = self.screen()
@@ -852,7 +863,7 @@ def install_over_old_release(k, t):
     if not t.check("Success" in out, f"cannot update: {out[-300:]}"):
         return
     time.sleep(3)
-    t.check(IME in shell("settings get secure default_input_method"), "it is no longer the selected keyboard")
+    t.check(ime_selected(), "it is no longer the selected keyboard")
     before = k.r.before_upgrade
     prefs = read_prefs()
     changed = {x: [v, prefs.get(x)] for x, v in before["prefs"].items() if prefs.get(x) != v}
@@ -948,8 +959,9 @@ class Runner:
         shell(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
         edit_prefs(pref_log_level="3")  # debug messages in logcat; nothing else is touched
         poll(lambda: PKG in shell("ime list -a -s"), 20)
-        print(shell(f"ime enable {IME}; ime set {IME}"))
-        poll(lambda: IME in shell("settings get secure default_input_method"), 5)
+        time.sleep(2)  # Android deselects a keyboard some time after it was force-stopped
+        if not select_ime():
+            raise RuntimeError("the keyboard cannot be selected: " + shell("ime list -a -s"))
 
     def run(self):
         self.prepare_device()
@@ -972,9 +984,13 @@ class Runner:
                                      "doc": "Install the APK", "failures": [str(e)[-1500:]], "notes": {}, "shots": [], "seconds": 0})
                 self.write()
                 continue
-            for entry in tests:
+            for i, entry in enumerate(tests):
                 self.run_one(entry, k)
                 self.write()
+                dead = [r for r in self.results if r["suite"] == suite and any("keyboard does not appear" in x for x in r["failures"])]
+                if i == 3 and len(dead) == 4:
+                    print("   the keyboard never appears: skipping the rest of the suite")
+                    break
         probe_.stop()
 
     def run_one(self, entry, k):
@@ -984,7 +1000,7 @@ class Runner:
         error = None
         try:
             entry["fn"](k, t)
-        except (AssertionError, Skip) as e:
+        except AssertionError as e:
             t.failures.append(str(e))
         except Exception as e:
             error = traceback.format_exc()
