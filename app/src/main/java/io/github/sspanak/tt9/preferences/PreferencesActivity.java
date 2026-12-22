@@ -31,6 +31,7 @@ import io.github.sspanak.tt9.preferences.screens.keychars.KeyCharsScreen;
 import io.github.sspanak.tt9.preferences.screens.keypad.KeyPadScreen;
 import io.github.sspanak.tt9.preferences.screens.languageSelection.LanguageSelectionScreen;
 import io.github.sspanak.tt9.preferences.screens.languages.LanguagesScreen;
+import io.github.sspanak.tt9.preferences.screens.leftKeys.LeftKeysScreen;
 import io.github.sspanak.tt9.preferences.screens.main.MainSettingsScreen;
 import io.github.sspanak.tt9.preferences.screens.mindReading.MindReadingScreen;
 import io.github.sspanak.tt9.preferences.screens.modeAbc.ModeAbcScreen;
@@ -60,6 +61,7 @@ public class PreferencesActivity extends PremiumPreferencesActivity implements P
 		try (LegacyDb db = new LegacyDb(this)) { db.clear(); }
 		DataStore.init(getApplicationContext());
 
+		settings.enableSpanishAndEnglishOnce(); // TT9 Plus
 		InputModeValidator.validateEnabledLanguages(settings.getEnabledLanguageIds());
 		validateFunctionKeys();
 	}
@@ -161,6 +163,7 @@ public class PreferencesActivity extends PremiumPreferencesActivity implements P
 			case KeyCharsScreen.NAME -> new KeyCharsScreen(this);
 			case KeyPadScreen.NAME -> new KeyPadScreen(this);
 			case LanguagesScreen.NAME -> new LanguagesScreen(this);
+			case LeftKeysScreen.NAME -> new LeftKeysScreen(this);
 			case LanguageSelectionScreen.NAME -> new LanguageSelectionScreen(this);
 			case MindReadingScreen.NAME -> new MindReadingScreen(this);
 			case ModePredictiveScreen.NAME -> new ModePredictiveScreen(this);

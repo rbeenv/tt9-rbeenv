@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto" app:orderingFromXml="true">
+	<io.github.sspanak.tt9.preferences.custom.PreferencePlainText
+		app:key="pref_left_keys_help"
+		app:summary="@string/pref_custom_keys_summary" />
+	<EditTextPreference
+		app:key="pref_custom_key_1"
+		app:title="@string/pref_custom_key_w"
+		app:dialogTitle="@string/pref_custom_key_w"
+		app:dialogMessage="@string/pref_custom_keys_dialog"
+		app:defaultValue="SYM" />
+	<EditTextPreference
+		app:key="pref_custom_key_2"
+		app:title="@string/pref_custom_key_x"
+		app:dialogTitle="@string/pref_custom_key_x"
+		app:dialogMessage="@string/pref_custom_keys_dialog"
+		app:defaultValue="\? …" />
+	<EditTextPreference
+		app:key="pref_custom_key_3"
+		app:title="@string/pref_custom_key_y"
+		app:dialogTitle="@string/pref_custom_key_y"
+		app:dialogMessage="@string/pref_custom_keys_dialog"
+		app:defaultValue="¿ ?" />
+	<EditTextPreference
+		app:key="pref_custom_key_4"
+		app:title="@string/pref_custom_key_z"
+		app:dialogTitle="@string/pref_custom_key_z"
+		app:dialogMessage="@string/pref_custom_keys_dialog"
+		app:defaultValue="¡ !" />
+	<Preference app:key="pref_reset_left_keys" app:title="@string/pref_reset_left_keys" />
+</PreferenceScreen>

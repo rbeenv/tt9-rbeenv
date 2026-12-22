@@ -28,6 +28,8 @@
 
 		</LinearLayout>
 
+		<include layout="@layout/panel_symbols" />
+
 		<include
 			layout="@layout/panel_extra"
 			android:id="@+id/main_panel_extra"

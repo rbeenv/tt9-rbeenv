@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 
 import io.github.sspanak.tt9.commands.CmdShowSymbols;
 import io.github.sspanak.tt9.preferences.settings.SettingsStore;
+import io.github.sspanak.tt9.ui.Vibration;
 import io.github.sspanak.tt9.util.chars.Characters;
 
 /**
@@ -15,7 +16,7 @@ import io.github.sspanak.tt9.util.chars.Characters;
  * <p>
  * The setting has the form "tap hold", for example "¡ !" (tap types "¡", hold types "!"). Without
  * a space, the first character is the tap and the rest is the hold: "¡!" works the same. The
- * special value "SYM" opens the list of symbols in the suggestion bar.
+ * special value "SYM" opens the panel with symbols and emojis.
  */
 abstract public class SoftKeyCustomChar extends BaseSoftKeyWithIcons {
 	private final CmdShowSymbols showSymbols = new CmdShowSymbols();
@@ -41,7 +42,7 @@ abstract public class SoftKeyCustomChar extends BaseSoftKeyWithIcons {
 
 	/** @return {tap, hold}, both possibly empty */
 	@NonNull
-	static String[] parse(@NonNull String spec) {
+	public static String[] parse(@NonNull String spec) {
 		spec = spec.trim();
 		if (spec.isEmpty()) {
 			return new String[] {"", ""};
@@ -57,6 +58,14 @@ abstract public class SoftKeyCustomChar extends BaseSoftKeyWithIcons {
 	}
 
 
+	/**
+	 * 123 mode refuses anything that is not ASCII, such as "¿", so type it directly then.
+	 */
+	private boolean type(@NonNull String text) {
+		return tt9 != null && !text.isEmpty() && (tt9.onText(text, false) || tt9.onSymbol(text));
+	}
+
+
 	@Override
 	protected boolean handleRelease() {
 		if (tt9 == null) {
@@ -67,8 +76,7 @@ abstract public class SoftKeyCustomChar extends BaseSoftKeyWithIcons {
 			return showSymbols.run(tt9);
 		}
 
-		final String tap = parse(getSpec())[0];
-		return !tap.isEmpty() && tt9.onText(tap, false);
+		return type(parse(getSpec())[0]);
 	}
 
 
@@ -79,9 +87,8 @@ abstract public class SoftKeyCustomChar extends BaseSoftKeyWithIcons {
 			return;
 		}
 
-		final String hold = parse(getSpec())[1];
-		if (!hold.isEmpty()) {
-			tt9.onText(hold, false);
+		if (type(parse(getSpec())[1])) {
+			vibrate(Vibration.getHoldVibration());
 		}
 	}
 

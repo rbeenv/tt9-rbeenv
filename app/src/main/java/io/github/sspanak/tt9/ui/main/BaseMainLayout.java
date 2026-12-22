@@ -338,6 +338,10 @@ abstract public class BaseMainLayout {
 	abstract boolean isCommandPaletteShown();
 	abstract boolean isTextEditingPaletteShown();
 
+	// TT9 Plus: symbol panel. Returns "false" when the layout does not have it.
+	boolean showSymbolPanel(int tab) { return false; }
+	boolean isSymbolPanelShown() { return false; }
+
 
 	/**
 	 * Determines if any function panel is visible. This method can be overridden by plugin layouts

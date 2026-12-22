@@ -118,6 +118,17 @@ public class StaticMainView {
 		}
 	}
 
+	/**
+	 * TT9 Plus: replaces the keys with the symbol panel. Use showKeyboard() to close it.
+	 */
+	public boolean showSymbolPanel(int tab) {
+		return main != null && main.showSymbolPanel(tab);
+	}
+
+	public boolean isSymbolPanelShown() {
+		return main != null && main.isSymbolPanelShown();
+	}
+
 	public boolean isBackgroundBlendingEnabled() {
 		return main != null && main.shouldEnableBackgroundBlending();
 	}
