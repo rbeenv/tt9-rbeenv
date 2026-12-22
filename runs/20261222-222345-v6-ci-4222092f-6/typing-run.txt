@@ -1,0 +1,43 @@
+{'android': '14', 'api': '34', 'size': 'Physical size: 1080x2340', 'density': 'Physical density: 440', 'locale': 'es-ES'}
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: already enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- fresh_install_defaults
+   fail (27.0 s) without touching the settings, holding the mode key does not give English: {'mode': 'T9', 'lang': '', 'status': '[ Español ]', 'suggestions': []}
+-- predictions_ready
+   fail (34.7 s) nothing is proposed for 32.4 s after the dictionary has loaded
+-- enable_english_in_settings
+   pass (14.3 s) 
+-- keyboard_layout
+   pass (3.7 s) 
+-- type_spanish
+   fail (21.3 s) typed 'hola', got 'A '; 'hola': not the first proposal: [('hola', None, ['A', 'B', 'C', 'Á'])]; after 'hola' + space the bar shows [], not words
+-- next_word_hasta_los
+   pass (5.2 s) 
+-- next_word_he
+   pass (4.7 s) 
+-- next_word_probes_es
+   fail (90.9 s) no next words after: ['me da igual', 'cómo estás', 'voy a ir', 'ya he llegado']
+-- tap_next_word
+   pass (5.9 s) 
+-- typo_tolerance
+   fail (10.9 s) como, 5 for 6: ['Clon', 'Almo', 'Alón', 'Alem', 'Aleo', 'Cuño']; hola, 8 for 5: ['Gota', 'Iota', 'Goza', 'Goya', 'Hoya', 'Rota']
+-- fast_typing_80ms
+   fail (11.7 s) lost or extra keys: ' Que vaestás in A con casa'; other keys than the ones pressed:  783 8237827 46 2 266 2272 instead of 4652 783 825 37827 469 82667 2 26637 36 2272
+-- fast_typing_150ms
+   pass (12.8 s) 
+-- typing_soak
+   pass (73.7 s) 
+-- record_video
+   pass (21.8 s) 
+-- first_switch_to_english
+   pass (28.7 s) 
+-- type_english
+   pass (19.6 s) 
+-- next_word_probes_en
+   fail (59.0 s) no next words after: ['i love you', 'let me know', 'i have to', 'on my way', "i don't know"]; only 6 of 11 contexts show an expected word
