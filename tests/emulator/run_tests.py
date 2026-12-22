@@ -20,6 +20,7 @@ import traceback
 import unicodedata
 from pathlib import Path
 
+import report
 from device import (DATA, HOST, IME, IME_WINDOW, PKG, PREFS_ACTIVITY, PREFS_FILE, Logcat, Probe, Screen,
                     adb, edit_prefs, read_prefs, row_counts, shell)
 
@@ -211,13 +212,13 @@ class Keyboard:
         return self.stable_words()
 
     # -- situations --
-    def open(self, text="", field="input", text2=""):
+    def open(self, text="", field="input", locale=""):
         """A brand-new chat screen with the given text and the cursor at its end."""
         args = f"am start -W -f 0x10008000 -n {HOST}/.ChatActivity --es field {field}"
         if text:
             args += f" --es text {shlex.quote(text)}"
-        if text2:
-            args += f" --es text2 {shlex.quote(text2)}"
+        if locale:
+            args += f" --es locale {locale}"
         for _ in range(3):
             try:
                 previous = self.state()["instance"]
@@ -356,9 +357,9 @@ class T:
             self.shots.append(name)
 
 
-# ---- fresh install ----
+# ---- fresh install (at the beginning of the suites "typing" and "features") ----
 
-@test("fresh")
+@test("setup")
 def fresh_install_defaults(k, t):
     """Fresh install, nothing configured: which languages are there and does the mode key switch them?"""
     k.open()
@@ -378,7 +379,7 @@ def fresh_install_defaults(k, t):
         k.set_lang("ES")
 
 
-@test("fresh")
+@test("setup")
 def predictions_ready(k, t):
     """How long after the dictionary has loaded the next word starts to be proposed."""
     seconds = k.wait_predictions()
@@ -388,7 +389,7 @@ def predictions_ready(k, t):
     t.check(seconds <= 10, f"nothing is proposed for {seconds} s after the dictionary has loaded")
 
 
-@test("fresh")
+@test("setup")
 def enable_english_in_settings(k, t):
     """Settings > Languages: turn English on, like the user did."""
     t.note("before", read_prefs().get("pref_languages"))
@@ -422,7 +423,7 @@ def enable_english_in_settings(k, t):
     t.note("keyboard", k.describe())
 
 
-@test("fresh")
+@test("typing")
 def keyboard_layout(k, t):
     """The keyboard renders with the toolbar, the 4 left keys and the right column."""
     k.open()
@@ -451,7 +452,7 @@ def typing(k, t, phrases):
         t.check(nxt and all(w[0].isalpha() for w in nxt), f"after {phrase!r} + space the bar shows {nxt[:8]}, not words")
 
 
-@test("fresh")
+@test("typing")
 def type_spanish(k, t):
     """hola / que tal / casa by digits, plus the proposals after the space."""
     k.open()
@@ -462,16 +463,21 @@ def type_spanish(k, t):
 
 
 def probe(k, before, word, expected):
-    mark = k.r.log.mark()
-    k.open(text=before)
-    typed = k.type_word(word)
+    lost = []
+    for _ in range(3):  # letters get lost now and then (see typing_soak): that is not what is asked here
+        mark = k.r.log.mark()
+        k.open(text=before)
+        typed = k.type_word(word)
+        if typed["rank"] is not None:
+            break
+        lost.append(typed)
     words = k.next_words()
     shown = [w.lower() for w in words]
     hits = [w for w in expected.split() if w in shown]
     lists = k.r.log.since(mark, r"MindReader: \[")
     return {"context": before + word, "typed_ok": typed["rank"] is not None,
             "typed": None if typed["rank"] == 1 else {x: typed[x] for x in ("rank", "suggestions", "composed")},
-            "suggestions": words, "all_guesses": lists[-1].split("MindReader: ", 1)[1][:600] if lists else "",
+            "failed_attempts": lost, "suggestions": words, "all_guesses": lists[-1].split("MindReader: ", 1)[1][:600] if lists else "",
             "expected_any": expected.split(), "hits": hits, "best_rank": min((shown.index(h) + 1 for h in hits), default=None)}
 
 
@@ -493,7 +499,7 @@ def probes(k, t, table):
     t.check(hits >= 0.6 * len(out), f"only {hits} of {len(out)} contexts show an expected word")
 
 
-@test("fresh")
+@test("typing")
 def next_word_hasta_los(k, t):
     """"estoy hasta los " proposes "huevos"."""
     r = probe(k, "estoy hasta ", "los", "huevos")
@@ -502,7 +508,7 @@ def next_word_hasta_los(k, t):
     t.check(r["hits"], f"no \"huevos\" in {r['suggestions']}")
 
 
-@test("fresh")
+@test("typing")
 def next_word_he(k, t):
     """"he " proposes participles (comido, ido, hecho...)."""
     r = probe(k, "", "he", PROBES_ES[1][2])
@@ -511,18 +517,16 @@ def next_word_he(k, t):
     t.check(r["hits"], f"no participle in {r['suggestions']}")
 
 
-@test("fresh")
+@test("typing")
 def next_word_probes_es(k, t):
     """Proposals after everyday Spanish contexts."""
     probes(k, t, PROBES_ES)
 
 
-@test("fresh")
+@test("typing")
 def tap_next_word(k, t):
     """Tapping a proposed next word writes it, and the chain goes on."""
-    k.open()
-    k.type_word("muchas")
-    words = k.next_words()
+    words = probe(k, "", "muchas", "gracias")["suggestions"]
     t.note("offered", words)
     if t.check(words, "nothing is offered"):
         node = k.screen().suggestions[0]
@@ -536,7 +540,7 @@ def tap_next_word(k, t):
     t.shot()
 
 
-@test("fresh")
+@test("typing")
 def typo_tolerance(k, t):
     """"como" with one neighbouring key pressed by mistake (2566 instead of 2666)."""
     out = {}
@@ -550,16 +554,47 @@ def typo_tolerance(k, t):
     t.shot()
 
 
-@test("fresh")
+@test("typing")
 def fast_typing_80ms(k, t):
     """A sentence with a tap every 80 ms: no key may get lost. Measures the time from finger-up to text."""
     fast(k, t, 80)
 
 
-@test("fresh")
+@test("typing")
 def fast_typing_150ms(k, t):
     """The same at the speed of a quick person."""
     fast(k, t, 150)
+
+
+def history(state, downs=()):
+    """What happened in the field, [ms, text with the unfinished word in brackets], and when the keys were pressed."""
+    if not state["changes"] and not downs:
+        return []
+    zero = min([c[0] for c in state["changes"]] + list(downs))
+    events = [(d - zero, "(key)") for d in downs]
+    for at, text, start, end in state["changes"]:
+        events.append((at - zero, text if start < 0 else f"{text[:start]}[{text[start:end]}]{text[end:]}"))
+    return [list(e) for e in sorted(events, key=lambda e: e[0])]
+
+
+@test("typing")
+def typing_soak(k, t):
+    """The same words again and again at a normal speed (a key every 180 ms), straight after opening and a bit later."""
+    bad = []
+    total = 0
+    for wait in (0, 1.5):
+        for word in ("buenos", "muchas", "hola", "casa", "tengo", "luego", "gracias", "mensaje"):
+            k.open()
+            time.sleep(wait)
+            r = k.press(digits(word) + " ", gap=180)
+            time.sleep(0.9)
+            state = k.state()
+            total += 1
+            if digits(state["input"]["text"]).strip() != digits(word):
+                bad.append({"word": word, "wait": wait, "text": state["input"]["text"], "history": history(state, r["downs"])})
+    t.note("complete", f"{total - len(bad)} of {total}")
+    t.note("incomplete", bad)
+    t.check(not bad, f"{len(bad)} of {total} words lost letters: {[(b['word'], b['text']) for b in bad]}")
 
 
 def fast(k, t, gap):
@@ -581,6 +616,7 @@ def fast(k, t, gap):
             lat.append(after[0] - up)
     real_gap = statistics.mean(b - a for a, b in zip(r["downs"], r["downs"][1:]))
     t.note("text", text)
+    t.note("history", history(state, r["downs"]))
     t.note("real_gap_ms", round(real_gap))
     if lat:
         lat.sort()
@@ -591,7 +627,7 @@ def fast(k, t, gap):
     t.shot()
 
 
-@test("fresh")
+@test("typing")
 def record_video(k, t):
     """A short video of a sentence being typed."""
     k.open()
@@ -610,7 +646,7 @@ def record_video(k, t):
     t.check(size > 10000, "no video")
 
 
-@test("fresh")
+@test("features")
 def left_keys(k, t):
     """Tap and hold of the 4 keys on the left (the defaults: SYM, ? …, ¿ ?, ¡ !)."""
     out = {}
@@ -626,7 +662,7 @@ def left_keys(k, t):
     t.shot()
 
 
-@test("fresh")
+@test("features")
 def modes_cycle(k, t):
     """The mode key goes T9 -> Abc -> 123 -> T9 and each mode types."""
     k.open()
@@ -658,7 +694,7 @@ def modes_cycle(k, t):
     k.set_mode("T9")
 
 
-@test("fresh")
+@test("features")
 def language_long_press(k, t):
     """Holding the mode key switches ES -> EN and back; the space bar shows it."""
     k.open()
@@ -680,7 +716,7 @@ def language_long_press(k, t):
     t.check(langs in (["EN", "ES", "EN"], ["ES", "EN", "ES"]), f"holding 3 times gives {langs}")
 
 
-@test("fresh")
+@test("features")
 def language_hold_like_a_finger(k, t):
     """The hold that switches the language, as real fingers do it: short, moving a bit, in the middle of a word."""
     k.open()
@@ -721,7 +757,26 @@ def language_hold_like_a_finger(k, t):
     t.note("attempts", out)
 
 
-@test("fresh")
+@test("typing")
+def first_switch_to_english(k, t):
+    """The first time in English, in the same field: does it propose the next word without leaving the field?"""
+    k.open()
+    k.set_mode("T9")
+    k.hold("soft_key_lf4")
+    time.sleep(1)
+    t.check(k.lang() == "EN", f"holding the mode key: {k.describe()}")
+    t.note("dictionary", k.wait_dictionary())
+    start, words = time.time(), []
+    while not words and time.time() - start < 40:
+        k.type_word("thank")
+        words = k.next_words()
+    t.note("seconds", round(time.time() - start, 1))
+    t.note("suggestions", words)
+    t.shot()
+    t.check(words, "no next word in English until the field is opened again")
+
+
+@test("typing")
 def type_english(k, t):
     """hello / the / how are in English."""
     k.open()
@@ -729,7 +784,7 @@ def type_english(k, t):
     typing(k, t, ["hello", "the", "how are"])
 
 
-@test("fresh")
+@test("typing")
 def next_word_probes_en(k, t):
     """Proposals after everyday English contexts."""
     k.open()
@@ -737,7 +792,7 @@ def next_word_probes_en(k, t):
     probes(k, t, PROBES_EN)
 
 
-@test("fresh")
+@test("features")
 def language_persists(k, t):
     """English stays after hiding the keyboard, in the second field and in a new screen."""
     k.open()
@@ -758,7 +813,7 @@ def language_persists(k, t):
     t.check(set(out.values()) == {"EN"}, f"the language is lost: {out}")
 
 
-@test("fresh")
+@test("features")
 def language_in_other_modes(k, t):
     """Holding the mode key also works in ABC, and does nothing odd in 123."""
     out = {}
@@ -775,7 +830,47 @@ def language_in_other_modes(k, t):
     k.set_mode("T9")
 
 
-@test("fresh", feature="v6")
+@test("features")
+def language_tap_then_hold(k, t):
+    """Someone touches the globe (a tap: the mode changes) and then holds it: does the language change?"""
+    k.open()
+    k.set_mode("T9")
+    before = k.describe()
+    k.tap("soft_key_lf4")
+    time.sleep(0.6)
+    tapped = k.describe()
+    k.hold("soft_key_lf4")
+    time.sleep(1.0)
+    held = k.describe()
+    t.shot()
+    k.set_mode("T9")
+    final = k.lang()
+    t.note("steps", {"before": before, "after_the_tap": tapped, "after_the_hold": held, "back_in_T9": final})
+    t.check(final != before["lang"], f"tap + hold: still {final} (after the tap the mode is {tapped['mode']})")
+
+
+@test("features")
+def language_with_app_hint(k, t):
+    """An app that says "this field is in Spanish": can one still write English in it?"""
+    k.open(locale="es-ES")
+    k.set_mode("T9")
+    out = [k.lang()]
+    if out[0] == "EN":
+        k.hold("soft_key_lf4")
+        time.sleep(1)
+    k.hold("soft_key_lf4")
+    time.sleep(1)
+    out.append(k.lang())
+    k.p.call("focus", field="second")
+    time.sleep(1)
+    k.p.call("focus", field="input")
+    time.sleep(1.2)
+    out.append(k.lang())
+    t.note("at_start, after_hold, after_coming_back", out)
+    t.check(out[1] == "EN", f"the hold does not change the language: {out}")
+
+
+@test("features", feature="v6")
 def language_swipe_on_space(k, t):
     """Swiping on the space bar changes the language, without writing anything."""
     k.open()
@@ -846,7 +941,7 @@ def symbols(k, t, mode):
     return True
 
 
-@test("fresh", feature="v6")
+@test("features", feature="v6")
 def symbol_panel_t9(k, t):
     """SYM in T9 mode: write symbols, delete, go through the tabs, come back."""
     if not symbols(k, t, "T9"):
@@ -878,19 +973,19 @@ def symbol_panel_t9(k, t):
     t.check(k.text().lower() == "hola", f"typing after the panel gives {k.text()!r}")
 
 
-@test("fresh", feature="v6")
+@test("features", feature="v6")
 def symbol_panel_abc(k, t):
     """SYM in ABC mode."""
     symbols(k, t, "ABC")
 
 
-@test("fresh", feature="v6")
+@test("features", feature="v6")
 def symbol_panel_123(k, t):
     """SYM in 123 mode."""
     symbols(k, t, "123")
 
 
-@test("fresh", feature="v6")
+@test("features", feature="v6")
 def emoji_key_opens_smileys(k, t):
     """The smiley of the toolbar opens the smileys tab of the panel."""
     k.open()
@@ -905,7 +1000,7 @@ def emoji_key_opens_smileys(k, t):
         t.check(any(n["text"] in "😀😃😄😁😆😅😂🙂😊" for n in s.all(pkg=PKG) if n["text"]), "no smileys in it")
 
 
-@test("fresh")
+@test("features")
 def landscape(k, t):
     """Landscape: it does not crash and it types."""
     k.p.call("rotate", rotation=1)
@@ -927,7 +1022,7 @@ def landscape(k, t):
     t.check(k.space(), "the keyboard does not come back in portrait")
 
 
-@test("fresh")
+@test("features")
 def predictions_survive_a_kill(k, t):
     """Android kills the keyboard right after it has learned its n-grams: are they still there afterwards?"""
     k.open()
@@ -938,13 +1033,16 @@ def predictions_survive_a_kill(k, t):
     time.sleep(2)
     select_ime()
     t.note("seconds_to_learn", k.wait_predictions())
+    t.note("learned_rows_before_the_kill", {x: n for x, n in row_counts().items() if "mind_reader" in x and n})
     shell(f"kill -9 $(pidof {PKG})")
+    mark = k.r.log.mark()
     time.sleep(3)
     select_ime()
     try:
         t.note("seconds_after_the_kill", k.wait_predictions(timeout=60))
     except AssertionError as e:
         t.check(False, f"after the kill: {e}")
+        t.note("log", [x[31:] for x in k.r.log.since(mark, r"MindReader(Store)?: (Loaded|Factory|Imported|Aborting)")][-6:])
     t.shot()
 
 
@@ -1091,11 +1189,10 @@ class Runner:
         probe_.start()
         k = Keyboard(probe_)
         k.r = self
-        suites = [("fresh", self.args.apk)]
-        if self.args.old_apk and Path(self.args.old_apk).exists():
-            suites.append(("upgrade", self.args.old_apk))
-        for suite, apk in suites:
-            tests = [x for x in TESTS if x["suite"] == suite and (not only or only.search(x["name"]) or x["name"] in ("fresh_install_defaults", "predictions_ready", "enable_english_in_settings", "old_release_in_use", "install_over_old_release"))]
+        for suite in self.args.suite.split(","):
+            apk = self.args.old_apk if suite == "upgrade" else self.args.apk
+            wanted = ("upgrade",) if suite == "upgrade" else ("setup", suite)
+            tests = [x for x in TESTS if x["suite"] in wanted and (not only or only.search(x["name"]) or x["name"] in ("fresh_install_defaults", "predictions_ready", "enable_english_in_settings", "old_release_in_use", "install_over_old_release"))]
             if only and not any(only.search(x["name"]) for x in tests):
                 continue
             try:
@@ -1106,7 +1203,7 @@ class Runner:
                 self.write()
                 continue
             for i, entry in enumerate(tests):
-                self.run_one(entry, k)
+                self.run_one({**entry, "suite": suite}, k)
                 self.write()
                 dead = [r for r in self.results if r["suite"] == suite and any("keyboard does not appear" in x for x in r["failures"])]
                 if i == 3 and len(dead) == 4:
@@ -1159,28 +1256,8 @@ class Runner:
                 print("   the probe is dead:", e)
 
     def write(self):
-        count = {s: sum(1 for r in self.results if r["status"] == s) for s in ("pass", "fail", "error")}
-        crashes = sum(len(r["notes"].get("crashes", [])) for r in self.results)
-        meta = {"sha": self.args.sha, "branch": self.args.branch, "device": getattr(self, "device", {}), "counts": count,
-                "crashes": crashes, "seconds": round(time.time() - self.started)}
-        (self.out / "results.json").write_text(json.dumps({**meta, "tests": self.results}, ensure_ascii=False, indent=1))
-
-        md = [f"# {self.args.branch} {self.args.sha[:8]}: {count['pass']} pass, {count['fail']} fail, {count['error']} error, {crashes} crashes", "",
-              f"Android {meta['device'].get('android')}, {meta['device'].get('locale')}, {meta['seconds']} s", "",
-              "| | Test | Suite | s | Problems |", "|---|---|---|---|---|"]
-        for r in self.results:
-            problems = "<br>".join(x.replace("|", "\\|").replace("\n", " ")[:400] for x in r["failures"])
-            md.append(f"| {r['status']} | {r['name']}{' (v6)' if r['feature'] else ''} | {r['suite']} | {r['seconds']} | {problems} |")
-        for r in self.results:
-            for x in r["notes"].get("probes", []):
-                if x is r["notes"]["probes"][0]:
-                    md += ["", f"## {r['name']}: {r['notes'].get('score')}", "", "| Context | Proposals | Expected ones found |", "|---|---|---|"]
-                md.append(f"| {x['context']} | {' · '.join(x['suggestions'])} | {', '.join(x['hits']) or '-'} |")
-        for r in self.results:
-            if r["shots"]:
-                md += ["", f"## {r['name']}", "", r["doc"], "", " ".join(f"<img src=\"shots/{s}\" width=\"200\">" for s in r["shots"])]
-        (self.out / "summary.md").write_text("\n".join(md) + "\n")
-
+        report.write(self.out, {"sha": self.args.sha, "branch": self.args.branch, "device": getattr(self, "device", {}),
+                                "seconds": round(time.time() - self.started)}, self.results)
         if self.log:
             keep = [x for x in self.log.since(0, r"tt9|AndroidRuntime|ANR in|Fatal signal|InputMethodManagerService") if "tt9probe" not in x]
             (self.out / "logcat.txt").write_text("\n".join(keep[-20000:]) + "\n")
@@ -1192,6 +1269,7 @@ def main():
     parser.add_argument("--host", required=True, type=Path)
     parser.add_argument("--old-apk", type=Path)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--suite", default="typing,features,upgrade", help="comma-separated")
     parser.add_argument("--only", help="regular expression on the test names")
     parser.add_argument("--sha", default="local")
     parser.add_argument("--branch", default="local")

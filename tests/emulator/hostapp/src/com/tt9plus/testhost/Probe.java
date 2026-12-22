@@ -225,7 +225,7 @@ public class Probe extends Instrumentation {
 		return onMain((activity, out) -> {
 			JSONArray changes = new JSONArray();
 			for (Object[] change : ChatActivity.changes) {
-				changes.put(new JSONArray().put(change[0]).put(change[1]));
+				changes.put(new JSONArray(change));
 			}
 			if (clear) {
 				ChatActivity.changes.clear();

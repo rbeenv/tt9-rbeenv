@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write # only to push to the branch "emulator-results"
+  contents: read
 
 defaults:
   run:
@@ -24,9 +24,9 @@ env:
   ORG_GRADLE_PROJECT_tt9Dictionaries: es,en
 
 jobs:
-  emulator:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
     # The dictionaries of the other 50 languages (900 MB) never get into the APK: they are left out.
     # The depth is the same as in build-fork.yml, because the version code is the number of commits.
@@ -51,8 +51,7 @@ jobs:
 
     - name: Build the test host
       run: |
-        mkdir -p out
-        tests/emulator/hostapp/build.sh host.apk 2>&1 | tee out/build-host.txt
+        tests/emulator/hostapp/build.sh host.apk
 
     - name: Setup Gradle
       uses: gradle/gradle-build-action@v3
@@ -84,16 +83,53 @@ jobs:
     - name: Download the public release
       run: curl -fsSL --retry 3 -o old.apk "https://github.com/${{ github.repository }}/releases/latest/download/TT9-Plus.apk" || echo "::warning::no public release"
 
+    - name: Keep the APKs for the tests
+      uses: actions/upload-artifact@v4
+      with:
+        name: apks
+        path: "*.apk"
+        compression-level: 0
+        retention-days: 3
+    - name: Keep the log of a failed build
+      if: failure()
+      run: |
+        mkdir -p out
+        [ ! -f build.log ] || tail -c 60000 build.log > out/build-apk.txt
+    - uses: actions/upload-artifact@v4
+      if: failure()
+      with:
+        name: results-build
+        path: out
+        retention-days: 3
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [typing, features, upgrade]
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        filter: blob:none
+        sparse-checkout: tests/emulator
+    - uses: actions/download-artifact@v4
+      with:
+        name: apks
+
     - name: Enable KVM
       run: |
         echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
         sudo udevadm control --reload-rules
         sudo udevadm trigger --name-match=kvm
         pip install --quiet --break-system-packages pillow
+        mkdir -p out
 
     # Pixel 5: 1080x2340. google_apis images are rootable, the ones with Play Store are not.
+    # The tests themselves never fail this step: see the job "results".
     - name: Run the tests on the emulator
-      id: tests
       uses: reactivecircus/android-emulator-runner@v2
       with:
         api-level: 34
@@ -105,25 +141,47 @@ jobs:
         disk-size: 6000M
         disable-animations: true
         emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
-        script: python3 -u tests/emulator/run_tests.py --apk new.apk --old-apk old.apk --host host.apk --out out --sha ${{ github.sha }} --branch ${{ github.ref_name }} 2>&1 | tee out/run.txt; exit ${PIPESTATUS:-0}
+        script: python3 -u tests/emulator/run_tests.py --suite ${{ matrix.suite }} --apk new.apk --old-apk old.apk --host host.apk --out out --sha ${{ github.sha }} --branch ${{ github.ref_name }} 2>&1 | tee out/run.txt
 
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: results-${{ matrix.suite }}
+        path: out
+        retention-days: 3
+
+  results:
+    needs: [build, test]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # to push to the branch "emulator-results"
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        filter: blob:none
+        sparse-checkout: tests/emulator
+    - uses: actions/download-artifact@v4
+      with:
+        pattern: results-*
+        path: parts
     - name: Publish the results
-      if: always() && !cancelled()
       env:
         GITHUB_TOKEN: ${{ github.token }}
       run: |
-        mkdir -p out
-        [ -f build.log ] && tail -c 30000 build.log > out/build-apk.txt
-        [ -f out/summary.md ] && cat out/summary.md | sed '/<img/d' >> "$GITHUB_STEP_SUMMARY"
+        mkdir -p parts
+        cd parts && for d in results-*; do [ ! -d "$d" ] || mv "$d" "${d#results-}"; done && cd ..
+        python3 tests/emulator/report.py parts out
+        sed '/<img/d' out/summary.md >> "$GITHUB_STEP_SUMMARY"
         tests/emulator/publish_results.sh out
-
     - name: Verdict
       run: |
         python3 - <<'PY'
         import json, sys
         r = json.load(open("out/results.json"))
         print(r["counts"], "crashes:", r["crashes"])
-        bad = [t["name"] for t in r["tests"] if t["status"] != "pass"]
+        bad = [f"{t['suite']}/{t['name']}" for t in r["tests"] if t["status"] != "pass"]
         print("\n".join(bad))
-        sys.exit(1 if bad else 0)
+        sys.exit(1 if bad or not r["tests"] else 0)
         PY
