@@ -9,8 +9,10 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
+import io.github.sspanak.tt9.languages.Language;
 import io.github.sspanak.tt9.languages.LanguageCollection;
 import io.github.sspanak.tt9.util.Logger;
+import io.github.sspanak.tt9.util.sys.SystemSettings;
 
 class SettingsInput extends SettingsHacks {
 	SettingsInput(Context context) { super(context); }
@@ -72,6 +74,40 @@ class SettingsInput extends SettingsHacks {
 
 		getPrefsEditor().putStringSet("pref_languages", validLanguageIds);
 		getPrefsEditor().apply();
+	}
+
+
+	/**
+	 * TT9 Plus: enables Spanish and English, once. Having a dictionary loaded does not enable the
+	 * language, and with a single enabled language there is nothing to switch to. It runs only one time,
+	 * so any of them can be disabled later. Requires an initialized LanguageCollection.
+	 */
+	public void enableSpanishAndEnglishOnce() {
+		if (prefs.getBoolean("pref_spanish_english_enabled_once", false)) {
+			return;
+		}
+
+		final Language spanish = LanguageCollection.getByLocale("es_ES");
+		final Language english = LanguageCollection.getByLocale("en");
+		if (spanish == null || english == null) {
+			return;
+		}
+
+		// there is only one Spanish, so use it for es_MX, es_AR, etc. too, instead of defaulting to English
+		if (!prefs.contains("pref_input_language") && SystemSettings.getLocale().startsWith("es")) {
+			saveInputLanguage(spanish.getId());
+		}
+
+		final ArrayList<Integer> enabled = getEnabledLanguageIds();
+		if (!enabled.contains(spanish.getId())) {
+			enabled.add(spanish.getId());
+		}
+		if (!enabled.contains(english.getId())) {
+			enabled.add(english.getId());
+		}
+		saveEnabledLanguageIds(enabled);
+
+		getPrefsEditor().putBoolean("pref_spanish_english_enabled_once", true).apply();
 	}
 
 

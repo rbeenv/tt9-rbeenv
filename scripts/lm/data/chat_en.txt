@@ -1,0 +1,1727 @@
+# WhatsApp-style messages in English, handwritten to train the model (CC0).
+hi, how are you?
+hi, how are you doing?
+hi there
+hi everyone
+hey, how are you?
+hey, how's it going?
+hey, what's up?
+hey, are you there?
+hey, are you free tonight?
+hey, long time no see
+hello, how are you today?
+hello everyone
+good morning
+good morning everyone
+good morning, how are you?
+good morning, my love
+good afternoon
+good evening
+good night
+good night, sweet dreams
+good night, see you tomorrow
+good luck
+good luck with your exam
+good luck tomorrow
+good to hear from you
+good to know
+good idea
+good for you
+good point
+how are you?
+how are you feeling?
+how are you feeling today?
+how are you doing?
+how are things?
+how are the kids?
+how are your parents?
+how is everything going?
+how is your mum?
+how is the new job?
+how was your day?
+how was your weekend?
+how was your trip?
+how was the party?
+how was work?
+how was the movie?
+how did it go?
+how did you sleep?
+how did you know?
+how do you know?
+how do you feel?
+how do I get there?
+how does it work?
+how long will it take?
+how long are you staying?
+how long have you been waiting?
+how much is it?
+how much does it cost?
+how much time do we have?
+how many people are coming?
+how many do you want?
+how about you?
+how about tomorrow?
+how about lunch?
+how about we meet at six?
+how old is she?
+how old are you?
+how far is it?
+how come?
+what are you doing?
+what are you doing tonight?
+what are you doing this weekend?
+what are you doing tomorrow?
+what are you talking about?
+what are you thinking?
+what are you having for lunch?
+what are we going to do?
+what are the plans for today?
+what time is it?
+what time are you coming?
+what time do you finish work?
+what time do you want to meet?
+what time does it start?
+what time does the shop close?
+what time is dinner?
+what time is the meeting?
+what time shall we meet?
+what time works for you?
+what time will you be home?
+what do you think?
+what do you want?
+what do you want to do?
+what do you want to eat?
+what do you mean?
+what do you need?
+what do we need from the shop?
+what did you do today?
+what did you say?
+what did she say?
+what did you have for dinner?
+what does that mean?
+what happened?
+what happened last night?
+what is it?
+what is your address?
+what is the plan?
+what is wrong?
+what's up?
+what's going on?
+what's the matter?
+what's the plan?
+what's your name?
+what's for dinner?
+what's new?
+what's the address?
+what's the weather like?
+what a day
+what a game
+what a surprise
+what a shame
+what a beautiful day
+what else?
+what if it rains?
+what about you?
+what about tomorrow?
+where are you?
+where are you going?
+where are you now?
+where are you from?
+where are we meeting?
+where are my keys?
+where do you live?
+where do you want to go?
+where did you go?
+where did you park?
+where is it?
+where is everyone?
+where shall we meet?
+when are you coming?
+when are you coming home?
+when are you free?
+when are you leaving?
+when do you get back?
+when do you start?
+when is your birthday?
+when is the party?
+when can we meet?
+when can I see you?
+when I get home
+when I was a kid
+when you have time
+when you get home
+when you get there
+who is it?
+who is coming?
+who is going to be there?
+who won?
+who told you that?
+who wants to play tomorrow?
+why not?
+why are you up so late?
+why are you laughing?
+why don't we go out?
+why don't you come over?
+why didn't you tell me?
+why didn't you call me?
+why do you ask?
+I'm fine, thanks
+I'm fine, how about you?
+I'm good, thanks
+I'm good, and you?
+I'm going to bed
+I'm going to be late
+I'm going to be a bit late
+I'm going to the gym
+I'm going to the shop
+I'm going to the shop, do you need anything?
+I'm going to the beach
+I'm going to the doctor
+I'm going to work
+I'm going to sleep
+I'm going to call you later
+I'm going to have a shower
+I'm going to have dinner
+I'm going to make some coffee
+I'm going to miss you
+I'm going to see my parents
+I'm going to try
+I'm going to need your help
+I'm going to stay home
+I'm going home
+I'm going out tonight
+I'm going on holiday
+I'm going crazy
+I'm on my way
+I'm on my way home
+I'm on my way back
+I'm on the bus
+I'm on the train
+I'm on the phone
+I'm on holiday
+I'm at home
+I'm at work
+I'm at the gym
+I'm at the station
+I'm at the airport
+I'm at the supermarket
+I'm at the pub
+I'm here
+I'm outside
+I'm almost there
+I'm almost ready
+I'm ready
+I'm not sure
+I'm not sure yet
+I'm not feeling well
+I'm not hungry
+I'm not going
+I'm not going to make it
+I'm not at home
+I'm not in the mood
+I'm not working tomorrow
+I'm not angry
+I'm so tired
+I'm so sorry
+I'm so happy
+I'm so excited
+I'm so proud of you
+I'm so hungry
+I'm so bored
+I'm so glad you came
+I'm so glad to hear that
+I'm sorry
+I'm sorry to hear that
+I'm sorry for being late
+I'm sorry I'm late
+I'm sorry I can't make it
+I'm sorry about yesterday
+I'm sorry, I forgot
+I'm sure
+I'm sure it will be fine
+I'm sure you'll do great
+I'm really tired
+I'm really sorry
+I'm really looking forward to it
+I'm really happy for you
+I'm very happy
+I'm very busy today
+I'm very proud of you
+I'm just kidding
+I'm just leaving now
+I'm just about to leave
+I'm just watching TV
+I'm just having breakfast
+I'm looking for my keys
+I'm looking forward to it
+I'm looking forward to seeing you
+I'm working from home today
+I'm working late tonight
+I'm working on it
+I'm waiting for the bus
+I'm waiting for you
+I'm waiting outside
+I'm watching a movie
+I'm watching the match
+I'm cooking dinner
+I'm making dinner
+I'm driving, I'll call you later
+I'm running late
+I'm leaving now
+I'm leaving in five minutes
+I'm coming
+I'm coming home
+I'm having lunch
+I'm having a bad day
+I'm in a meeting
+I'm in bed
+I'm in the car
+I'm in the shower
+I'm in town
+I'm in love
+I'm starving
+I'm sick
+I'm exhausted
+I'm thinking of you
+I'm trying to sleep
+I'm trying my best
+I'm tired
+I'm bored
+I'm free tomorrow
+I'm free after six
+I'm glad you like it
+I'm glad you're ok
+I'm afraid I can't
+I'm afraid not
+I'm back
+I'm back home
+I'm feeling much better
+I'm feeling a bit better today
+I'm feeling sick
+I'm fed up with this
+I'm fed up with work
+I'm sick of this weather
+I'll be there
+I'll be there soon
+I'll be there in ten minutes
+I'll be there in five
+I'll be there in a minute
+I'll be home soon
+I'll be home late
+I'll be home around seven
+I'll be right back
+I'll be right there
+I'll be late
+I'll be back later
+I'll be fine
+I'll be waiting for you
+I'll call you
+I'll call you later
+I'll call you back
+I'll call you tomorrow
+I'll call you when I'm done
+I'll call you tonight
+I'll let you know
+I'll let you know tomorrow
+I'll let you know when I get there
+I'll see you later
+I'll see you tomorrow
+I'll see you there
+I'll see you at eight
+I'll see what I can do
+I'll text you later
+I'll text you the address
+I'll text you when I leave
+I'll send you the details
+I'll send you the link
+I'll send you a picture
+I'll send you a message
+I'll tell you later
+I'll tell you all about it
+I'll do it
+I'll do it later
+I'll do my best
+I'll get back to you
+I'll get some milk
+I'll bring some beers
+I'll bring dessert
+I'll have a look
+I'll have a coffee
+I'll have to check
+I'll have to think about it
+I'll make dinner
+I'll pay you back
+I'll pay for dinner
+I'll meet you there
+I'll meet you outside
+I'll come over later
+I'll come with you
+I'll ask him
+I'll ask her
+I'll try
+I'll try to be there
+I'll wait for you
+I'll wait here
+I'll take the bus
+I'll take it
+I'll never forget it
+I'll think about it
+I'll miss you
+I'll check and let you know
+I've got to go
+I've got a meeting
+I've got a headache
+I've got an idea
+I've got good news
+I've got work tomorrow
+I've got a lot of work
+I've been waiting for ages
+I've been working all day
+I've been so busy
+I've been thinking about you
+I've been trying to call you
+I've had a long day
+I've had enough
+I've just arrived
+I've just got home
+I've just finished work
+I've just seen your message
+I've just woken up
+I've lost my keys
+I've lost my phone
+I've never been there
+I've never seen it
+I've no idea
+I've already eaten
+I've already told you
+I've already seen it
+I've sent you an email
+I've finished
+I'd love to
+I'd love to come
+I'd love to see you
+I'd like to go
+I'd like to see it
+I'd like that
+I'd rather stay home
+I'd rather not
+I'd say yes
+I have to go
+I have to go now
+I have to go to work
+I have to work tomorrow
+I have to work late
+I have to finish this
+I have to study
+I have to get up early
+I have to tell you something
+I have no idea
+I have a question
+I have a meeting at ten
+I have a headache
+I have a surprise for you
+I have a doctor's appointment
+I have a cold
+I have an exam
+I have so much work to do
+I have been there before
+I haven't eaten yet
+I haven't seen him
+I haven't decided yet
+I haven't finished yet
+I haven't heard from her
+I haven't got time
+I had a great time
+I had a lovely time
+I had a really good day
+I had a bad day
+I had a dream about you
+I had to work
+I had fun
+I need to talk to you
+I need to go
+I need to go to the shop
+I need to go to the bank
+I need to sleep
+I need to buy a present
+I need to finish this first
+I need to charge my phone
+I need a coffee
+I need a drink
+I need a favour
+I need your help
+I need you
+I need some help
+I need more time
+I want to go
+I want to go home
+I want to see you
+I want to sleep
+I want to be with you
+I want to come too
+I want you to know
+I want a pizza
+I want one
+I don't know
+I don't know what to do
+I don't know what to say
+I don't know what to wear
+I don't know yet
+I don't know why
+I don't know where it is
+I don't know how to do it
+I don't know if I can make it
+I don't think so
+I don't think I can come
+I don't think it's a good idea
+I don't think he's coming
+I don't want to go
+I don't want to
+I don't want to talk about it
+I don't want to be late
+I don't like it
+I don't like him
+I don't feel well
+I don't feel like going out
+I don't feel like cooking
+I don't have time
+I don't have any money
+I don't have my wallet
+I don't have your number
+I don't care
+I don't mind
+I don't understand
+I don't remember
+I don't believe it
+I don't believe you
+I don't need anything
+I don't work on Mondays
+I didn't know that
+I didn't see your message
+I didn't mean to
+I didn't mean it
+I didn't sleep well
+I didn't do it
+I didn't go
+I didn't get it
+I didn't have time
+I can't
+I can't wait
+I can't wait to see you
+I can't wait for the weekend
+I can't believe it
+I can't come tonight
+I can't make it
+I can't make it tonight
+I can't find my keys
+I can't find it
+I can't sleep
+I can't talk right now
+I can't hear you
+I can't remember
+I can't stop laughing
+I can't do it
+I can't afford it
+I can come over later
+I can pick you up
+I can help you
+I can do it tomorrow
+I can see you
+I could use a drink
+I couldn't sleep
+I couldn't find it
+I couldn't agree more
+I couldn't come yesterday
+I think so
+I think so too
+I think it's a good idea
+I think it's great
+I think it's on Friday
+I think you're right
+I think I'm going to stay home
+I think I'm sick
+I think I left my phone at yours
+I think I'll go to bed
+I think we should go
+I think we should talk
+I thought you were coming
+I thought it was tomorrow
+I thought about you today
+I hope so
+I hope not
+I hope you're well
+I hope you're ok
+I hope you feel better soon
+I hope you have a great day
+I hope you had a good time
+I hope you like it
+I hope everything goes well
+I hope to see you soon
+I love you
+I love you so much
+I love you too
+I love it
+I love this song
+I love your hair
+I love that place
+I like it
+I like it a lot
+I like that idea
+I like you
+I miss you
+I miss you too
+I miss my family
+I missed the bus
+I missed you today
+I missed my train
+I know
+I know what you mean
+I know how you feel
+I know the feeling
+I know a good place
+I just got home
+I just got here
+I just got your message
+I just woke up
+I just wanted to say thank you
+I just wanted to check
+I just saw your message
+I just finished work
+I just want to sleep
+I was at work
+I was asleep
+I was about to call you
+I was in the shower
+I was just thinking about you
+I was wondering if you could help me
+I was going to tell you
+I was there yesterday
+I was so tired
+I wish I could
+I wish you were here
+I wish I was there
+I wonder what happened
+I would love to
+I would love to come
+I would like to go
+I wouldn't worry about it
+I should be home by six
+I should go
+I should have told you
+I should be able to come
+I saw your sister today
+I saw it last night
+I saw that
+I said no
+I told you
+I told you so
+I told him already
+I tried calling you
+I forgot
+I forgot to tell you
+I forgot my keys
+I forgot about it
+I feel much better
+I feel sick
+I feel terrible
+I feel so much better now
+I feel bad about it
+I found it
+I found a job
+I found a great place
+I got it
+I got the job
+I got your message
+I got stuck in traffic
+I got you a present
+I got up late
+I agree
+I agree with you
+I bet
+I bought some bread
+I bought the tickets
+I finish work at five
+I finish at six
+I get it
+I get off work at five
+I went to the doctor today
+I went to bed early
+I went shopping
+I went out last night
+I work tomorrow
+I won't be long
+I won't be there
+I won't tell anyone
+I won't be able to come
+I will be there
+I will call you tomorrow
+I will let you know
+I will miss you
+I really want to go
+I really miss you
+I really like it
+I really need a holiday
+I really enjoyed it
+I swear
+I am so tired
+I am on my way
+I am going to bed
+I am not sure
+see you
+see you later
+see you soon
+see you tomorrow
+see you tonight
+see you there
+see you then
+see you at six
+see you in a bit
+see you in a minute
+see you next week
+see you on Friday
+see you on Saturday
+see you around
+see you at the party
+thank you
+thank you so much
+thank you very much
+thank you for everything
+thank you for your help
+thank you for coming
+thank you for the present
+thank you for letting me know
+thank you, that's very kind
+thank you all
+thanks
+thanks a lot
+thanks for everything
+thanks for the invite
+thanks for letting me know
+thanks for your help
+thanks for coming
+thanks for asking
+thanks for the lift
+thanks for dinner
+thanks for understanding
+thanks, you too
+thanks anyway
+thanks so much
+you're welcome
+you're right
+you're so sweet
+you're so funny
+you're not going to believe this
+you're going to love it
+you're late
+you're the best friend ever
+you're amazing
+you're crazy
+you're kidding
+you look great
+you look amazing
+you look tired
+you too
+you should come
+you should see it
+you should go to the doctor
+you should try it
+you can do it
+you can stay here
+you can come with us
+you can call me anytime
+you know what?
+you know what I mean
+you know me
+you never know
+you have to see this
+you have to try it
+you don't have to
+you don't have to come
+you don't need to
+you didn't tell me
+you were great
+you were right
+you will be fine
+you'll be fine
+you'll love it
+you'll see
+you've got this
+are you ok?
+are you okay?
+are you coming?
+are you coming tonight?
+are you coming home?
+are you free?
+are you free tomorrow?
+are you free this weekend?
+are you home?
+are you home yet?
+are you at home?
+are you at work?
+are you there?
+are you ready?
+are you sure?
+are you awake?
+are you busy?
+are you hungry?
+are you going to the party?
+are you going to be late?
+are you serious?
+are you kidding me?
+are you still there?
+are you still awake?
+are you still coming?
+are you feeling better?
+are you alright?
+are you working today?
+are we still meeting tomorrow?
+are we going out tonight?
+are they coming?
+can you call me?
+can you call me later?
+can you help me?
+can you help me with something?
+can you come over?
+can you come?
+can you pick me up?
+can you pick up the kids?
+can you send me the link?
+can you send me the photo?
+can you send it to me?
+can you tell me?
+can you believe it?
+can you hear me?
+can you get some milk?
+can you buy some bread?
+can you do me a favour?
+can you talk?
+can you make it?
+can you wait for me?
+can I call you?
+can I call you later?
+can I ask you something?
+can I come?
+can I borrow your car?
+can I bring a friend?
+can I have some?
+can I get a lift?
+can we meet tomorrow?
+can we talk?
+can't wait
+can't wait to see you
+could you help me?
+could you call me?
+could you pick me up?
+could you repeat that?
+do you want to come?
+do you want to come over?
+do you want to go out?
+do you want to go for a drink?
+do you want to go to the cinema?
+do you want to have dinner?
+do you want to meet up?
+do you want to watch a movie?
+do you want anything?
+do you want some coffee?
+do you want me to come?
+do you want me to pick you up?
+do you need anything?
+do you need a lift?
+do you need help?
+do you know what time it is?
+do you know where he is?
+do you know him?
+do you know if they are coming?
+do you like it?
+do you like sushi?
+do you have time?
+do you have a minute?
+do you have any plans?
+do you have her number?
+do you think so?
+do you think it will rain?
+do you remember me?
+do you remember that night?
+do you mind?
+do you miss me?
+do you love me?
+did you eat?
+did you get home ok?
+did you get my message?
+did you get the tickets?
+did you hear about Tom?
+did you hear that?
+did you have a good time?
+did you have fun?
+did you like it?
+did you see that?
+did you see the match?
+did you sleep well?
+did you call her?
+did you find it?
+did you know that?
+didn't you know?
+don't worry
+don't worry about it
+don't worry, I'll do it
+don't worry, be happy
+don't forget
+don't forget to call me
+don't forget your keys
+don't be late
+don't be silly
+don't be sad
+don't cry
+don't tell anyone
+don't tell him
+don't go
+don't wait for me
+don't wait up
+don't you think?
+don't say that
+don't give up
+don't know yet
+have a great day
+have a good day
+have a nice day
+have a good time
+have a good weekend everyone
+have a great weekend
+have a great time
+have a safe trip
+have a safe journey
+have a good night
+have a good one
+have a look at this
+have fun
+have fun tonight
+have you eaten?
+have you seen my phone?
+have you seen this?
+have you seen that film?
+have you finished?
+have you been there?
+have you decided?
+have you got a minute?
+have you got my charger?
+have you had lunch?
+have you spoken to him?
+haven't seen you in ages
+happy birthday
+happy birthday, mate
+happy birthday to you
+happy new year
+happy new year everyone
+happy christmas
+happy anniversary
+happy friday
+happy easter
+happy to help
+happy mother's day
+merry christmas
+merry christmas everyone
+congratulations
+congratulations on the new job
+congrats
+let me know
+let me know if you need anything
+let me know if you're coming
+let me know when you're free
+let me know when you get home
+let me know when you get there
+let me know when you arrive
+let me know what you think
+let me know what time
+let me know how it goes
+let me know tomorrow
+let me see
+let me think about it
+let me check
+let me try
+let me help you
+let's go
+let's go out tonight
+let's go to the beach
+let's go for a walk
+let's do it
+let's meet at six
+let's meet tomorrow
+let's meet up soon
+let's have lunch
+let's have a drink
+let's see
+let's see what happens
+let's talk later
+let's order pizza
+let's get a coffee
+let's wait and see
+let's not
+no problem
+no problem at all
+no worries
+no worries at all
+no thanks
+no way
+no idea
+no, not yet
+no, I can't
+no, I don't
+no, I'm fine
+no, sorry
+no rush
+no one knows
+no one is here
+not bad
+not bad, you?
+not much
+not much, you?
+not really
+not sure yet
+not today
+not at all
+not now
+not again
+not too late
+yes please
+yes, of course
+yes, I am
+yes, I do
+yes, I'm coming
+yes, that's fine
+yes, sounds good
+yes, I think so
+yeah sure
+yeah, I know
+yeah, me too
+yeah, sounds great
+yep
+nope
+ok
+ok, see you then
+ok, sounds good
+ok, no problem
+ok, thanks
+ok, let me know
+ok cool
+okay, I'll be there
+sure
+sure, no problem
+sure, why not?
+sure, what time?
+sure thing
+of course
+of course I will
+of course you can
+of course not
+absolutely
+exactly
+perfect
+perfect, thanks
+perfect, see you then
+great
+great, thanks
+great, see you there
+great job
+great news
+great idea
+sounds good
+sounds good to me
+sounds great
+sounds like a plan
+sounds like fun
+cool
+nice
+nice one
+nice to meet you
+nice to hear from you
+nice to see you
+nice job
+nice pictures
+awesome
+lovely
+lovely to see you
+lovely to hear from you
+lol that's so funny
+lol I know
+haha that's funny
+haha so true
+haha no way
+that's great
+that's great news
+that's awesome
+that's fine
+that's fine with me
+that's fine by me
+that's ok
+that's okay
+that's true
+that's right
+that's not true
+that's not fair
+that's not the point
+that's what I thought
+that's what I said
+that's why I called
+that's very kind of you
+that's a good idea
+that's a shame
+that's a lot of money
+that's a great idea
+that's so cute
+that's so cool
+that's so nice of you
+that's crazy
+that's too bad
+that's enough
+that's all
+that's all I know
+that would be great
+that would be nice
+that would be perfect
+that was fun
+that was close
+that was amazing
+that looks great
+that looks delicious
+that makes sense
+that depends
+this is so good
+this is my new number
+this is amazing
+this is not funny
+this is the best day ever
+this weekend
+this week is crazy
+this place is amazing
+it's ok
+it's okay
+it's fine
+it's fine, don't worry
+it's a long story
+it's a surprise
+it's a beautiful day
+it's a pity
+it's a good price
+it's a great place
+it's about time
+it's all good
+it's all my fault
+it's getting late
+it's getting cold
+it's going to rain
+it's going to be fun
+it's going to be great
+it's going to be ok
+it's going well
+it's been a long day
+it's been a while
+it's been ages
+it's so cold
+it's so hot today
+it's so good
+it's so funny
+it's so nice to see you
+it's not my fault
+it's not that bad
+it's not fair
+it's not working
+it's not a problem
+it's not easy
+it's not far
+it's not raining
+it's not for me
+it's too late
+it's too expensive
+it's too early
+it's too hot
+it's very nice
+it's very cold
+it's really good
+it's really hot
+it's really cold today
+it's raining
+it's raining again
+it's my birthday
+it's my turn
+it's my day off
+it's my favourite
+it's up to you
+it's your turn
+it's your choice
+it's me
+it's time to go
+it's nothing
+it's true
+it's over
+it's Friday
+it's ready
+it's worth it
+it's just a cold
+it's just a joke
+it was great to see you
+it was great
+it was so much fun
+it was a great night
+it was a joke
+it was nice meeting you
+it was nice to see you
+it was good to see you
+it was my fault
+it was really good
+it was delicious
+it will be fine
+it will be fun
+it will be ok
+it would be great
+it would be nice
+it doesn't matter
+it doesn't work
+it doesn't make sense
+it depends
+it depends on the weather
+it depends on you
+it takes an hour
+it takes ages
+it starts at eight
+it looks good
+it looks like rain
+it looks amazing
+it hurts
+it happens
+it happened again
+is it ok if I come later?
+is it raining there?
+is it far?
+is it true?
+is it good?
+is it open?
+is it still on?
+is it possible?
+is everything ok?
+is everything alright?
+is anyone there?
+is there anything I can do?
+is there a problem?
+is there any food left?
+is he ok?
+is he coming?
+is she coming?
+is she ok?
+is that ok?
+is that you?
+is that true?
+is this your number?
+is this yours?
+isn't it?
+if you want
+if you want to
+if you like
+if you have time
+if you can
+if you can't make it, that's fine
+if you need me, call me
+if you change your mind, let me know
+if it rains we can stay in
+if I can
+if I have time
+if not, no worries
+he is at work
+he is my brother
+he is not here
+he's at home
+he's asleep
+he's not coming
+he's so cute
+he's so funny
+he's a good friend
+he's on his way
+he's fine
+he's sick
+he said yes
+he said no
+he said he was sorry
+he told me yesterday
+he doesn't know
+he doesn't want to
+he didn't come
+he didn't say anything
+he called me
+he will be there
+he wants to come
+he works a lot
+she is my sister
+she is so beautiful
+she is at school
+she's at work
+she's fine
+she's better now
+she's on her way
+she's my best friend
+she's pregnant
+she's not here
+she said yes
+she said no
+she said she was busy
+she told me everything
+she doesn't know yet
+she didn't call
+she called me yesterday
+she loves you
+she loves it
+she wants to come
+we are here
+we are on our way
+we are going to the beach
+we are going to be late
+we are at the restaurant
+we are having dinner
+we are waiting for you
+we are so happy
+we're here
+we're home
+we're on our way
+we're going to the pub
+we're going out for dinner
+we're going to miss the train
+we're late
+we're leaving now
+we're almost there
+we're having a party
+we have to go
+we have time
+we have a problem
+we have a new car
+we have plenty of time
+we had a great time
+we had so much fun
+we had dinner already
+we need to talk
+we need to go
+we need milk and eggs
+we need more time
+we can go together
+we can go tomorrow
+we can meet at the station
+we can talk later
+we can take my car
+we could go to the park
+we could go for a walk
+we should meet up soon
+we should go there
+we should do this again
+we should celebrate
+we won
+we lost
+we went to the park
+we will see
+we will be there
+we'll see
+we'll be there
+we'll be late
+we'll talk later
+we'll have fun
+we'll miss you
+we love you
+we miss you
+we just got here
+we don't have time
+we don't need it
+we didn't go
+they are here
+they are coming
+they are so cute
+they are on holiday
+they said it was fine
+they want to come
+they won
+they don't know
+they're here
+they're late
+they're so nice
+there is no rush
+there is nothing to do
+there is a problem
+there's no hurry
+there's no one here
+there's no food in the house
+there's so much traffic
+there's a party on Saturday
+there's nothing to eat
+there's something I need to tell you
+there are so many people here
+there are no tickets left
+there you go
+here you go
+here we go
+here we go again
+here is the address
+here I am
+going to bed
+going to be late
+going to the gym
+going home now
+got it
+got it, thanks
+gotta go
+gonna be late
+get well soon
+get some sleep
+get some rest, you'll feel better
+get home safe
+give me a call
+give me a call when you're free
+give me five minutes
+give me a minute
+give me a second
+give her a hug from me
+go to sleep
+go ahead
+go home
+go for it
+hang on
+hang on a second
+hold on
+hope you're ok
+hope you're having a good day
+hope to see you soon
+hope you feel better
+hope all is well
+hurry up
+wait a minute
+wait for me
+wait, what?
+call me
+call me later
+call me back
+call me when you can
+call me when you get home
+come here
+come home soon
+come on
+come over
+come over later
+come with me
+come and see
+take care
+take care of yourself
+take it easy
+take your umbrella
+take a look
+talk later
+talk to you later
+talk to you tomorrow
+talk to me
+tell me
+tell me about it
+tell me everything
+tell me what happened
+tell her I said hi
+tell him to call me
+text me when you're home
+text me when you get there
+text me later
+text me the address
+send me the address
+send me a photo
+send me your location
+bring your friends
+bring an umbrella
+be careful
+be there soon
+be right back
+be home soon
+be quiet
+drive safe
+drive carefully
+sleep well
+sleep tight
+sweet dreams
+stay safe
+stay there
+sorry
+sorry I'm late
+sorry for the delay
+sorry for the late reply
+sorry, I can't
+sorry, I can't talk now
+sorry, wrong number
+sorry, I didn't see your message
+sorry about that
+sorry to bother you
+sorry to hear that
+so am I
+so do I
+so what?
+so what are you doing?
+so tired
+so much fun
+so far so good
+so sorry
+so happy for you
+really?
+really sorry
+really good
+right now
+right, see you later
+same here
+same as always
+me too
+me neither
+my phone died
+my phone is broken
+my battery is dying
+my mum says hi
+my mum is here
+my mum is making dinner
+my dad is in hospital
+my dad is picking me up
+my brother is coming
+my sister is getting married
+my boss is so annoying
+my car broke down
+my car won't start
+my flight is delayed
+my flight leaves at ten
+my head hurts
+my back hurts
+my house at eight
+my birthday is on Saturday
+my new number
+my pleasure
+just a minute
+just a second
+just got home
+just got your message
+just in case
+just kidding
+just leaving now
+just let me know
+just do it
+just tell me
+just wondering
+just woke up
+almost there
+almost done
+all good
+all good, thanks
+all good here
+all the best
+all right
+all day long
+alright, see you there
+anyway, I have to go
+anything else?
+any news?
+any plans for the weekend?
+any time
+as soon as I can
+as soon as possible
+as usual
+as you wish
+at home
+at last
+at least it's Friday
+at the moment
+at the end of the month
+after work
+after lunch
+and then what?
+and you?
+and what did he say?
+another time
+because I love you
+because I was tired
+before I forget
+better late than never
+but I can't
+but I don't know
+but I'm not sure
+but it's ok
+but why?
+by the way
+by the way, happy birthday
+by the way, are you coming tomorrow?
+early in the morning
+enjoy your meal
+enjoy your holiday
+enjoy the party
+enjoy
+every day
+every time
+everything is fine
+everything is ready
+everything ok?
+fingers crossed
+first of all
+for sure
+for the first time
+give my love to your family
+in a bit
+in a minute
+in a meeting
+in an hour
+in five minutes
+in the morning
+in the afternoon
+in the evening
+in the car
+in the end
+in bed already
+in case you need it
+last night was great
+last night was fun
+last week
+last weekend
+leave it with me
+leave me alone
+long story
+looking forward to it
+looking forward to seeing you
+love you
+love you too
+love you so much
+make sure you eat something
+make yourself at home
+maybe
+maybe next time
+maybe next week
+maybe later
+maybe tomorrow
+maybe you're right
+maybe we should go
+miss you
+miss you too
+miss you so much
+missed you today
+more or less
+most of the time
+neither do I
+never mind
+next time
+next week
+next weekend
+next year
+nothing special
+nothing much
+nothing to worry about
+oh no
+oh my god
+oh really?
+oh well
+oh, I see
+on Friday
+on Monday
+on Saturday night
+on the way
+on the way home
+on time
+once again
+one day
+one more time
+one of my friends
+one of these days
+one second
+only if you want
+or maybe tomorrow
+or we could go to the park
+please
+please call me
+please help
+please let me know
+please don't tell anyone
+please send me the address
+please be careful
+please wait
+poor you
+poor thing
+remember to call the doctor
+rest well
+running late
+run out of milk
+say hi to your family
+say hi to your mum
+safe travels
+some of my friends are coming
+someone called for you
+something came up
+soon
+speak soon
+speak to you later
+speak to you tomorrow
+still at work
+still in bed
+still waiting
+the baby is asleep
+the bus is late
+the car is ready
+the dog is sick
+the door is open
+the food is ready
+the food was amazing
+the game starts at eight
+the kids are fine
+the kids are in bed
+the match was amazing
+the meeting is at ten
+the party is on Saturday
+the plane is delayed
+the same as usual
+the same thing happened to me
+the shop is closed
+the train is late
+the weather is lovely
+the weather is great here
+the wedding is in June
+time to go
+time to sleep
+today was a long day
+today is my birthday
+today is my day off
+tomorrow morning
+tomorrow night
+tomorrow is Friday
+tomorrow is fine
+tomorrow at nine
+tonight is fine
+tonight at eight
+too late
+too much work
+too bad
+try again
+try to get some sleep
+turn left at the traffic lights
+until tomorrow
+wake up
+want to come?
+want to come over?
+want to go for a coffee?
+want to grab a beer?
+watch out
+welcome back
+welcome home
+well done
+well, I don't know
+well, that's life
+will do
+will you be there?
+will you be home for dinner?
+will you marry me?
+wish me luck
+wish you were here
+with pleasure
+with my friends
+without you
+work was crazy today
+would you like to come?
+would you like to go out?
+would you like some tea?
+would you mind?
+wow
+wow, that's amazing
+yesterday was great
+yesterday was my birthday
+your mum called
+your dinner is ready
+your order is ready
+your place or mine?
+your turn

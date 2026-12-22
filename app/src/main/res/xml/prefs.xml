@@ -23,6 +23,12 @@
 		app:title="@string/pref_choose_languages" />
 
 	<Preference
+		app:fragment="io.github.sspanak.tt9.preferences.LeftKeysScreen"
+		app:key="screen_left_keys"
+		app:title="@string/pref_category_left_keys"
+		app:summary="@string/pref_category_left_keys_summary" />
+
+	<Preference
 		app:fragment="io.github.sspanak.tt9.preferences.KeyPadScreen"
 		app:key="screen_keypad"
 		app:title="@string/pref_category_keypad" />

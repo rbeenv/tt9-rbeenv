@@ -18,7 +18,7 @@ abstract public class CommandHandler extends TextEditingHandler {
 
 	@Override
 	protected Ternary onBack() {
-		if (cmdPalette.hideCommandPalette(getFinalContext())) {
+		if (hideSymbolPanel() || cmdPalette.hideCommandPalette(getFinalContext())) {
 			return Ternary.TRUE;
 		} else {
 			return super.onBack();
@@ -46,7 +46,21 @@ abstract public class CommandHandler extends TextEditingHandler {
 
 	@Override
 	protected boolean navigateBack() {
-		return cmdPalette.hideCommandPalette(getFinalContext()) || super.navigateBack();
+		return hideSymbolPanel() || cmdPalette.hideCommandPalette(getFinalContext()) || super.navigateBack();
+	}
+
+
+	/**
+	 * TT9 Plus: closes the symbol panel and shows the keys again. Returns "false" if it was not open.
+	 */
+	public boolean hideSymbolPanel() {
+		if (mainView == null || !mainView.isSymbolPanelShown()) {
+			return false;
+		}
+
+		mainView.showKeyboard();
+		resetStatus();
+		return true;
 	}
 
 
@@ -94,12 +108,16 @@ abstract public class CommandHandler extends TextEditingHandler {
 
 
 	public void setLang(int langId) {
+		mEnabledLanguages = settings.getEnabledLanguageIds(); // TT9 Plus: it may have changed in the settings
 		if (!mEnabledLanguages.contains(langId)) {
 			return;
 		}
 
 		suggestionOps.cancelDelayedAccept();
 		stopVoiceInput();
+		if (suggestionOps.containsOnlyGuesses()) {
+			discardGuesses(); // they are in the previous language
+		}
 
 		mLanguage = LanguageCollection.getLanguage(langId);
 		validateLanguages();
@@ -135,7 +153,9 @@ abstract public class CommandHandler extends TextEditingHandler {
 		statusBar.setAccessibilityText(mInputMode);
 		suggestionOps.setLanguage(mLanguage);
 		mainView.render();
-		if (settings.isMainLayoutStealth() && !settings.isStatusIconEnabled()) {
+		if (!settings.isMainLayoutStealth()) {
+			UI.toastShortSingle(this, "language", mLanguage.getName()); // TT9 Plus
+		} else if (!settings.isStatusIconEnabled()) {
 			UI.toastShortSingle(this, mInputMode.getClass().getSimpleName(), mInputMode.toString());
 		}
 	}

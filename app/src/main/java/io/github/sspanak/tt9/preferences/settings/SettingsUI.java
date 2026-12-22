@@ -135,6 +135,12 @@ public class SettingsUI extends SettingsTyping {
 	}
 
 	public boolean getQuickSwitchLanguage() {
+		// TT9 Plus: with two languages, always switch directly. Opening the Languages screen saves the
+		// default value of this setting, so an old "false" could stay there forever and bring the popup.
+		if (!isMainLayoutStealth() && !areEnabledLanguagesMoreThanN(2)) {
+			return true;
+		}
+
 		if (DEFAULT_QUICK_SWITCH_LANGUAGE == null) {
 			DEFAULT_QUICK_SWITCH_LANGUAGE = !isMainLayoutStealth() && !areEnabledLanguagesMoreThanN(2);
 		}

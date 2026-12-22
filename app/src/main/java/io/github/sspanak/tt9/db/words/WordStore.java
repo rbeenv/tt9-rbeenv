@@ -161,7 +161,10 @@ public class WordStore extends BaseSyncStore {
 		long positionsTime = Timer.stop("get_positions");
 
 		Timer.start("get_words");
-		ArrayList<String> words = readOps.getWords(sqlite.getDb(), cancel, language, positions, filter, orderByLength, false).toStringList();
+		ArrayList<String> words = new DictionaryWords(
+			readOps.getWords(sqlite.getDb(), cancel, language, positions, filter, orderByLength, true),
+			sequence.length()
+		);
 		long wordsTime = Timer.stop("get_words");
 
 		printLoadingSummary(sequence, words, positionsTime, wordsTime);

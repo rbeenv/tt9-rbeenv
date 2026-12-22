@@ -6,6 +6,7 @@ import androidx.annotation.Nullable;
 import java.util.Arrays;
 
 import io.github.sspanak.tt9.db.DataStore;
+import io.github.sspanak.tt9.ime.mindreader.lm.NextWordModel;
 import io.github.sspanak.tt9.ime.modes.InputMode;
 import io.github.sspanak.tt9.ime.modes.InputModeKind;
 import io.github.sspanak.tt9.languages.Language;
@@ -62,11 +63,23 @@ class MindReaderContext {
 
 
 	/**
+	 * Returns false when there is no context or if the last word is not in the dictionary.
+	 */
+	boolean endsWithWordOrPunctuation(@NonNull MindReaderDictionary dictionary) {
+		if (tokens.length == 0) {
+			return false;
+		}
+
+		return !MindReaderDictionary.isGarbage(dictionary.getIndices(new String[] { tokens[tokens.length - 1] })[0]);
+	}
+
+
+	/**
 	 * Check which tokens exists as factory words in the database. Non-existing ones are
 	 * replaced with MindReaderDictionary.GARBAGE. Existing ones are corrected to the text case in
 	 * the database.
 	 */
-	private void rectifyTokens(@NonNull MindReaderDictionary dictionary) {
+	private void rectifyTokens(@NonNull MindReaderDictionary dictionary, @Nullable NextWordModel model) {
 		if (language == null) {
 			return;
 		}
@@ -74,6 +87,13 @@ class MindReaderContext {
 		for (int i = 0; i < tokens.length; i++) {
 			try {
 				if (language.isTranscribed() || MindReaderDictionary.isSpecialChar(language, tokens[i]) || dictionary.contains(tokens[i])) {
+					continue;
+				}
+
+				// all words in the language model are valid, no need to search the database
+				final String modelWord = model != null ? model.getWord(tokens[i]) : null;
+				if (modelWord != null) {
+					tokens[i] = modelWord;
 					continue;
 				}
 
@@ -208,10 +228,10 @@ class MindReaderContext {
 	 * checking the factory words in the database.
 	 */
 	@NonNull
-	String[] tokenize(@NonNull MindReaderDictionary dictionary) {
+	String[] tokenize(@NonNull MindReaderDictionary dictionary, @Nullable NextWordModel model) {
 		if (!tokenized) {
 			tokens = ContextTokenizer.tokenize(dictionary, language, raw.toString(), unusedBeforeCursor, MAX_TOKENS);
-			rectifyTokens(dictionary);
+			rectifyTokens(dictionary, model);
 			tokenized = true;
 		}
 

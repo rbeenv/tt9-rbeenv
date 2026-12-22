@@ -42,3 +42,4 @@ t9build.properties
 proguard/
 *.sublime-project
 *.sublime-workspace
+__pycache__/

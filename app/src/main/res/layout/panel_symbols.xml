@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TT9 Plus: symbols and emojis. See SymbolPanel.java. It is always dark, regardless of the theme. -->
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:id="@+id/symbol_panel"
+	android:layout_width="match_parent"
+	android:layout_height="0dp"
+	android:layout_weight="1"
+	android:background="@drawable/bg_symbol_panel"
+	android:layoutDirection="ltr"
+	android:orientation="vertical"
+	android:visibility="gone">
+
+	<LinearLayout
+		android:id="@+id/symbol_tabs"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="17"
+		android:baselineAligned="false"
+		android:divider="@drawable/divider_symbol_tabs"
+		android:orientation="horizontal"
+		android:showDividers="middle">
+
+		<ImageView
+			android:id="@+id/symbol_tab_back"
+			style="@style/TTheme.SymbolTab"
+			android:contentDescription="@string/symbol_tab_back"
+			android:src="@drawable/ic_symbol_tab_keyboard" />
+
+		<ImageView
+			android:id="@+id/symbol_tab_recent"
+			style="@style/TTheme.SymbolTab"
+			android:contentDescription="@string/symbol_tab_recent"
+			android:src="@drawable/ic_symbol_tab_recent" />
+
+		<ImageView
+			android:id="@+id/symbol_tab_symbols"
+			style="@style/TTheme.SymbolTab"
+			android:contentDescription="@string/symbol_tab_symbols"
+			android:src="@drawable/ic_symbol_tab_hash" />
+
+		<ImageView
+			android:id="@+id/symbol_tab_smileys"
+			style="@style/TTheme.SymbolTab"
+			android:contentDescription="@string/symbol_tab_smileys"
+			android:src="@drawable/ic_symbol_tab_smiley" />
+
+		<ImageView
+			android:id="@+id/symbol_tab_nature"
+			style="@style/TTheme.SymbolTab"
+			android:contentDescription="@string/symbol_tab_nature"
+			android:src="@drawable/ic_symbol_tab_nature" />
+
+		<ImageView
+			android:id="@+id/symbol_tab_objects"
+			style="@style/TTheme.SymbolTab"
+			android:contentDescription="@string/symbol_tab_objects"
+			android:src="@drawable/ic_symbol_tab_objects" />
+
+		<ImageView
+			android:id="@+id/symbol_tab_travel"
+			style="@style/TTheme.SymbolTab"
+			android:contentDescription="@string/symbol_tab_travel"
+			android:src="@drawable/ic_symbol_tab_travel" />
+
+		<ImageView
+			android:id="@+id/symbol_tab_shapes"
+			style="@style/TTheme.SymbolTab"
+			android:contentDescription="@string/symbol_tab_shapes"
+			android:src="@drawable/ic_symbol_tab_shapes" />
+
+		<ImageView
+			android:id="@+id/symbol_tab_backspace"
+			style="@style/TTheme.SymbolTab"
+			android:contentDescription="@string/symbol_tab_backspace"
+			android:src="@drawable/ic_symbol_tab_backspace" />
+
+	</LinearLayout>
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="1dp"
+		android:background="#33FFFFFF" />
+
+	<FrameLayout
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="83">
+
+		<androidx.recyclerview.widget.RecyclerView
+			android:id="@+id/symbol_grid"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:overScrollMode="never"
+			android:scrollbarThumbVertical="@drawable/scrollbar_symbol_panel"
+			android:scrollbars="vertical" />
+
+		<TextView
+			android:id="@+id/symbol_grid_empty"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:gravity="center"
+			android:padding="24dp"
+			android:text="@string/symbol_panel_no_recent"
+			android:textColor="#B0B0B0"
+			android:textSize="16sp"
+			android:visibility="gone" />
+
+	</FrameLayout>
+
+</LinearLayout>

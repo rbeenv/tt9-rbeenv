@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TT9 Plus: choose what one of the buttons on the left types -->
+<ScrollView
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:paddingStart="24dp"
+		android:paddingTop="16dp"
+		android:paddingEnd="24dp">
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:labelFor="@+id/left_key_tap"
+			android:text="@string/left_key_on_tap" />
+
+		<EditText
+			android:id="@id/left_key_tap"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:importantForAutofill="no"
+			android:inputType="text|textNoSuggestions"
+			android:maxLength="60"
+			android:minHeight="48dp" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="12dp"
+			android:labelFor="@+id/left_key_hold"
+			android:text="@string/left_key_on_hold" />
+
+		<EditText
+			android:id="@id/left_key_hold"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:importantForAutofill="no"
+			android:inputType="text|textNoSuggestions"
+			android:maxLength="60"
+			android:minHeight="48dp" />
+
+		<CheckBox
+			android:id="@+id/left_key_symbols"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="12dp"
+			android:minHeight="48dp"
+			android:text="@string/left_key_opens_symbols" />
+	</LinearLayout>
+</ScrollView>

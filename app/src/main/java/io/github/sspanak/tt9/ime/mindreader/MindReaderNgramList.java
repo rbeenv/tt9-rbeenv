@@ -4,11 +4,15 @@ import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 
+import io.github.sspanak.tt9.ime.mindreader.lm.SuggestionBlender;
 import io.github.sspanak.tt9.preferences.settings.SettingsStatic;
 
 public class MindReaderNgramList {
+	private static final int MAX_LEARNED_PER_CONTEXT = 8;
 	private final int[] MAX_NGRAM_VARIATIONS;
 
 	private long[] before;
@@ -161,6 +165,99 @@ public class MindReaderNgramList {
 		}
 
 		return results;
+	}
+
+
+	/**
+	 * Unlike getNextTokens(), which only finds the N-grams with exactly the same context, this one
+	 * tries with the last three, two and one words. It returns the next tokens with their
+	 * probabilities (more recent and more precise = higher). The sum of all is less than 1. See
+	 * SuggestionBlender for the weights.
+	 */
+	@NonNull
+	LinkedHashMap<Integer, Double> getLearnedTokens(@NonNull MindReaderDictionary dictionary, @NonNull MindReaderContext current) {
+		final LinkedHashMap<Integer, Double> results = new LinkedHashMap<>();
+		if (!current.endsWithWordOrPunctuation(dictionary)) {
+			return results;
+		}
+
+		final long context = current.toEndingNgram(dictionary).complete;
+
+		for (int words = getTokenCount(context); words > 0; words--) {
+			final long suffix = getLastTokens(context, words);
+
+			// The most recent ones are at the end. Every next one gets a smaller share: 1, 1/2, 1/3...
+			final LinkedHashSet<Integer> found = new LinkedHashSet<>();
+			for (int i = size - 1; i >= 0 && found.size() < MAX_LEARNED_PER_CONTEXT; i--) {
+				if (MindReaderDictionary.isWord(next[i]) && getTokenCount(before[i]) >= words && getLastTokens(before[i], words) == suffix) {
+					found.add(next[i]);
+				}
+			}
+
+			double total = 0;
+			for (int i = 1; i <= found.size(); i++) {
+				total += 1.0 / i;
+			}
+
+			int order = 1;
+			for (int token : found) {
+				results.merge(token, SuggestionBlender.getLearnedWeight(words) / order / total, Double::sum);
+				order++;
+			}
+		}
+
+		return results;
+	}
+
+
+	/**
+	 * How many tokens are packed in a context. See MindReaderNgram.compressBefore().
+	 */
+	private static int getTokenCount(long context) {
+		int count = 0;
+		for (long remaining = context; remaining > 0; remaining >>>= SettingsStatic.MIND_READER_DICTIONARY_WORD_SIZE) {
+			count++;
+		}
+		return count;
+	}
+
+
+	private static long getLastTokens(long context, int count) {
+		return context >>> ((getTokenCount(context) - count) * SettingsStatic.MIND_READER_DICTIONARY_WORD_SIZE);
+	}
+
+
+	/**
+	 * Removes all given N-grams at once. Returns the number of the removed ones.
+	 */
+	int removeAll(@NonNull HashSet<Long> indices) {
+		int newSize = 0;
+		for (int i = 0; i < size; i++) {
+			if (!indices.contains(getIndex(before[i], next[i]))) {
+				before[newSize] = before[i];
+				next[newSize] = next[i];
+				newSize++;
+			}
+		}
+
+		final int removed = size - newSize;
+		if (removed == 0) {
+			return 0;
+		}
+
+		size = newSize;
+		dirty = true;
+		index.clear();
+		for (int i = 0; i < size; i++) {
+			index.put(getIndex(before[i], next[i]), i);
+		}
+
+		return removed;
+	}
+
+
+	long getIndex(@NonNull MindReaderNgram ngram) {
+		return getIndex(ngram.before, ngram.next);
 	}
 
 

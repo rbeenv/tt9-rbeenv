@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import io.github.sspanak.tt9.db.DataStore;
 import io.github.sspanak.tt9.ime.helpers.TextField;
@@ -32,6 +33,7 @@ abstract public class Predictions {
 	protected Runnable onWordsChanged = () -> {};
 
 	// data
+	protected final AtomicInteger lastRequest = new AtomicInteger(); // TT9 Plus: for ignoring outdated words
 	protected volatile boolean areThereDbWords = true;
 	protected volatile boolean containsGeneratedWords = false;
 	@NonNull protected volatile ArrayList<String> words = new ArrayList<>();
@@ -43,6 +45,7 @@ abstract public class Predictions {
 
 
 	public void reset() {
+		lastRequest.incrementAndGet();
 		areThereDbWords = false;
 		containsGeneratedWords = false;
 		words = new ArrayList<>();
@@ -151,8 +154,15 @@ abstract public class Predictions {
 			return;
 		}
 
+		// TT9 Plus: the queries run in parallel, so the words for the previous key press may arrive after the
+		// ones for the last key press.
+		final int request = lastRequest.incrementAndGet();
 		DataStore.getWords(
-			(dbWords) -> onDbWords(dbWords, isRetryAllowed()),
+			(dbWords) -> {
+				if (request == lastRequest.get()) {
+					onDbWords(dbWords, isRetryAllowed());
+				}
+			},
 			language,
 			digitSequence,
 			onlyExactMatches,

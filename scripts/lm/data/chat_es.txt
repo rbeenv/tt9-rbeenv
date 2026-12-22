@@ -1,0 +1,2108 @@
+# Frases de WhatsApp en español de España, escritas a mano para entrenar el modelo (CC0).
+# --- saludos y despedidas
+hola, qué tal?
+hola, cómo estás?
+hola guapa, qué haces?
+hola tío, qué pasa?
+hola a todos
+hola, buenas tardes
+hola, buenos días
+buenas, qué tal todo?
+buenas noches, que descanses
+buenas noches, hasta mañana
+buenas noches, mi amor
+buenas tardes, soy el vecino del tercero
+buenos días, qué tal has dormido?
+buenos días, ya estás despierto?
+buenos días, cariño
+buenos días, te llamo por lo del piso
+buenos días a todos
+muy buenas a todos
+ey, cómo va eso?
+ey, estás por ahí?
+cuánto tiempo sin saber de ti
+cuánto tiempo sin verte
+hace mucho que no sé nada de ti
+qué tal estás?
+qué tal todo?
+qué tal el día?
+qué tal el fin de semana?
+qué tal el trabajo?
+qué tal las vacaciones?
+qué tal la familia?
+qué tal el viaje?
+qué tal tu madre?
+qué tal va todo por allí?
+qué tal has dormido?
+qué tal te va?
+cómo va todo?
+cómo vas?
+cómo lo llevas?
+cómo te encuentras?
+cómo ha ido el día?
+cómo te ha ido?
+cómo están los niños?
+cómo está tu padre?
+todo bien por aquí
+todo bien, y tú?
+muy bien, y tú qué tal?
+bien, gracias, y tú?
+aquí estamos, tirando
+pues nada, aquí en casa
+pues aquí, trabajando un poco
+bueno, te dejo que tengo cosas que hacer
+bueno, luego hablamos
+bueno, pues nos vemos mañana
+bueno, ya me dirás algo
+venga, hasta luego
+venga, un abrazo
+venga, luego te cuento
+venga, nos vemos
+hasta luego
+hasta mañana
+hasta el lunes
+hasta el domingo
+hasta ahora
+hasta pronto
+hasta la semana que viene
+nos vemos luego
+nos vemos mañana
+nos vemos el sábado
+nos vemos el lunes
+nos vemos esta tarde
+nos vemos esta noche
+nos vemos en un rato
+nos vemos en casa
+nos vemos en el bar
+nos vemos pronto
+nos vemos a las ocho
+nos vemos allí
+un abrazo muy grande
+un beso muy grande
+un beso enorme
+un saludo
+un abrazo
+besos a todos
+besitos
+te mando un beso
+que tengas un buen día
+que tengas buen viaje
+que tengas suerte
+que tengáis un buen fin de semana
+que pases una buena noche
+que pases un buen día
+que lo pases muy bien
+que os lo paséis genial
+que vaya todo bien
+que vaya bien el examen
+que te mejores pronto
+que te mejores
+que aproveche
+que descanses
+que duermas bien
+que sueñes con los angelitos
+buen finde
+buen viaje
+buen provecho
+feliz cumpleaños
+feliz cumpleaños, guapa
+feliz cumpleaños, tío
+feliz año nuevo
+feliz año a todos
+feliz navidad
+feliz navidad a todos
+feliz navidad y próspero año nuevo
+feliz día
+feliz día de la madre
+feliz día del padre
+feliz aniversario
+feliz viernes
+feliz domingo
+feliz viaje
+felices fiestas
+felices fiestas a todos
+felices reyes
+muchas felicidades
+felicidades
+muchas felicidades, que cumplas muchos más
+enhorabuena por el trabajo nuevo
+enhorabuena, me alegro mucho por vosotros
+# --- agradecer y pedir perdón
+gracias
+muchas gracias
+muchas gracias por todo
+muchas gracias por la información
+muchas gracias por tu ayuda
+muchas gracias por el regalo
+muchas gracias por venir
+muchas gracias a todos
+muchísimas gracias
+gracias por todo
+gracias por avisar
+gracias por venir
+gracias por la invitación
+gracias por preguntar
+gracias por la cena de anoche
+gracias a ti
+gracias a vosotros
+gracias, eres un sol
+gracias, te debo una
+de nada
+de nada, para eso estamos
+de nada, cuando quieras
+no hay de qué
+perdona, no te había visto
+perdona, no he visto el mensaje
+perdona que te moleste
+perdona por el retraso
+perdona, se me ha pasado
+perdón, me he equivocado
+perdón, no era para ti
+lo siento
+lo siento mucho
+lo siento muchísimo
+lo siento, no puedo ir
+lo siento, no me he dado cuenta
+siento llegar tarde
+siento no haberte contestado antes
+siento mucho lo de tu abuelo
+no pasa nada
+no pasa nada, tranquilo
+no te preocupes
+no te preocupes por eso
+no te preocupes, ya lo hago yo
+no te preocupes, que yo me encargo
+no importa
+da igual
+tranquila, no corre prisa
+tranquilo, no hay prisa
+# --- quedar
+quedamos?
+quedamos mañana?
+quedamos esta tarde?
+quedamos a las ocho?
+quedamos para comer?
+quedamos para tomar un café?
+quedamos en la plaza?
+quedamos donde siempre
+a qué hora quedamos?
+a qué hora vienes?
+a qué hora sales?
+a qué hora llegas?
+a qué hora empieza?
+a qué hora es la cena?
+a qué hora te viene bien?
+a qué hora te paso a buscar?
+dónde quedamos?
+dónde estás?
+dónde andas?
+dónde estáis?
+dónde es?
+dónde lo has dejado?
+dónde vives ahora?
+cuándo vienes?
+cuándo vuelves?
+cuándo nos vemos?
+cuándo te vas?
+cuándo es tu cumpleaños?
+cuándo puedes quedar?
+con quién vas?
+quién viene?
+quién va a venir esta noche?
+quién ha ganado?
+quién era?
+por qué no vienes?
+por qué no me contestas?
+por qué lo dices?
+por qué no quedamos el viernes?
+qué haces?
+qué haces hoy?
+qué haces esta noche?
+qué haces este finde?
+qué hacemos hoy?
+qué hacéis?
+qué vas a hacer mañana?
+qué vas a hacer hoy?
+qué te parece?
+qué te pasa?
+qué te apetece hacer?
+qué te apetece cenar?
+qué quieres hacer?
+qué quieres comer?
+qué quieres que te diga
+qué quieres para tu cumple?
+qué te ha dicho?
+qué ha pasado?
+qué ha dicho el médico?
+qué hora es?
+qué día es hoy?
+qué día te viene mejor?
+qué guay
+qué bien
+qué bien, me alegro mucho
+qué bueno
+qué bonito
+qué guapa estás
+qué ganas tengo de verte
+qué ganas de que llegue el viernes
+qué ganas de vacaciones
+qué asco de tiempo
+qué frío hace hoy
+qué calor hace
+qué sueño tengo
+qué hambre tengo
+qué pereza
+qué pena
+qué pena que no puedas venir
+qué rabia
+qué risa
+qué susto
+qué suerte tienes
+qué va, para nada
+qué dices?
+qué fuerte, no me lo puedo creer
+qué lío
+qué raro
+qué mala suerte
+qué miedo
+te viene bien mañana?
+te viene bien a las siete?
+te apetece un café?
+te apetece salir un rato?
+te apetece venir a cenar?
+te apetece dar una vuelta?
+te apuntas a cenar?
+te apuntas?
+te espero en casa
+te espero abajo
+te espero en la puerta
+te espero aquí
+te recojo a las ocho
+te recojo en la estación
+te paso a buscar en un rato
+te veo luego
+te veo mañana
+te veo en un rato
+te veo en el bar
+nos tomamos una cerveza?
+nos tomamos algo esta tarde?
+nos vamos ya
+nos vamos de viaje el viernes
+vamos al cine?
+vamos a cenar fuera
+vamos a comer juntos
+vamos a tomar algo
+vamos a la playa el domingo
+vamos a ver qué pasa
+vamos a llegar tarde
+vamos a hacer una cosa
+vamos en coche o en metro?
+vamos para allá
+vamos, date prisa
+vamos tirando
+vale, perfecto
+vale, genial
+vale, sin problema
+vale, te aviso
+vale, luego te digo
+vale, ahora voy
+vale, me parece bien
+vale, ahora te llamo
+vale, gracias
+vale, de acuerdo
+vale, a las nueve entonces
+ok, perfecto
+ok, gracias
+ok, nos vemos luego
+perfecto, nos vemos mañana
+perfecto, gracias
+genial, pues allí nos vemos
+claro que sí
+claro que no
+claro, cuando quieras
+claro, sin problema
+por supuesto que sí
+sí, claro
+sí, ya voy
+sí, estoy en casa
+sí, luego te cuento
+sí, pero no hoy
+sí quiero
+no, gracias
+no, todavía no
+no, no puedo
+no, hoy no puedo
+no, qué va
+a mí me parece bien
+a mí me va bien
+a mí me gusta más el otro
+a mí no me mires
+a mí me encanta
+me parece bien
+me parece muy bien
+me parece perfecto
+me parece una buena idea
+me va bien a las seis
+me viene mejor el jueves
+me viene mal hoy
+me da igual
+me da pereza salir
+me da miedo
+me da vergüenza
+# --- estoy, voy, me voy
+estoy en casa
+estoy en casa de mis padres
+estoy en el trabajo
+estoy en el metro
+estoy en el coche
+estoy en el gimnasio
+estoy en el médico
+estoy en el súper
+estoy en clase
+estoy en camino
+estoy en la calle
+estoy en la cama
+estoy en la oficina
+estoy en una reunión
+estoy llegando
+estoy saliendo de casa
+estoy saliendo del trabajo
+estoy de camino
+estoy de vacaciones
+estoy de mal humor
+estoy aquí
+estoy abajo
+estoy fuera
+estoy muy cansado
+estoy muy cansada
+estoy muy contento
+estoy muy contenta
+estoy muy orgulloso de ti
+estoy muy liado hoy
+estoy muerto de hambre
+estoy muerta de sueño
+estoy malo
+estoy mala
+estoy mejor, gracias
+estoy bien, no te preocupes
+estoy cocinando
+estoy cenando, luego te llamo
+estoy comiendo
+estoy trabajando
+estoy estudiando para el examen
+estoy viendo una serie
+estoy viendo la tele
+estoy viendo el partido
+estoy pensando en ti
+estoy pensando en cambiar de trabajo
+estoy esperando el autobús
+estoy esperando a que me llamen
+estoy hasta los huevos
+estoy hasta los huevos de trabajar
+estoy hasta los huevos de esto
+estoy hasta los huevos de todo
+estoy hasta los huevos ya
+estoy hasta los huevos de madrugar
+estoy hasta las narices
+estoy hasta las narices de este tema
+estoy hasta arriba de trabajo
+estoy hasta arriba
+está hasta los huevos de su jefe
+estamos hasta los huevos de esperar
+me tienes hasta los huevos
+acabo hasta los huevos todos los días
+estoy de acuerdo contigo
+estoy de acuerdo
+estoy seguro de que sí
+estoy deseando verte
+estoy deseando que llegue el verano
+estoy en ello
+estoy sin batería
+estoy sin dinero hasta fin de mes
+estoy a punto de salir
+estoy a cinco minutos
+estoy al lado de tu casa
+voy
+voy a casa
+voy a cenar
+voy a comer
+voy a comprar el pan
+voy a ducharme y salgo
+voy a dormir un rato
+voy a dormir ya
+voy a hacer la compra
+voy a hacer la cena
+voy a la cama
+voy a la compra
+voy a la ducha
+voy a la peluquería
+voy a la oficina
+voy a la universidad
+voy a la farmacia
+voy a la playa
+voy a llegar tarde
+voy a llegar un poco tarde
+voy a llamar al médico
+voy a mirar una cosa
+voy a preguntar
+voy a salir un rato
+voy a salir ahora
+voy a ver si puedo
+voy a ver qué hago
+voy a ver la película
+voy a ver a mi abuela
+voy a trabajar
+voy a tardar un poco
+voy a pedir una pizza
+voy a por ti
+voy a por el niño al cole
+voy al gimnasio
+voy al médico
+voy al súper, quieres algo?
+voy al baño
+voy al trabajo
+voy al centro
+voy para casa
+voy para allá
+voy para allí
+voy de camino
+voy en el autobús
+voy en el tren
+voy en coche
+voy en media hora
+voy en un rato
+voy en cinco minutos
+voy con mi hermano
+voy contigo
+voy saliendo
+ya voy
+ya voy para allá
+ya voy, espera un segundo
+me voy
+me voy ya
+me voy a casa
+me voy a dormir
+me voy a la cama
+me voy a duchar
+me voy a trabajar
+me voy a comer
+me voy a cenar
+me voy a la ducha
+me voy a la playa
+me voy a quedar en casa
+me voy a comprar un coche
+me voy al gimnasio
+me voy al trabajo
+me voy de vacaciones
+me voy de compras
+me voy de viaje
+me voy corriendo
+me voy contigo
+me voy mañana
+me quedo en casa
+me quedo a dormir aquí
+me quedo contigo
+me tengo que ir
+me tengo que ir ya
+me he levantado tarde
+me he quedado dormido
+me he quedado dormida
+me he quedado sin batería
+me he quedado sin gasolina
+me he quedado sin palabras
+me he comprado un móvil nuevo
+me he comprado un vestido
+me he olvidado
+me he olvidado las llaves en casa
+me he enterado de lo tuyo
+me he enfadado con él
+me he reído mucho
+me he hecho daño en la rodilla
+me ha gustado mucho
+me ha dicho que no
+me ha dicho que sí
+me ha dicho que viene luego
+me ha encantado
+me ha llamado tu hermana
+me ha tocado a mí
+me ha salido mal el examen
+me ha salido muy bien
+me han dicho que no
+me han dicho que mañana
+me han llamado del trabajo
+me han regalado un libro
+me han cambiado el turno
+# --- he / has / ha
+he comido
+he comido demasiado
+he comido muy bien
+he comido en casa de mi madre
+he ido
+he ido a comprar
+he ido al médico
+he ido al gimnasio
+he ido a verla esta mañana
+he trabajado
+he trabajado mucho hoy
+he trabajado todo el fin de semana
+he estado
+he estado malo
+he estado en casa todo el día
+he estado muy ocupado
+he estado pensando en lo que me dijiste
+he estado hablando con él
+he hecho
+he hecho la cena
+he hecho la compra
+he hecho la comida
+he hecho una tarta
+he hecho lo que he podido
+he hecho lo que me dijiste
+he visto
+he visto a tu hermano
+he visto tu mensaje
+he visto una peli muy buena
+he visto que me has llamado
+he visto las fotos
+he dicho
+he dicho que no
+he dicho que sí
+he dormido
+he dormido fatal
+he dormido muy bien
+he dormido poco
+he llegado
+he llegado a casa
+he llegado bien
+he llegado ya
+he llegado tarde
+he salido
+he salido ya
+he salido del trabajo
+he salido a correr
+he salido un momento
+he quedado
+he quedado con unos amigos
+he quedado con mi hermana
+he quedado a las ocho
+he tenido
+he tenido un día horrible
+he tenido mucho trabajo
+he tenido un problema con el coche
+he comprado
+he comprado las entradas
+he comprado el pan
+he comprado cerveza
+he llamado
+he llamado al médico
+he llamado a tu madre
+he hablado con él
+he hablado con ella
+he hablado con mi jefe
+he hablado con tu padre
+he perdido las llaves
+he perdido el autobús
+he perdido el móvil
+he encontrado piso
+he encontrado trabajo
+he encontrado aparcamiento
+he aprobado
+he aprobado el examen
+he suspendido
+he ganado
+he pedido cita
+he pedido una pizza
+he pensado que podemos ir juntos
+he pensado mucho en ti
+he pasado muy buena noche
+he pasado por tu casa
+he terminado
+he terminado ya
+he terminado de trabajar
+he acabado
+he acabado ya
+he leído tu mensaje
+he recibido el paquete
+he cenado
+he cenado ya
+he cenado muy poco
+he mirado y no hay nada
+he intentado llamarte
+he intentado hablar con ella
+he puesto la lavadora
+he subido las fotos
+he venido andando
+he vuelto
+he vuelto a casa
+he sido yo
+he traído postre
+he dejado el coche en el taller
+he dejado las llaves en la mesa
+he empezado una serie nueva
+he empezado a estudiar
+ya he comido
+ya he llegado
+ya he llegado a casa
+ya he salido
+ya he terminado
+ya he cenado
+ya he hablado con él
+ya he hecho la compra
+ya he aparcado
+ya he pagado
+no he comido
+no he comido nada todavía
+no he dormido nada
+no he podido
+no he podido ir
+no he podido llamarte
+no he visto nada
+no he visto tu mensaje hasta ahora
+no he sido yo
+no he hecho nada
+no he ido
+no he dicho nada
+no he tenido tiempo
+no he salido de casa
+no he entendido nada
+has comido?
+has comido ya?
+has llegado?
+has llegado bien?
+has llegado ya?
+has visto eso?
+has visto el partido?
+has visto mi mensaje?
+has visto la foto?
+has hablado con ella?
+has hablado con él?
+has cenado?
+has dormido bien?
+has hecho la compra?
+has hecho los deberes?
+has terminado ya?
+has quedado con alguien?
+has comprado las entradas?
+has cogido las llaves?
+has pagado tú?
+has estado alguna vez en Londres?
+ha llamado tu madre
+ha llegado un paquete para ti
+ha llegado tarde otra vez
+ha dicho que viene
+ha dicho que no puede
+ha sido un día muy largo
+ha sido genial
+ha sido sin querer
+ha sido culpa mía
+ha sido una pasada
+ha empezado a llover
+ha ganado el Madrid
+ha ido todo bien
+ha salido todo bien
+ha pasado algo?
+ha venido tu primo
+ha nacido el niño
+hemos llegado
+hemos llegado bien
+hemos quedado a las nueve
+hemos quedado en la plaza
+hemos comido muy bien
+hemos ido a la playa
+hemos ganado
+hemos perdido
+hemos estado en casa de mis tíos
+hemos pedido comida china
+hemos comprado una casa
+hemos visto una peli
+hemos cenado en casa
+hemos decidido irnos
+habéis llegado?
+habéis cenado?
+habéis comido ya?
+han llegado ya los invitados
+han dicho que va a llover
+han abierto un bar nuevo
+han cancelado el vuelo
+han ganado los nuestros
+# --- avisos y logística
+te llamo luego
+te llamo ahora
+te llamo mañana
+te llamo más tarde
+te llamo en cinco minutos
+te llamo en un rato
+te llamo cuando salga
+te llamo cuando llegue
+te llamo cuando pueda
+te llamo esta noche
+te llamo esta tarde
+te llamo a las ocho
+te llamo por teléfono
+te he llamado antes
+te he llamado tres veces
+te he dejado un mensaje
+te he mandado un correo
+te he mandado las fotos
+te he traído una cosa
+te he comprado un regalo
+te he visto en la calle
+te he echado de menos
+te aviso
+te aviso cuando llegue
+te aviso cuando salga
+te aviso cuando esté
+te aviso con tiempo
+te digo algo luego
+te digo algo mañana
+te digo luego
+te digo la verdad
+te cuento luego
+te cuento cuando te vea
+te mando la ubicación
+te mando una foto
+te mando un audio
+te mando el enlace
+te mando un mensaje
+te paso el número
+te paso el contacto
+te paso las fotos
+te paso la dirección
+te lo digo en serio
+te lo cuento luego
+te lo mando ahora
+te lo juro
+te lo dije
+te lo prometo
+te lo agradezco mucho
+te lo llevo mañana
+te importa si llevo a un amigo?
+te importa?
+te acuerdas de aquel día?
+te acuerdas de mí?
+te has enterado?
+te has enterado de lo de ayer?
+te has dejado la chaqueta en mi casa
+te ha gustado?
+te ha gustado la película?
+te gusta?
+te gusta el sushi?
+te gustaría venir?
+te queda bien
+te queda mucho?
+te falta mucho?
+te quiero
+te quiero mucho
+te quiero un montón
+te quiero más que a nada
+te amo
+te echo de menos
+te echo mucho de menos
+te echamos de menos
+te necesito
+te necesito aquí
+te entiendo perfectamente
+te entiendo
+te creo
+te deseo lo mejor
+te pido perdón
+te tengo que contar una cosa
+te tengo que dejar
+te tengo que preguntar algo
+te debo dinero
+te debo una cena
+te invito a cenar
+te invito a un café
+te invito yo
+te ayudo en lo que quieras
+te acompaño
+te acompaño a casa
+te agradezco la ayuda
+avísame cuando llegues
+avísame cuando salgas
+avísame cuando estés
+avísame cuando puedas
+avísame si vienes
+avísame con lo que sea
+llámame
+llámame luego
+llámame cuando puedas
+llámame cuando salgas
+llámame si necesitas algo
+mándame la ubicación
+mándame una foto
+mándame un mensaje cuando llegues
+mándame la lista de la compra
+dime
+dime algo
+dime si vienes
+dime a qué hora
+dime qué te parece
+dime la verdad
+dile que sí
+dile que me llame
+dile que ya voy
+dame un minuto
+dame cinco minutos
+dame un beso
+dame tu número
+espera un momento
+espera un segundo
+espera, que ahora miro
+espérame
+espérame en la puerta del cine
+ven a casa
+ven aquí
+ven cuando quieras
+vente a cenar
+vente con nosotros
+pásame el enlace
+pásame la foto
+pásame el número de tu primo
+cuéntame
+cuéntame qué ha pasado
+escríbeme cuando llegues
+ten cuidado
+ten cuidado con el coche
+ten paciencia
+tened cuidado en la carretera
+date prisa
+date prisa que llegamos tarde
+haz lo que quieras
+hazme un favor
+ponme un ejemplo
+déjalo, da igual
+déjame pensarlo
+déjame en paz
+déjame verlo
+cuando puedas
+cuando puedas me llamas
+cuando quieras
+cuando quieras nos vamos
+cuando salgas del trabajo llámame
+cuando llegues a casa avísame
+cuando llegue te aviso
+cuando salga te llamo
+cuando termine te digo algo
+cuando sea mayor
+cuando tengas un rato
+cuando tengas tiempo
+si quieres
+si quieres vamos juntos
+si quieres te acompaño
+si quieres te llamo
+si quieres quedamos mañana
+si puedes
+si puedes venir antes, mejor
+si no puedes no pasa nada
+si no quieres no vengas
+si no te importa
+si necesitas algo dime
+si necesitas algo avísame
+si te parece bien
+si llueve no vamos
+si tengo tiempo me paso
+si te apetece
+si te aburres llámame
+si lo sé no vengo
+se me ha olvidado
+se me ha olvidado decirte una cosa
+se me ha hecho tarde
+se me ha caído el móvil
+se me ha pasado la hora
+se me ha roto el coche
+se lo digo yo
+se lo he dicho
+se ha ido la luz
+se ha ido ya
+se ha puesto a llover
+se ha roto la lavadora
+se ha enfadado conmigo
+se está haciendo tarde
+llego tarde
+llego en diez minutos
+llego en cinco minutos
+llego en un rato
+llego en media hora
+llego sobre las ocho
+llego a las siete
+llegamos en un cuarto de hora
+llegamos tarde
+llegas tarde
+salgo ahora
+salgo ya
+salgo a las tres
+salgo de casa
+salgo de trabajar a las seis
+salgo en un rato
+salimos en diez minutos
+sales esta noche?
+vienes?
+vienes a cenar?
+vienes con nosotros?
+vienes en coche?
+vienes mañana?
+vienes o qué?
+puedes venir?
+puedes venir un momento?
+puedes llamarme?
+puedes hablar?
+puedes hablar ahora?
+puedes pasarme el enlace?
+puedes comprar pan?
+puedes recoger al niño?
+puedes ayudarme con una cosa?
+puedes repetirlo?
+me puedes ayudar?
+me puedes llamar?
+me puedes hacer un favor?
+me puedes dejar el coche mañana?
+me puedes traer agua?
+me dejas tu coche?
+me dejas el cargador?
+me avisas cuando llegues
+me avisas cuando estés
+me dices algo
+me dices cuando estés
+me lo dices luego
+me lo creo
+me lo imaginaba
+me lo he pasado muy bien
+me lo he pasado genial
+me lo ha dicho tu hermano
+no me lo puedo creer
+no me lo esperaba
+no me digas
+no me digas eso
+no me gusta
+no me gusta nada
+no me gusta la idea
+no me apetece
+no me apetece nada
+no me apetece salir hoy
+no me importa
+no me acuerdo
+no me acuerdo de nada
+no me extraña
+no me encuentro bien
+no me hagas reír
+no me llames ahora
+no me da tiempo
+no me va bien
+no me funciona
+no me jodas
+no lo sé
+no lo sabía
+no lo entiendo
+no lo encuentro
+no lo he visto
+no lo creo
+no lo olvides
+no lo tengo claro
+no lo digas a nadie
+no te oigo
+no te olvides
+no te olvides de llamar
+no te olvides de las llaves
+no te enfades
+no te lo vas a creer
+no te rías
+no te escucho
+no te entiendo
+no te vayas
+no te rayes
+no te veo
+no sé
+no sé nada
+no sé qué hacer
+no sé si voy a poder ir
+no sé qué decirte
+no sé dónde está
+no sé cómo se hace
+no sé cuándo volveré
+no sé por qué
+no puedo
+no puedo más
+no puedo ir
+no puedo hablar ahora
+no puedo dormir
+no puedo esperar
+no puedo con esto
+no puedo quedar hoy
+no quiero
+no quiero ir
+no quiero saber nada
+no quiero molestar
+no quiero hablar del tema
+no tengo ni idea
+no tengo tiempo
+no tengo ganas
+no tengo ganas de nada
+no tengo hambre
+no tengo dinero
+no tengo cobertura
+no tengo clase mañana
+no hay problema
+no hay prisa
+no hay nadie
+no hay nada en la nevera
+no hay manera
+no hay pan
+no hace falta
+no hace falta que vengas
+no hagas eso
+no es para tanto
+no es culpa tuya
+no es lo mismo
+no es justo
+no es mi problema
+no es verdad
+no está mal
+no está en casa
+no estoy en casa
+no estoy seguro
+no estoy de humor
+no estoy para bromas
+no vuelvas tarde
+no vengas
+no corras
+no tardes
+no tardo nada
+no tardes mucho
+no creo
+no creo que vaya
+no creo que venga
+no va a venir
+no va el ascensor
+no voy a poder ir
+no voy a ir
+no voy a decir nada
+no era eso
+no fue nada
+no seas así
+no seas pesado
+no seas tonta
+no digas tonterías
+no digas nada
+# --- trabajo y estudios
+tengo que irme
+tengo que irme ya
+tengo que ir al médico
+tengo que ir al banco
+tengo que ir a comprar
+tengo que ir a trabajar
+tengo que trabajar mañana
+tengo que trabajar el sábado
+tengo que hacer la compra
+tengo que hacer una cosa
+tengo que hacer la comida
+tengo que estudiar
+tengo que hablar contigo
+tengo que hablar con mi jefe
+tengo que terminar esto
+tengo que contarte una cosa
+tengo que coger el tren
+tengo que dejarte
+tengo que decirte algo
+tengo que llamar a mi madre
+tengo que llevar el coche al taller
+tengo que recoger a los niños
+tengo que madrugar
+tengo que salir un momento
+tengo que comprarme ropa
+tengo una reunión
+tengo una reunión a las diez
+tengo una reunión con el jefe
+tengo una cita
+tengo una pregunta
+tengo una idea
+tengo una noticia
+tengo un problema
+tengo un examen mañana
+tengo un examen el lunes
+tengo un dolor de cabeza terrible
+tengo un regalo para ti
+tengo un hambre que me muero
+tengo mucho trabajo
+tengo mucho sueño
+tengo mucha hambre
+tengo mucha prisa
+tengo muchas ganas de verte
+tengo muchas cosas que hacer
+tengo ganas de verte
+tengo ganas de salir
+tengo ganas de llorar
+tengo ganas de que sea viernes
+tengo hambre
+tengo sueño
+tengo frío
+tengo sed
+tengo calor
+tengo miedo
+tengo prisa
+tengo clase
+tengo clase a las nueve
+tengo cita con el médico
+tengo cita en la peluquería
+tengo el día libre
+tengo el móvil roto
+tengo fiebre
+tengo tos
+tengo la tarde libre
+tengo la nevera vacía
+tienes hambre?
+tienes tiempo?
+tienes un momento?
+tienes un minuto?
+tienes razón
+tienes toda la razón
+tienes planes para hoy?
+tienes que venir
+tienes que verlo
+tienes que probarlo
+tienes que descansar
+tienes que ir al médico
+tienes coche?
+tienes cambio de veinte?
+tienes el número de Ana?
+tienes frío?
+tienes ganas?
+tenemos que hablar
+tenemos que quedar
+tenemos que irnos
+tenemos que celebrarlo
+tenemos que comprar un regalo
+tenemos examen mañana
+tenemos mesa a las diez
+tenía muchas ganas
+mañana trabajo
+mañana trabajo de tarde
+mañana tengo examen
+mañana tengo médico
+mañana tengo que madrugar
+mañana no puedo
+mañana no trabajo
+mañana te llamo
+mañana te lo doy
+mañana te digo
+mañana te cuento
+mañana hablamos
+mañana nos vemos
+mañana por la mañana
+mañana por la tarde
+mañana por la noche
+mañana es fiesta
+mañana es el cumple de mi hermana
+mañana va a llover
+mañana será otro día
+hoy no puedo
+hoy no trabajo
+hoy no he parado
+hoy salgo tarde
+hoy salgo a las cinco
+hoy es viernes
+hoy es mi cumpleaños
+hoy hace mucho frío
+hoy hace muy buen día
+hoy estoy muerto
+hoy he comido fuera
+hoy tengo mucho lío
+hoy me he levantado tarde
+hoy me quedo en casa
+hoy juega el Madrid
+hoy juega el Barça
+hoy ceno fuera
+hoy cocino yo
+ayer no salí
+ayer estuve con tu hermano
+ayer estuve en el hospital
+ayer me acosté muy tarde
+ayer fue un día muy largo
+ayer te llamé
+ayer vi a tu madre
+ayer lo pasamos genial
+anoche no dormí nada
+anoche me acosté tarde
+esta mañana he ido al médico
+esta mañana he visto a tu primo
+esta tarde no puedo
+esta tarde voy al médico
+esta tarde tengo clase
+esta noche salimos
+esta noche cenamos en casa
+esta noche hay partido
+esta noche no salgo
+esta semana estoy muy liada
+esta semana no puedo
+este finde
+este finde no puedo
+este finde nos vamos a la playa
+este fin de semana trabajo
+este fin de semana no hago nada
+este verano nos vamos a Italia
+este año no voy de vacaciones
+la semana que viene
+la semana que viene te digo
+la semana que viene tengo exámenes
+la semana pasada
+el mes que viene
+el año que viene
+el año pasado
+el fin de semana
+el fin de semana que viene
+el otro día
+el otro día me acordé de ti
+el lunes empiezo a trabajar
+el lunes no trabajo
+el martes tengo médico
+el viernes salimos de fiesta
+el viernes cenamos juntos
+el sábado hay boda
+el sábado es el cumple de Pablo
+el sábado por la noche
+el domingo comemos en casa
+el domingo vamos a ver a los abuelos
+el jefe me ha dicho que no
+el tren sale a las ocho
+el tren va con retraso
+el vuelo sale a las seis de la mañana
+el partido empieza a las nueve
+el partido ha sido malísimo
+el móvil no me carga
+el coche está en el taller
+el niño está malo
+el niño está dormido
+el médico me ha dicho que repose
+# --- casa, compra, comida
+qué hay para comer?
+qué hay para cenar?
+qué cenamos hoy?
+qué comemos mañana?
+qué necesitas?
+qué te compro?
+hay que comprar leche y huevos
+hay que comprar papel higiénico
+hay que comprar pan
+hay que sacar la basura
+hay que sacar al perro
+hay que poner la lavadora
+hay que limpiar la casa
+hay que pagar el alquiler
+hay que hacer la compra
+hay que hacer la comida
+hay que hacer algo
+hay que tener paciencia
+hay que ver
+hay mucho tráfico
+hay mucha gente
+hay mucha cola
+hay sitio para todos
+hay pizza en la nevera
+hay huelga de metro
+ya está la cena
+ya está la comida en la mesa
+ya está hecho
+ya está
+ya estoy en casa
+ya estoy aquí
+ya estoy llegando
+ya estoy de camino
+ya estoy lista
+ya estoy listo
+ya estoy mejor
+ya estamos aquí
+ya estamos en casa
+ya te digo
+ya te llamo yo
+ya te contaré
+ya te lo he dicho
+ya te vale
+ya lo sé
+ya lo he visto
+ya lo tengo
+ya lo hago yo
+ya me lo imaginaba
+ya me dirás
+ya me voy
+ya me ha llamado
+ya me contarás
+ya veremos
+ya no me duele
+ya no puedo más
+ya no hay entradas
+ya no vive aquí
+ya queda menos
+ya era hora
+ya hablaremos
+ya sabes cómo es
+ya sabes dónde estoy
+la comida está lista
+la cena está lista
+la verdad es que no
+la verdad es que no me apetece
+la verdad es que sí
+la verdad es que estoy cansado
+la próxima vez
+la próxima semana
+la lavadora no funciona
+la tortilla te ha salido buenísima
+la película es buenísima
+la reunión es a las once
+la reunión ha sido un rollo
+la clase empieza a las nueve
+la niña tiene fiebre
+la niña está mejor
+la fiesta es en mi casa
+la fiesta fue una pasada
+lo que quieras
+lo que tú digas
+lo que me faltaba
+lo que pasa es que no tengo tiempo
+lo que haga falta
+lo que sea
+lo mismo digo
+lo mismo de siempre
+lo mejor es que vengas
+lo he pasado muy bien
+lo he visto
+lo he perdido
+lo hemos pasado genial
+lo hablamos luego
+lo hablamos mañana
+lo importante es que estés bien
+lo importante es la salud
+lo tengo en casa
+lo tengo todo preparado
+lo antes posible
+lo de siempre
+lo de ayer fue increíble
+me duele la cabeza
+me duele la barriga
+me duele la espalda
+me duele la garganta
+me duele mucho
+me duele todo
+me duelen los pies
+me duelen las piernas
+me encanta
+me encanta esa canción
+me encanta el vestido
+me encantaría
+me encantaría ir
+me gusta mucho
+me gusta tu pelo
+me gustaría verte
+me gustaría ir contigo
+me gustas mucho
+me alegro
+me alegro mucho
+me alegro mucho por ti
+me alegro de que estés bien
+me alegro de verte
+me aburro
+me aburro mucho
+me muero de hambre
+me muero de sueño
+me muero de ganas
+me muero de vergüenza
+me muero de risa
+me parto
+me parto de risa
+me parto contigo
+me da la risa
+me hace mucha ilusión
+me hace falta un café
+me hace mucha gracia
+me hace falta dinero
+me falta poco
+me falta una hora
+me falta tiempo
+me siento mal
+me siento fatal
+me siento mejor
+me pasa lo mismo
+me pasas la foto?
+me toca trabajar
+me toca a mí
+me toca pagar
+me toca cocinar
+me acabo de levantar
+me acabo de despertar
+me acabo de duchar
+me acabo de acordar
+me acuerdo mucho de ti
+me acuerdo perfectamente
+me imagino
+me imagino que sí
+me estoy duchando
+me estoy vistiendo
+me estoy quedando dormido
+me estoy meando
+me estoy volviendo loca
+me estás tomando el pelo?
+me ducho y salgo
+me visto y voy
+me preocupa un poco
+me quieres?
+me caso
+me caes muy bien
+me cago en todo
+acabo de llegar
+acabo de llegar a casa
+acabo de salir
+acabo de salir del trabajo
+acabo de despertarme
+acabo de verlo
+acabo de cenar
+acabo de hablar con él
+acabo de ver tu mensaje
+acabo a las seis
+a ver
+a ver si quedamos
+a ver si nos vemos
+a ver si hay suerte
+a ver si es verdad
+a ver si te gusta
+a ver qué dice
+a ver qué pasa
+a ver cuándo quedamos
+a lo mejor
+a lo mejor voy
+a lo mejor me paso luego
+a lo mejor tienes razón
+a la una
+a las ocho en punto
+a las ocho y media
+a las nueve de la noche
+a las diez de la mañana
+a las cinco de la tarde
+a las siete y cuarto
+a partir de las seis
+a mi madre le encanta
+a mi me da igual
+a tu casa o a la mía?
+a veces pienso que no
+a tomar por saco
+ahora mismo
+ahora mismo no puedo
+ahora mismo voy
+ahora mismo te llamo
+ahora no puedo
+ahora te llamo
+ahora te digo
+ahora te cuento
+ahora voy
+ahora vengo
+ahora vuelvo
+ahora bajo
+ahora subo
+ahora lo miro
+ahora estoy ocupado
+al final no voy
+al final no quedamos
+al final sí
+al final qué vas a hacer?
+al final todo ha salido bien
+al menos lo has intentado
+al lado de casa
+al salir del trabajo
+antes de irme te llamo
+antes de cenar
+después de comer
+después de comer voy
+después del trabajo
+después te llamo
+de momento bien
+de momento no
+de verdad?
+de verdad que no
+de verdad, no hace falta
+de todas formas
+de todas formas gracias
+de acuerdo
+de camino a casa
+de repente
+de vez en cuando
+de vuelta a casa
+del uno al diez
+en cuanto llegue te llamo
+en cuanto pueda te digo algo
+en cuanto salga voy
+en serio?
+en serio, qué risa
+en casa de mis padres
+en casa de tu hermana
+en el cine
+en el trabajo
+en el centro
+en la puerta de casa
+en la estación de tren
+en media hora estoy
+en un rato te llamo
+en un rato voy
+en cinco minutos estoy
+en cinco minutos bajo
+en realidad no
+en principio sí
+en teoría sí
+eso es
+eso espero
+eso digo yo
+eso está bien
+eso no es verdad
+eso no se hace
+eso me han dicho
+eso ya lo sé
+eres el mejor
+eres la mejor
+eres un crack
+eres muy guapa
+eres tonto
+eres una pesada
+eres un cabezón
+es que no me apetece
+es que no puedo
+es que no tengo tiempo
+es que estoy muy cansada
+es que no lo entiendo
+es que me da pereza
+es mi primo
+es muy tarde
+es muy bonito
+es muy buena persona
+es muy difícil
+es lo que hay
+es broma
+es verdad
+es una pena
+es una buena idea
+es una larga historia
+es un poco caro
+es un regalo
+es imposible
+es tarde
+es mejor así
+es hora de dormir
+es para ti
+era broma
+era una broma
+está bien
+está bien, no pasa nada
+está muy bueno
+está muy rico
+está lloviendo
+está lloviendo mucho
+está todo cerrado
+está en casa
+está en el hospital
+está cerca
+está lejos
+está dormido
+está claro
+está genial
+está fatal
+estás bien?
+estás en casa?
+estás ahí?
+estás loco
+estás muy guapa
+estás despierta?
+estás enfadada?
+estás enfadado conmigo?
+estás ocupado?
+estás libre mañana?
+estás seguro?
+estáis en casa?
+estáis todos bien?
+estamos en casa
+estamos en el parque
+estamos en la playa
+estamos cenando
+estamos de camino
+estamos llegando
+estamos todos bien
+estamos en contacto
+estaba dormido
+estaba durmiendo
+estaba en la ducha
+estaba conduciendo
+estaba pensando en ti
+estaba pensando que podríamos ir al cine
+estaría bien
+estaría genial
+espero que estés bien
+espero que te guste
+espero que todo vaya bien
+espero que no llueva
+espero verte pronto
+espero que sí
+espero que no
+eh, no te pases
+entonces no vienes?
+entonces nos vemos mañana
+entonces qué hacemos?
+entonces vale
+con mucho gusto
+con lo que me gusta a mí
+con cuidado
+con este frío no salgo
+con todo mi cariño
+como quieras
+como siempre
+como tú digas
+como no vengas me enfado
+como mucho una hora
+cada día me gustas más
+cada vez que te veo
+cada vez hace más calor
+cada uno en su casa
+casi me caigo
+casi no llego
+casi se me olvida
+cierra la puerta
+coge el paraguas
+coge las llaves
+compra leche
+compra pan de camino
+creo que sí
+creo que no
+creo que voy a ir
+creo que me voy a dormir
+creo que está en casa
+creo que tienes razón
+creo que es el lunes
+cuánto cuesta?
+cuánto es?
+cuánto te falta?
+cuánto queda?
+cuánto tardas?
+cuánto tiempo te queda?
+cuánto te debo?
+cuántos sois?
+cuántos años cumples?
+cuál prefieres?
+cuál es tu dirección?
+cuál te gusta más?
+cuál es el plan?
+cuídate mucho
+cuídate
+hace mucho calor
+hace mucho frío
+hace mucho tiempo
+hace un día precioso
+hace un rato
+hace dos días
+hace falta algo?
+hablamos luego
+hablamos mañana
+hablamos esta noche
+hablamos cuando llegues
+hablé con ella ayer
+haces algo esta tarde?
+hago lo que puedo
+hago la cena y voy
+juegas mañana?
+jugamos el domingo
+jugamos a las siete
+gol
+golazo
+vaya golazo
+vaya tela
+vaya día
+vaya lío
+vaya susto
+menos mal
+menos mal que has llegado
+menos mal que no llueve
+menudo partidazo
+menudo calor hace
+mi madre dice que vengas
+mi madre está en casa
+mi padre está mejor
+mi padre me ha dejado el coche
+mi hermana está embarazada
+mi hermano vive en Madrid
+mi novio no puede venir
+mi novia es de Sevilla
+mi abuela está en el hospital
+mi jefe es un pesado
+mi número es este
+mi casa es tu casa
+mi amor
+mi vida
+mira esto
+mira lo que he encontrado
+mira qué foto
+mira el grupo
+mira a ver si está ahí
+mucha suerte
+mucha suerte mañana
+mucha suerte con el examen
+mucho ánimo
+mucho mejor
+mucho trabajo
+muy bien
+muy buena idea
+muy buena
+muy rico todo
+muy guapa
+nada más
+nada, tranquilo
+nada, que estaba aburrido
+nada, cosas mías
+nadie me dijo nada
+ni idea
+ni de broma
+ni se te ocurra
+ni yo
+ninguno de los dos
+nosotros vamos en coche
+nunca lo había visto
+nunca es tarde
+o sea que no vienes
+o si no mañana
+o el viernes o el sábado
+ojalá
+ojalá pudiera ir
+ojalá estuvieras aquí
+ojalá no llueva
+os espero en casa
+os quiero
+os quiero mucho
+os echo de menos
+os aviso cuando llegue
+os parece bien?
+os viene bien a las nueve?
+os apetece cenar fuera?
+otra vez será
+otra vez igual
+oye
+oye, una cosa
+oye, qué haces?
+oye, me puedes llamar?
+oye, te acuerdas de Marta?
+oye, vienes o no?
+para mí sí
+para nada
+para que lo sepas
+para comer hay macarrones
+para cenar he hecho tortilla
+para mañana dan lluvia
+pero no se lo digas a nadie
+pero bueno
+pero no sé si podré
+pero qué dices
+pero si es muy pronto
+pero me da igual
+por ahora bien
+por aquí todo bien
+por cierto
+por cierto, felicidades
+por cierto, has llamado al fontanero?
+por fin
+por fin viernes
+por fin en casa
+por fin he terminado
+por favor
+por favor, ven pronto
+por la mañana
+por la tarde
+por la noche
+por mí bien
+por mí vale
+por mí no hay problema
+por si acaso
+por supuesto
+por eso te lo digo
+por eso no fui
+porque no me apetece
+porque estaba trabajando
+porque no tengo dinero
+porque te quiero
+prefiero quedarme en casa
+prefiero el azul
+prefiero ir mañana
+pregunta a tu madre
+pues claro
+pues genial
+pues muy bien
+pues nada
+pues no lo sé
+pues no sé
+pues sí
+pues sí que has tardado
+pues yo creo que no
+pues mañana nos vemos
+pues qué pena
+pues entonces quedamos otro día
+puede ser
+puede que llueva
+puedo ir contigo?
+puedo llamarte?
+puedo preguntarte algo?
+podemos quedar mañana
+podemos quedar otro día
+podemos hablar?
+podemos ir en mi coche
+podrías ayudarme?
+podrías venir antes?
+quieres venir?
+quieres cenar?
+quieres que vaya?
+quieres que te lleve?
+quieres que te recoja?
+quieres que compre algo?
+quieres algo de la tienda?
+quieres un café?
+quieres salir esta noche?
+quieres ver una peli?
+quiero dormir
+quiero verte
+quiero irme a casa
+quiero ir contigo
+quiero comer algo
+quiero comprar una bici
+quiero decirte una cosa
+quiero que vengas
+quiero que lo sepas
+quiero estar contigo
+queda mucho?
+queda pan?
+queda una hora para salir
+quizás mañana
+recuerda que mañana hay reunión
+recuerdos a tu madre
+recuerdos a la familia
+sabes algo de tu primo?
+sabes dónde está mi cargador?
+sabes qué hora es?
+sabes que te quiero
+sabes si hay sitio?
+sabes cocinar?
+saluda a tu madre
+seguro que sí
+seguro que te va bien
+seguro que está bien
+seguimos en contacto
+según me han dicho
+ser padre es muy cansado
+será mejor que nos vayamos
+sería genial
+siempre igual
+siempre me pasa lo mismo
+siempre llegas tarde
+siempre estás en mi corazón
+solo quería saber cómo estás
+solo quiero dormir
+solo faltan dos días
+solo es un momento
+solo queda uno
+somos cuatro
+somos los mejores
+son las dos de la mañana
+son las ocho y todavía no ha llegado
+son muy caros
+soy yo
+soy yo otra vez
+soy tu vecina
+soy muy feliz
+soy de Valencia
+soy nuevo en el grupo
+son quince euros
+sube
+sube un momento
+suena bien
+también me gusta
+también puedes venir en tren
+tampoco es tan caro
+tampoco pasa nada
+tan pronto como pueda
+tardo diez minutos
+tardo un poco
+tarda mucho?
+todavía no
+todavía no he llegado
+todavía estoy en el trabajo
+todavía no lo sé
+todavía no me lo creo
+todavía queda una semana
+todo el día en casa
+todo el mundo lo sabe
+todo bien
+todo bien por casa
+todo perfecto
+todo va a salir bien
+todo va bien
+todos los días igual
+todos los días lo mismo
+total, que no voy
+tu casa es muy bonita
+tu hermano me ha llamado
+tu madre me ha preguntado por ti
+tu padre está aquí
+tu móvil está apagado
+tu gato es muy gracioso
+tú tranquilo
+tú qué crees?
+tú qué tal?
+tú vas a ir?
+tú verás
+tú sabes que te quiero
+tú primero
+un café y nos vamos
+un momento
+un momento, por favor
+un poco cansado
+un poco de todo
+un poco mejor
+un poco tarde
+una cosa
+una cerveza y a casa
+una pregunta
+una pregunta, a qué hora cierran?
+unos amigos vienen a casa
+ve con cuidado
+ve tú, yo me quedo
+venga, ánimo
+venga ya
+venga, que es para hoy
+viene mi suegra a comer
+viene toda la familia
+vino mucha gente
+volvemos el domingo
+vuelvo en un rato
+vuelvo el lunes
+vuelvo a casa mañana
+vuelve pronto
+y a ti qué te pasa?
+y eso?
+y si vamos al cine?
+y si quedamos mañana?
+y tú?
+y tú qué haces?
+y tú qué tal?
+y tu hermano?
+y qué te dijo?
+y por qué no?
+y luego qué?
+y yo
+y yo a ti
+y yo también
+y punto
+y ya está
+yo no
+yo no voy
+yo no sé nada
+yo no puedo
+yo no he dicho eso
+yo no fui
+yo también
+yo también te quiero
+yo también te echo de menos
+yo también quiero ir
+yo tampoco
+yo creo que sí
+yo creo que no
+yo creo que es mejor mañana
+yo me encargo
+yo me voy ya
+yo me apunto
+yo qué sé
+yo sí
+yo voy en metro
+yo llevo el postre
+yo estoy igual
+yo pago
+yo invito
+jaja qué bueno
+jaja no me lo creo
+jajaja qué risa
+jajaja me parto
+jajaja eres muy malo
+# --- coche, viajes, fútbol
+has llenado el depósito?
+hay un atasco enorme en la entrada
+he aparcado en la otra calle
+estoy en un semáforo
+estoy en un atasco
+la grúa se ha llevado el coche
+me he perdido, mándame la ubicación
+coge la segunda salida a la derecha
+gira a la izquierda en la rotonda
+te bajas en la próxima parada
+el avión ha aterrizado
+el avión sale con retraso
+hemos llegado al hotel
+el hotel está muy bien
+la playa está llena de gente
+el agua está helada
+ya tengo los billetes
+has hecho la maleta?
+no te olvides del pasaporte
+quién juega hoy?
+cómo va el partido?
+cómo ha quedado el partido?
+hemos empatado a uno
+vamos ganando dos a cero
+vamos perdiendo
+qué parada del portero
+ha metido un golazo
+el domingo hay partido a las nueve
+nos falta uno para el partido
+quién lleva el balón?
+tenemos entradas para el partido
+esta liga es nuestra
+el entrenador no tiene ni idea
+# --- salud y ánimo
+estoy mejor que ayer
+estoy un poco mejor
+estoy resfriado
+estoy con gripe
+llevo dos días en la cama
+llevo todo el día trabajando
+llevo toda la tarde esperando
+llevo una hora esperando
+tómate algo para la fiebre
+tómate una pastilla
+bebe mucha agua
+descansa un poco
+descansa mucho
+ánimo, tú puedes
+ánimo, que ya queda poco
+todo saldrá bien, ya verás
+estoy aquí para lo que necesites
+cuenta conmigo para lo que necesites
+cuenta conmigo
+no estás solo
+no llores
+no estés triste
+lo has hecho muy bien
+estoy orgullosa de ti
+eres muy importante para mí
+te mereces lo mejor
+gracias por estar ahí
+gracias por apoyarme siempre
+echo de menos el verano
+echo de menos a mi familia
+hacía mucho que no me reía tanto
+# --- más "he ..."
+he comido pasta
+he comido en el trabajo
+he comido fuera
+he comido hace un rato
+he comido con mis compañeros
+he comido un bocadillo
+he comido lentejas
+he ido al médico esta mañana
+he ido a casa de mi abuela
+he ido a trabajar
+he ido andando
+he ido a la compra
+he ido a buscarte
+he ido al banco
+he trabajado todo el día
+he trabajado hasta tarde
+he trabajado esta mañana
+he trabajado muchas horas
+he trabajado el sábado
+he trabajado allí dos años

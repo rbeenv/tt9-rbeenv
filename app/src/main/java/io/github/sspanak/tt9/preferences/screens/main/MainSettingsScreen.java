@@ -78,10 +78,17 @@ public class MainSettingsScreen extends BaseScreenFragment {
 			gotoSetup.setSummary(isTT9On ? "" : activity.getString(R.string.setup_click_here_to_enable));
 		}
 
+		// TT9 Plus: only the Numpad layout has a left column
+		Preference leftKeys = findPreference("screen_left_keys");
+		if (leftKeys != null) {
+			leftKeys.setVisible(activity.getSettings().isFnKeyOrderEnabled());
+		}
+
 		ArrayList<Preference> screens = new ArrayList<>(Arrays.asList(
 			findPreference("screen_appearance"),
 			findPreference("screen_backup"),
 			findPreference("screen_keypad"),
+			findPreference("screen_left_keys"),
 			findPreference("screen_languages")
 		));
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test host for the emulator tests of TT9 Plus. Never shipped to users. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+	package="com.tt9plus.testhost" android:versionCode="1" android:versionName="1">
+	<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+
+	<application android:label="TT9 Host" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+		<activity android:name=".ChatActivity" android:exported="true"
+			android:windowSoftInputMode="adjustResize|stateAlwaysVisible">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity>
+	</application>
+
+	<instrumentation android:name=".Probe" android:targetPackage="com.tt9plus.testhost" />
+</manifest>

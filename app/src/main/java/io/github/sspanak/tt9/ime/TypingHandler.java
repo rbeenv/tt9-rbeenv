@@ -9,6 +9,7 @@ import android.view.inputmethod.EditorInfo;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 
 import io.github.sspanak.tt9.commands.CmdSuggestionNext;
@@ -59,6 +60,14 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 	// output: mind-reading
 	@NonNull protected final MindReader mindReader = new MindReader();
+
+	// TT9 Plus: key presses waiting for the current word to load
+	@NonNull private final ArrayDeque<Runnable> deferredKeys = new ArrayDeque<>();
+	@NonNull private final Handler wordTimeoutHandler = new Handler(Looper.getMainLooper());
+	private boolean isRunningDeferredKey = false;
+	private boolean isWaitingForWord = false;
+	protected int wordRequestId = 0;
+	private boolean lastKeyEndedWord = false;
 	abstract protected void autoCompleteOnNumber(double loadingId, @NonNull String[] surroundingChars, @Nullable String lastWord, int number);
 	abstract protected void guessNextWord(@NonNull String[] surroundingText, @Nullable String lastWord);
 	abstract protected boolean shouldAcceptGuessesOnNumber(int key);
@@ -94,9 +103,7 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 		setInputField(field);
 
-		// 1. In case we are back from Settings screen, update the language list
-		// 2. If the connected app hints it is in a language different than the current one,
-		// we try to switch.
+		// In case we are back from Settings screen, update the language list
 		boolean languageChanged = determineLanguage();
 
 		// ignore multiple calls for the same field, caused by requestShowSelf() -> showWindow(),
@@ -149,6 +156,8 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 
 	protected void onFinishTyping(boolean willExitInput) {
+		discardDeferredKeys();
+
 		if (shiftStateDebounceHandler != null) {
 			shiftStateDebounceHandler.removeCallbacksAndMessages(null);
 			shiftStateDebounceHandler = null;
@@ -169,6 +178,10 @@ public abstract class TypingHandler extends KeyPadHandler {
 		// otherwise, a keyDown race condition occurs for all keys.
 		if (InputModeKind.isPassthrough(mInputMode)) {
 			return false;
+		}
+
+		if (!deferredKeys.isEmpty() && deferUntilWordIsReady(() -> onBackspace(repeat))) {
+			return true;
 		}
 
 		mindReader.clearContext();
@@ -213,6 +226,19 @@ public abstract class TypingHandler extends KeyPadHandler {
 	 * @return boolean
 	 */
 	protected boolean onNumber(int key, boolean hold, int repeat) {
+		// The keys of a word may come faster than the suggestions, but the ones that end it, and the first
+		// one after it must wait.
+		final boolean endsWord = key < 2 || hold;
+		if ((endsWord || lastKeyEndedWord || !deferredKeys.isEmpty()) && deferUntilWordIsReady(() -> typeNumber(key, hold, repeat))) {
+			return true;
+		}
+
+		return typeNumber(key, hold, repeat);
+	}
+
+
+	private boolean typeNumber(int key, boolean hold, int repeat) {
+		lastKeyEndedWord = key < 2 || hold;
 		suggestionOps.cancelDelayedAccept();
 
 		hold = hold && settings.getHoldToType();
@@ -261,7 +287,7 @@ public abstract class TypingHandler extends KeyPadHandler {
 			return false;
 		}
 
-		if (validateOnly) {
+		if (validateOnly || deferUntilWordIsReady(() -> onText(text, false))) {
 			return true;
 		}
 
@@ -301,6 +327,106 @@ public abstract class TypingHandler extends KeyPadHandler {
 		updateShiftState(surroundingChars[0], false, false);
 
 		return true;
+	}
+
+
+	/**
+	 * TT9 Plus: finishes the word being typed and leaves no suggestions. The next-word predictions the
+	 * user has not selected are discarded.
+	 */
+	public void finishCurrentWord() {
+		suggestionOps.cancelDelayedAccept();
+
+		if (suggestionOps.containsOnlyGuesses()) {
+			discardGuesses();
+		} else {
+			mInputMode.onAcceptSuggestion(suggestionOps.acceptIncomplete());
+			suggestionOps.set(null);
+		}
+
+		mInputMode.reset();
+	}
+
+
+	protected void discardGuesses() {
+		if (settings.getMindReadingSortPredictionsLast()) {
+			suggestionOps.set(null);
+		} else {
+			suggestionOps.clear(); // the first guess is also in the text field, as composing text
+		}
+	}
+
+
+	/**
+	 * TT9 Plus: types a character from the symbol panel exactly as it is. Unlike onText(), it works in
+	 * all input modes and never adds or deletes spaces around it.
+	 */
+	public boolean onSymbol(@NonNull String symbol) {
+		if (symbol.isEmpty() || shouldBeOff()) {
+			return false;
+		}
+
+		if (deferUntilWordIsReady(() -> onSymbol(symbol))) {
+			return true;
+		}
+
+		finishCurrentWord();
+		resetKeyRepeat();
+		stopWaitingForSpaceTrimKey();
+		mindReader.clearContext();
+		textField.setText(symbol);
+		updateShiftStateDebounced(null, true, false);
+
+		return true;
+	}
+
+
+	/**
+	 * TT9 Plus: the suggestions are loaded in the background. When the user types quickly, Space or OK may
+	 * come before the word on the screen includes the last key press, which would then be lost. Hence, we
+	 * keep such actions and run them, in order, when the word is ready.
+	 */
+	protected boolean deferUntilWordIsReady(@NonNull Runnable action) {
+		if (isRunningDeferredKey || (!isWaitingForWord && deferredKeys.isEmpty())) {
+			return false;
+		}
+
+		deferredKeys.add(action);
+		return true;
+	}
+
+
+	protected void onWordRequested() {
+		wordRequestId++;
+		isWaitingForWord = InputModeKind.isPredictive(mInputMode) && mInputMode.isTyping();
+		wordTimeoutHandler.removeCallbacksAndMessages(null);
+		if (isWaitingForWord) {
+			wordTimeoutHandler.postDelayed(this::onWordReady, SettingsStore.MAX_WAIT_FOR_WORD);
+		}
+	}
+
+
+	protected void onWordReady() {
+		isWaitingForWord = false;
+		wordTimeoutHandler.removeCallbacksAndMessages(null);
+
+		while (!isWaitingForWord && !isRunningDeferredKey && !deferredKeys.isEmpty()) {
+			final Runnable action = deferredKeys.poll();
+			isRunningDeferredKey = true;
+			try {
+				action.run();
+			} finally {
+				isRunningDeferredKey = false;
+			}
+		}
+	}
+
+
+	private void discardDeferredKeys() {
+		deferredKeys.clear();
+		isWaitingForWord = false;
+		lastKeyEndedWord = false;
+		wordTimeoutHandler.removeCallbacksAndMessages(null);
 	}
 
 
@@ -355,20 +481,19 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 	/**
 	 * determineLanguage
-	 * Restore the last language or auto-select a more appropriate one, if the application hints so.
+	 * Restore the last language selected by the user.
 	 * In case the settings are not valid, we will fall back to the default language.
 	 */
 	private boolean determineLanguage() {
+		settings.enableSpanishAndEnglishOnce(); // TT9 Plus
 		mEnabledLanguages = settings.getEnabledLanguageIds();
 
 		int oldLang = mLanguage != null ? mLanguage.getId() : -1;
 		mLanguage = LanguageCollection.getLanguage(settings.getInputLanguage());
 		validateLanguages();
 
-		Language appLanguage = textField.getLanguage(mEnabledLanguages);
-		if (appLanguage != null) {
-			mLanguage = appLanguage;
-		}
+		// TT9 Plus: the original switches to the language hinted by the app here. This silently undoes the
+		// choice of the user in every field with a hint, so we always keep the last selected language.
 
 		return oldLang != mLanguage.getId();
 	}
@@ -460,6 +585,13 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 		// in case the app has modified the InputField and moved the cursor without notifying us...
 		if (CursorOps.isInputReset(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)) {
+			// TT9 Plus: Apps report the changes with a delay. If there is text before the cursor (or we can't
+			// tell), this is an old report about the previous text, for example, a message that was just sent.
+			// The user is already typing the next one, so we must not delete it.
+			if (mInputMode.isTyping() && (suggestionOps.isEmpty() || !textField.getStringBeforeCursor(1).isEmpty())) {
+				return;
+			}
+
 			stopWaitingForSpaceTrimKey();
 			mindReader.clearContext();
 			if (!appHacks.acceptComposingTextOnCursorReset(mInputMode, suggestionOps, textField)) {

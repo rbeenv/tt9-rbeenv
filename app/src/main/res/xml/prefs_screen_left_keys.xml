@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto" app:orderingFromXml="true">
+	<io.github.sspanak.tt9.preferences.custom.PreferencePlainText
+		app:key="pref_left_keys_help"
+		app:summary="@string/pref_custom_keys_summary" />
+	<Preference
+		app:key="pref_custom_key_1"
+		app:persistent="false"
+		app:title="@string/pref_custom_key_w" />
+	<Preference
+		app:key="pref_custom_key_2"
+		app:persistent="false"
+		app:title="@string/pref_custom_key_x" />
+	<Preference
+		app:key="pref_custom_key_3"
+		app:persistent="false"
+		app:title="@string/pref_custom_key_y" />
+	<Preference
+		app:key="pref_custom_key_4"
+		app:persistent="false"
+		app:title="@string/pref_custom_key_z" />
+	<Preference app:key="pref_reset_left_keys" app:title="@string/pref_reset_left_keys" />
+</PreferenceScreen>
