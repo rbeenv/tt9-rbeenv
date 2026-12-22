@@ -1,0 +1,1772 @@
+{
+ "sha": "1b83ef2d3cc4286a883ff6e31282bb43112b5e4f",
+ "branch": "v6-ci",
+ "device": {
+  "android": "14",
+  "api": "34",
+  "size": "Physical size: 1080x2340",
+  "density": "Physical density: 440",
+  "locale": "es-ES"
+ },
+ "counts": {
+  "pass": 14,
+  "fail": 18,
+  "error": 0
+ },
+ "crashes": 0,
+ "seconds": 832,
+ "tests": [
+  {
+   "name": "fresh_install_defaults",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Fresh install, nothing configured: which languages are there and does the mode key switch them?",
+   "failures": [
+    "without touching the settings, holding the mode key does not give English: {'mode': 'T9', 'lang': '', 'status': '[ Español ]', 'suggestions': []}"
+   ],
+   "traceback": null,
+   "notes": {
+    "first_open": {
+     "mode": "T9",
+     "lang": "",
+     "status": "[ Cargando / ES… 34% ]",
+     "suggestions": []
+    },
+    "dictionary": {
+     "seconds": 11.9,
+     "progress": [
+      "[ Cargando / ES… 37% ]",
+      "[ Cargando / ES… 45% ]",
+      "[ Cargando / ES… 54% ]",
+      "[ Cargando / ES… 93% ]"
+     ]
+    },
+    "languages_in_prefs": [
+     "628325"
+    ],
+    "mode_key": {
+     "text": "T9",
+     "desc": "Modo de entrada siguiente",
+     "enabled": true
+    },
+    "hold_mode_key": {
+     "before": {
+      "mode": "T9",
+      "lang": "",
+      "status": "[ Español ]",
+      "suggestions": []
+     },
+     "after": {
+      "mode": "T9",
+      "lang": "",
+      "status": "[ Español ]",
+      "suggestions": []
+     }
+    }
+   },
+   "shots": [
+    "fresh_install_defaults-first-open.png",
+    "fresh_install_defaults-after-hold.png",
+    "fresh_install_defaults-at-the-end.png"
+   ],
+   "seconds": 26.8
+  },
+  {
+   "name": "predictions_ready",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "How long after the dictionary has loaded the next word starts to be proposed.",
+   "failures": [
+    "nothing is proposed for 33.9 s after the dictionary has loaded"
+   ],
+   "traceback": null,
+   "notes": {
+    "seconds_after_dictionary": 33.9,
+    "log": [
+     "D tt9/MindReader: Aborting MindReader factory N-grams import due to dictionary loading, to prevent invalid results. Stopped after: 86 ms",
+     "D tt9/MindReader: Aborting MindReader factory N-grams import due to dictionary loading, to prevent invalid results. Stopped after: 210 ms",
+     "D tt9/MindReader: Imported 24763 factory N-grams and 8047 tokens for Español in: 28603 ms"
+    ]
+   },
+   "shots": [
+    "predictions_ready.png",
+    "predictions_ready-at-the-end.png"
+   ],
+   "seconds": 35.9
+  },
+  {
+   "name": "enable_english_in_settings",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "Settings > Languages: turn English on, like the user did.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "before": [
+     "628325"
+    ],
+    "switch_was_on": false,
+    "summary": [
+     "inglés, 173k palabras"
+    ],
+    "after": [
+     "453",
+     "628325"
+    ],
+    "keyboard": {
+     "mode": "T9",
+     "lang": "ES",
+     "status": "[ español ]",
+     "suggestions": []
+    }
+   },
+   "shots": [
+    "enable_english_in_settings-list.png",
+    "enable_english_in_settings-english-on.png"
+   ],
+   "seconds": 11.5
+  },
+  {
+   "name": "keyboard_layout",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "The keyboard renders with the toolbar, the 4 left keys and the right column.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "labels": {
+     "soft_key_left_arrow": "◀",
+     "soft_key_right_arrow": "▶",
+     "soft_key_toolbar_add_word": "Agregar palabra",
+     "soft_key_toolbar_edit_text": "Herramientas del portapapeles",
+     "soft_key_toolbar_voice_input": "Entrada por voz",
+     "soft_key_toolbar_show_emojis": "Mostrar emojis",
+     "soft_key_toolbar_settings": "Mostrar configuración",
+     "soft_key_toolbar_select_keyboard": "Cambiar el teclado",
+     "soft_key_custom_1": "SYM",
+     "soft_key_custom_2": "?",
+     "soft_key_custom_3": "¿",
+     "soft_key_custom_4": "¡",
+     "soft_key_1": ",:-)",
+     "soft_key_4": "ghi",
+     "soft_key_7": "pqrs",
+     "soft_key_2": "abc",
+     "soft_key_5": "jkl",
+     "soft_key_8": "tuv",
+     "soft_key_3": "def",
+     "soft_key_6": "mno",
+     "soft_key_9": "wxyz",
+     "soft_key_text_201": ",",
+     "soft_key_200": "ES\n␣",
+     "soft_key_text_202": ".",
+     "soft_key_numpad_backspace": "⌫",
+     "soft_key_lf4": "T9",
+     "soft_key_shift": "Shift",
+     "soft_key_numpad_ok": "OK"
+    },
+    "keyboard_height_px": 854
+   },
+   "shots": [
+    "keyboard_layout.png"
+   ],
+   "seconds": 3.0
+  },
+  {
+   "name": "type_spanish",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "hola / que tal / casa by digits, plus the proposals after the space.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "hola": {
+     "text": "Hola ",
+     "words": [
+      {
+       "word": "hola",
+       "suggestions": [
+        "Hola",
+        "Hoja",
+        "Gola",
+        "Sola",
+        "Roja",
+        "Soja",
+        "Hojas"
+       ],
+       "composed": "Hola",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "chicos",
+      "cariño",
+      "papá",
+      "mamá"
+     ]
+    },
+    "que tal": {
+     "text": "Que tal ",
+     "words": [
+      {
+       "word": "que",
+       "suggestions": [
+        "Que",
+        "Qué",
+        "Sud",
+        "Puf",
+        "Rte",
+        "Pué",
+        "Rvd",
+        "Rué"
+       ],
+       "composed": "Que",
+       "rank": 1
+      },
+      {
+       "word": "tal",
+       "suggestions": [
+        "tal",
+        "val",
+        "TCL",
+        "vale",
+        "tale",
+        "tala",
+        "taje",
+        "tajo"
+       ],
+       "composed": "tal",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "vez"
+     ]
+    },
+    "casa": {
+     "text": "Casa ",
+     "words": [
+      {
+       "word": "casa",
+       "suggestions": [
+        "Casa",
+        "Cara",
+        "Capa",
+        "Basa",
+        "Abra",
+        "Casá"
+       ],
+       "composed": "Casa",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "de",
+      "blanca",
+      "del",
+      "en"
+     ]
+    }
+   },
+   "shots": [
+    "type_spanish-hola.png",
+    "type_spanish-que-tal.png",
+    "type_spanish-casa.png"
+   ],
+   "seconds": 22.6
+  },
+  {
+   "name": "next_word_hasta_los",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "\"estoy hasta los \" proposes \"huevos\".",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "result": {
+     "context": "estoy hasta los",
+     "typed_ok": true,
+     "typed": null,
+     "suggestions": [
+      "huevos"
+     ],
+     "all_guesses": "[huevos]",
+     "expected_any": [
+      "huevos"
+     ],
+     "hits": [
+      "huevos"
+     ],
+     "best_rank": 1
+    }
+   },
+   "shots": [
+    "next_word_hasta_los.png"
+   ],
+   "seconds": 5.2
+  },
+  {
+   "name": "next_word_he",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "\"he \" proposes participles (comido, ido, hecho...).",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "result": {
+     "context": "he",
+     "typed_ok": true,
+     "typed": null,
+     "suggestions": [
+      "comido",
+      "ido",
+      "trabajado",
+      "estado"
+     ],
+     "all_guesses": "[comido, ido, trabajado, estado]",
+     "expected_any": [
+      "comido",
+      "ido",
+      "hecho",
+      "estado",
+      "sido",
+      "visto",
+      "tenido",
+      "dicho",
+      "podido",
+      "quedado"
+     ],
+     "hits": [
+      "comido",
+      "ido",
+      "estado"
+     ],
+     "best_rank": 1
+    }
+   },
+   "shots": [
+    "next_word_he.png"
+   ],
+   "seconds": 4.7
+  },
+  {
+   "name": "next_word_probes_es",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Proposals after everyday Spanish contexts.",
+   "failures": [
+    "no next words after: ['buenos', 'buenas', 'muchas', 'me da igual', 'cómo estás', 'voy a ir', 'no me lo', 'ya he llegado']",
+    "only 9 of 17 contexts show an expected word"
+   ],
+   "traceback": null,
+   "notes": {
+    "probes": [
+     {
+      "context": "estoy hasta los",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "huevos"
+      ],
+      "all_guesses": "[huevos]",
+      "expected_any": [
+       "huevos",
+       "cojones"
+      ],
+      "hits": [
+       "huevos"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "he",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "comido",
+       "ido",
+       "trabajado",
+       "estado"
+      ],
+      "all_guesses": "[comido, ido, trabajado, estado]",
+      "expected_any": [
+       "comido",
+       "ido",
+       "hecho",
+       "estado",
+       "sido",
+       "visto",
+       "tenido",
+       "dicho",
+       "podido",
+       "quedado"
+      ],
+      "hits": [
+       "comido",
+       "ido",
+       "estado"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "buenos",
+      "typed_ok": false,
+      "typed": {
+       "rank": null,
+       "suggestions": [],
+       "composed": ""
+      },
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "días"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "buenas",
+      "typed_ok": false,
+      "typed": {
+       "rank": null,
+       "suggestions": [
+        "P",
+        "Q",
+        "R",
+        "S",
+        "Que",
+        "Por",
+        "Piqué"
+       ],
+       "composed": "P"
+      },
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "noches",
+       "tardes"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "muchas",
+      "typed_ok": false,
+      "typed": {
+       "rank": null,
+       "suggestions": [],
+       "composed": ""
+      },
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "gracias"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "por",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "favor",
+       "cierto",
+       "supuesto",
+       "el"
+      ],
+      "all_guesses": "[favor, cierto, supuesto, el]",
+      "expected_any": [
+       "favor"
+      ],
+      "hits": [
+       "favor"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "te",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "quiero",
+       "llamo",
+       "aviso",
+       "lo"
+      ],
+      "all_guesses": "[quiero, llamo, aviso, lo]",
+      "expected_any": [
+       "quiero",
+       "amo",
+       "echo",
+       "llamo"
+      ],
+      "hits": [
+       "quiero",
+       "llamo"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "nos vemos",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "mañana",
+       "luego",
+       "pronto"
+      ],
+      "all_guesses": "[mañana, luego, pronto]",
+      "expected_any": [
+       "mañana",
+       "luego",
+       "allí",
+       "el",
+       "esta"
+      ],
+      "hits": [
+       "mañana",
+       "luego"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "hasta",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "luego",
+       "mañana",
+       "ahora",
+       "pronto"
+      ],
+      "all_guesses": "[luego, mañana, ahora, pronto]",
+      "expected_any": [
+       "luego",
+       "mañana",
+       "ahora",
+       "pronto"
+      ],
+      "hits": [
+       "luego",
+       "mañana",
+       "ahora",
+       "pronto"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "me da igual",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "que",
+       "lo",
+       "todo"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "feliz",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "cumpleaños",
+       "navidad",
+       "aniversario",
+       "año"
+      ],
+      "all_guesses": "[cumpleaños, navidad, aniversario, año]",
+      "expected_any": [
+       "cumpleaños",
+       "año",
+       "navidad"
+      ],
+      "hits": [
+       "cumpleaños",
+       "año",
+       "navidad"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "cómo estás",
+      "typed_ok": true,
+      "typed": {
+       "rank": 3,
+       "suggestions": [
+        "estas",
+        "estar",
+        "estás",
+        "éstas",
+        "estés",
+        "errar"
+       ],
+       "composed": "estas"
+      },
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "tú",
+       "hoy",
+       "guapa",
+       "bien"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "qué tal",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "estás"
+      ],
+      "all_guesses": "[estás]",
+      "expected_any": [
+       "estás",
+       "todo",
+       "el",
+       "te",
+       "vas"
+      ],
+      "hits": [
+       "estás"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "voy a ir",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "a",
+       "al"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "tengo",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "hambre",
+       "frío",
+       "que",
+       "una"
+      ],
+      "all_guesses": "[hambre, frío, que, una]",
+      "expected_any": [
+       "que",
+       "hambre",
+       "ganas",
+       "sueño"
+      ],
+      "hits": [
+       "que",
+       "hambre"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "no me lo",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "puedo",
+       "creo",
+       "digas",
+       "esperaba"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "ya he llegado",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "a",
+       "al"
+      ],
+      "hits": [],
+      "best_rank": null
+     }
+    ],
+    "score": "9 of 17 contexts show one of the expected words"
+   },
+   "shots": [
+    "next_word_probes_es-estoy-hasta-los.png",
+    "next_word_probes_es-he.png",
+    "next_word_probes_es-buenos.png",
+    "next_word_probes_es-at-the-end.png"
+   ],
+   "seconds": 92.6
+  },
+  {
+   "name": "tap_next_word",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Tapping a proposed next word writes it, and the chain goes on.",
+   "failures": [
+    "nothing is offered"
+   ],
+   "traceback": null,
+   "notes": {
+    "offered": []
+   },
+   "shots": [
+    "tap_next_word.png",
+    "tap_next_word-at-the-end.png"
+   ],
+   "seconds": 7.4
+  },
+  {
+   "name": "typo_tolerance",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "\"como\" with one neighbouring key pressed by mistake (2566 instead of 2666).",
+   "failures": [
+    "como, 5 for 6: ['Clon', 'Almo', 'Alón', 'Alem', 'Aleo', 'Cuño']",
+    "hola, 8 for 5: ['Gota', 'Iota', 'Goza', 'Goya', 'Hoya', 'Rota']"
+   ],
+   "traceback": null,
+   "notes": {
+    "suggestions": {
+     "como, 5 for 6": [
+      "Clon",
+      "Almo",
+      "Alón",
+      "Alem",
+      "Aleo",
+      "Cuño",
+      "Alfo"
+     ],
+     "casa, 5 for 2": [
+      "Caso",
+      "Casa",
+      "Caro",
+      "Cara",
+      "Casó",
+      "Capa"
+     ],
+     "hola, 8 for 5": [
+      "Gota",
+      "Iota",
+      "Goza",
+      "Goya",
+      "Hoya",
+      "Rota",
+      "Inzá"
+     ]
+    }
+   },
+   "shots": [
+    "typo_tolerance.png",
+    "typo_tolerance-at-the-end.png"
+   ],
+   "seconds": 10.2
+  },
+  {
+   "name": "fast_typing_80ms",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "A sentence with a tap every 80 ms: no key may get lost. Measures the time from finger-up to text.",
+   "failures": [
+    "lost or extra keys: 'Hola  Va  Hoy vano Comer en casa'",
+    "other keys than the ones pressed: 4652  82  469 8266 26637 36 2272 instead of 4652 783 825 37827 469 82667 2 26637 36 2272"
+   ],
+   "traceback": null,
+   "notes": {
+    "text": "Hola  Va  Hoy vano Comer en casa",
+    "real_gap_ms": 106,
+    "latency_ms": {
+     "median": 33,
+     "p95": 76,
+     "max": 102,
+     "keys_answered_before_the_next_one": "28 of 44"
+    }
+   },
+   "shots": [
+    "fast_typing_80ms.png",
+    "fast_typing_80ms-at-the-end.png"
+   ],
+   "seconds": 11.4
+  },
+  {
+   "name": "fast_typing_150ms",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "The same at the speed of a quick person.",
+   "failures": [
+    "lost or extra keys: 'Hola su va estás g vamos a comer en casa'",
+    "other keys than the ones pressed: 4652 78 82 37827 4 82667 2 26637 36 2272 instead of 4652 783 825 37827 469 82667 2 26637 36 2272"
+   ],
+   "traceback": null,
+   "notes": {
+    "text": "Hola su va estás g vamos a comer en casa",
+    "real_gap_ms": 150,
+    "latency_ms": {
+     "median": 92,
+     "p95": 146,
+     "max": 151,
+     "keys_answered_before_the_next_one": "33 of 44"
+    }
+   },
+   "shots": [
+    "fast_typing_150ms.png",
+    "fast_typing_150ms-at-the-end.png"
+   ],
+   "seconds": 13.4
+  },
+  {
+   "name": "record_video",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "A short video of a sentence being typed.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "bytes": 226771
+   },
+   "shots": [],
+   "seconds": 23.7
+  },
+  {
+   "name": "left_keys",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "Tap and hold of the 4 keys on the left (the defaults: SYM, ? …, ¿ ?, ¡ !).",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "typed": {
+     "soft_key_custom_2 tap": "? ",
+     "soft_key_custom_2 hold": "…",
+     "soft_key_custom_3 tap": "¿",
+     "soft_key_custom_3 hold": "? ",
+     "soft_key_custom_4 tap": "¡",
+     "soft_key_custom_4 hold": "! "
+    }
+   },
+   "shots": [
+    "left_keys.png"
+   ],
+   "seconds": 16.5
+  },
+  {
+   "name": "modes_cycle",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "The mode key goes T9 -> Abc -> 123 -> T9 and each mode types.",
+   "failures": [
+    "the cycle is ['T9', '123', 'ABC', 'T9']"
+   ],
+   "traceback": null,
+   "notes": {
+    "cycle": [
+     "T9",
+     "123",
+     "ABC",
+     "T9"
+    ],
+    "abc_text": "Bj",
+    "123_text": "2580"
+   },
+   "shots": [
+    "modes_cycle-123.png",
+    "modes_cycle-ABC.png",
+    "modes_cycle-T9.png",
+    "modes_cycle-at-the-end.png"
+   ],
+   "seconds": 21.4
+  },
+  {
+   "name": "language_long_press",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "Holding the mode key switches ES -> EN and back; the space bar shows it.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "steps": [
+     {
+      "mode": "T9",
+      "lang": "EN",
+      "status": "[ english ]",
+      "suggestions": [],
+      "dialog": [],
+      "pref": 453
+     },
+     {
+      "mode": "T9",
+      "lang": "ES",
+      "status": "[ español ]",
+      "suggestions": [],
+      "dialog": [],
+      "pref": 628325
+     },
+     {
+      "mode": "T9",
+      "lang": "EN",
+      "status": "[ english ]",
+      "suggestions": [],
+      "dialog": [],
+      "pref": 453
+     }
+    ],
+    "log": [
+     "D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'",
+     "D tt9/DictionaryLoader: Indexes dropped for language 'English' (453) in: 291023 ms",
+     "D tt9/DictionaryLoader: Storage cleared for language 'English' (453) in: 0 ms",
+     "D tt9/DictionaryLoader: Letters imported for language 'English' (453) in: 1 ms",
+     "D tt9/DictionaryLoader: Dictionary file imported for language 'English' (453) in: 987 ms",
+     "D tt9/DictionaryLoader: Indexes restored for language 'English' (453) in: 182 ms",
+     "D tt9/DictionaryLoader: Removed 0 custom words, which are already in the dictionary for language 'English' (453) in: 0 ms",
+     "D tt9/DictionaryLoader: Custom words restored for language 'English' (453) in: 0 ms",
+     "D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'",
+     "D tt9/MAIN: Not a zombie after 2 checks",
+     "D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'"
+    ]
+   },
+   "shots": [
+    "language_long_press-hold-1.png",
+    "language_long_press-hold-2.png",
+    "language_long_press-hold-3.png"
+   ],
+   "seconds": 10.6
+  },
+  {
+   "name": "language_hold_like_a_finger",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "The hold that switches the language, as real fingers do it: short, moving a bit, in the middle of a word.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "key_px": [
+     152,
+     154
+    ],
+    "attempts": {
+     "350 ms": {
+      "from": "EN",
+      "to": "ES",
+      "mode": "T9",
+      "ime_window": true,
+      "windows": [
+       "com.android.systemui",
+       "io.github.sspanak.tt9.plus"
+      ]
+     },
+     "500 ms": {
+      "from": "ES",
+      "to": "EN",
+      "mode": "T9",
+      "ime_window": true,
+      "windows": [
+       "com.android.systemui",
+       "io.github.sspanak.tt9.plus"
+      ]
+     },
+     "700 ms": {
+      "from": "EN",
+      "to": "ES",
+      "mode": "T9",
+      "ime_window": true,
+      "windows": [
+       "com.android.systemui",
+       "io.github.sspanak.tt9.plus"
+      ]
+     },
+     "drifting 25 px down": {
+      "from": "ES",
+      "to": "EN",
+      "mode": "T9",
+      "ime_window": true,
+      "windows": [
+       "com.android.systemui",
+       "io.github.sspanak.tt9.plus"
+      ]
+     },
+     "drifting 60 px down": {
+      "from": "EN",
+      "to": "ES",
+      "mode": "T9",
+      "ime_window": true,
+      "windows": [
+       "com.android.systemui",
+       "io.github.sspanak.tt9.plus"
+      ]
+     },
+     "drifting 60 px left": {
+      "from": "ES",
+      "to": "EN",
+      "mode": "T9",
+      "ime_window": true,
+      "windows": [
+       "com.android.systemui",
+       "io.github.sspanak.tt9.plus"
+      ]
+     },
+     "in the middle of a word": {
+      "from": "EN",
+      "to": "ES",
+      "mode": "T9",
+      "ime_window": true,
+      "windows": [
+       "com.android.systemui",
+       "io.github.sspanak.tt9.plus"
+      ]
+     }
+    }
+   },
+   "shots": [],
+   "seconds": 34.1
+  },
+  {
+   "name": "type_english",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "hello / the / how are in English.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "hello": {
+     "text": "Hello ",
+     "words": [
+      {
+       "word": "hello",
+       "suggestions": [
+        "Hello",
+        "Hallo",
+        "Helle",
+        "Hellos",
+        "Hellman",
+        "HelloFresh"
+       ],
+       "composed": "Hello",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "there",
+      "again"
+     ]
+    },
+    "the": {
+     "text": "The ",
+     "words": [
+      {
+       "word": "the",
+       "suggestions": [
+        "The",
+        "Tie",
+        "Vie",
+        "UHD",
+        "She",
+        "Via",
+        "Rid",
+        "VGA"
+       ],
+       "composed": "The",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "truth",
+      "what",
+      "police",
+      "end"
+     ]
+    },
+    "how are": {
+     "text": "How are ",
+     "words": [
+      {
+       "word": "how",
+       "suggestions": [
+        "How",
+        "Hoy",
+        "Goy",
+        "Got",
+        "Hot",
+        "Gov",
+        "Iou",
+        "Gnu"
+       ],
+       "composed": "How",
+       "rank": 1
+      },
+      {
+       "word": "are",
+       "suggestions": [
+        "are",
+        "ape",
+        "arc",
+        "age",
+        "ASA",
+        "aid",
+        "cpa",
+        "bid"
+       ],
+       "composed": "are",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "you",
+      "Ya",
+      "things"
+     ]
+    }
+   },
+   "shots": [
+    "type_english-hello.png",
+    "type_english-the.png",
+    "type_english-how-are.png"
+   ],
+   "seconds": 21.3
+  },
+  {
+   "name": "next_word_probes_en",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Proposals after everyday English contexts.",
+   "failures": [
+    "no next words after: ['i love you', 'let me know', 'i have to', 'on my way', \"i don't know\"]",
+    "only 6 of 11 contexts show an expected word"
+   ],
+   "traceback": null,
+   "notes": {
+    "probes": [
+     {
+      "context": "how are",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "you",
+       "ya",
+       "things"
+      ],
+      "all_guesses": "[you, Ya, things]",
+      "expected_any": [
+       "you"
+      ],
+      "hits": [
+       "you"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "thank",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "you",
+       "god",
+       "goodness"
+      ],
+      "all_guesses": "[you, god, goodness]",
+      "expected_any": [
+       "you"
+      ],
+      "hits": [
+       "you"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "see you",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "later",
+       "tomorrow",
+       "soon"
+      ],
+      "all_guesses": "[later, tomorrow, soon]",
+      "expected_any": [
+       "later",
+       "tomorrow",
+       "soon",
+       "there",
+       "at"
+      ],
+      "hits": [
+       "later",
+       "tomorrow",
+       "soon"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "good",
+      "typed_ok": true,
+      "typed": {
+       "rank": 3,
+       "suggestions": [
+        "Home",
+        "Gone",
+        "Good",
+        "Hood",
+        "Hoof",
+        "Hone"
+       ],
+       "composed": "Home"
+      },
+      "suggestions": [
+       "night",
+       "morning",
+       "luck",
+       "evening"
+      ],
+      "all_guesses": "[night, morning, luck, evening]",
+      "expected_any": [
+       "morning",
+       "night",
+       "luck"
+      ],
+      "hits": [
+       "morning",
+       "night",
+       "luck"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "i love you",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "so",
+       "too"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "let me know",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "if",
+       "when",
+       "what"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "i have to",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "go",
+       "be",
+       "do"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "on my way",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "to",
+       "home"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "what are you",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "saying",
+       "thinking",
+       "doing"
+      ],
+      "all_guesses": "[saying, thinking, doing]",
+      "expected_any": [
+       "doing",
+       "up"
+      ],
+      "hits": [
+       "doing"
+      ],
+      "best_rank": 3
+     },
+     {
+      "context": "i don't know",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [],
+      "all_guesses": "[]",
+      "expected_any": [
+       "what",
+       "if",
+       "how"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "do you want",
+      "typed_ok": true,
+      "typed": null,
+      "suggestions": [
+       "some",
+       "to",
+       "one"
+      ],
+      "all_guesses": "[some, to, one]",
+      "expected_any": [
+       "to"
+      ],
+      "hits": [
+       "to"
+      ],
+      "best_rank": 2
+     }
+    ],
+    "score": "6 of 11 contexts show one of the expected words"
+   },
+   "shots": [
+    "next_word_probes_en-how-are.png",
+    "next_word_probes_en-thank.png",
+    "next_word_probes_en-see-you.png",
+    "next_word_probes_en-at-the-end.png"
+   ],
+   "seconds": 58.1
+  },
+  {
+   "name": "language_persists",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "English stays after hiding the keyboard, in the second field and in a new screen.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "language": {
+     "after_hiding": "EN",
+     "second_field": "EN",
+     "new_screen": "EN"
+    }
+   },
+   "shots": [
+    "language_persists.png"
+   ],
+   "seconds": 9.3
+  },
+  {
+   "name": "language_in_other_modes",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "Holding the mode key also works in ABC, and does nothing odd in 123.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "result": {
+     "ABC": {
+      "before": "EN",
+      "after": "ES",
+      "mode_after": "ABC"
+     },
+     "123": {
+      "before": "",
+      "after": "",
+      "mode_after": "123"
+     }
+    }
+   },
+   "shots": [
+    "language_in_other_modes-ABC.png",
+    "language_in_other_modes-123.png"
+   ],
+   "seconds": 14.3
+  },
+  {
+   "name": "language_swipe_on_space",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "Swiping on the space bar changes the language, without writing anything.",
+   "failures": [
+    "swiping right: ['ES', 'ES']",
+    "swiping left: ['ES', 'ES']",
+    "the swipe wrote '  '"
+   ],
+   "traceback": null,
+   "notes": {
+    "languages": [
+     "ES",
+     "ES",
+     "ES"
+    ],
+    "text": "  "
+   },
+   "shots": [
+    "language_swipe_on_space-right.png",
+    "language_swipe_on_space-left.png",
+    "language_swipe_on_space-at-the-end.png"
+   ],
+   "seconds": 6.9
+  },
+  {
+   "name": "symbol_panel_t9",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "SYM in T9 mode: write symbols, delete, go through the tabs, come back.",
+   "failures": [
+    "SYM does not open the symbol panel"
+   ],
+   "traceback": null,
+   "notes": {
+    "instead": {
+     "key": "SYM",
+     "suggestions": [
+      ",",
+      ".",
+      "-",
+      "«",
+      "»",
+      "(",
+      ")",
+      "&",
+      "`"
+     ]
+    }
+   },
+   "shots": [
+    "symbol_panel_t9-no-panel.png",
+    "symbol_panel_t9-at-the-end.png"
+   ],
+   "seconds": 5.7
+  },
+  {
+   "name": "symbol_panel_abc",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "SYM in ABC mode.",
+   "failures": [
+    "SYM does not open the symbol panel"
+   ],
+   "traceback": null,
+   "notes": {
+    "instead": {
+     "key": "SYM",
+     "suggestions": []
+    }
+   },
+   "shots": [
+    "symbol_panel_abc-no-panel.png",
+    "symbol_panel_abc-at-the-end.png"
+   ],
+   "seconds": 8.3
+  },
+  {
+   "name": "symbol_panel_123",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "SYM in 123 mode.",
+   "failures": [
+    "SYM does not open the symbol panel"
+   ],
+   "traceback": null,
+   "notes": {
+    "instead": {
+     "key": "SYM",
+     "suggestions": []
+    }
+   },
+   "shots": [
+    "symbol_panel_123-no-panel.png",
+    "symbol_panel_123-at-the-end.png"
+   ],
+   "seconds": 8.1
+  },
+  {
+   "name": "emoji_key_opens_smileys",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "The smiley of the toolbar opens the smileys tab of the panel.",
+   "failures": [
+    "no panel; the suggestion bar shows ['🙂', '😀', '🤣', '🤓', '😎', '😛', '😉']"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "emoji_key_opens_smileys.png",
+    "emoji_key_opens_smileys-at-the-end.png"
+   ],
+   "seconds": 5.6
+  },
+  {
+   "name": "landscape",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Landscape: it does not crash and it types.",
+   "failures": [
+    "typing hola gives ''"
+   ],
+   "traceback": null,
+   "notes": {
+    "text": "",
+    "missing_keys": []
+   },
+   "shots": [
+    "landscape.png",
+    "landscape-at-the-end.png"
+   ],
+   "seconds": 10.6
+  },
+  {
+   "name": "predictions_survive_a_kill",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Android kills the keyboard right after it has learned its n-grams: are they still there afterwards?",
+   "failures": [
+    "after the kill: no next word is proposed after 60 s"
+   ],
+   "traceback": null,
+   "notes": {
+    "seconds_to_learn": 19.1
+   },
+   "shots": [
+    "predictions_survive_a_kill.png",
+    "predictions_survive_a_kill-at-the-end.png"
+   ],
+   "seconds": 91.1
+  },
+  {
+   "name": "old_release_in_use",
+   "suite": "upgrade",
+   "feature": null,
+   "status": "pass",
+   "doc": "The current public release, installed and used for a while: English on, some text.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "dictionary": {
+     "seconds": 7.2,
+     "progress": [
+      "[ Cargando / ES… 35% ]",
+      "[ Cargando / ES… 58% ]",
+      "[ Cargando / ES… 78% ]",
+      "[ Cargando / ES… 93% ]"
+     ]
+    },
+    "before": [
+     "628325"
+    ],
+    "switch_was_on": false,
+    "summary": [
+     "inglés, 173k palabras"
+    ],
+    "after": [
+     "453",
+     "628325"
+    ],
+    "keyboard": {
+     "mode": "T9",
+     "lang": "ES",
+     "status": "[ español ]",
+     "suggestions": []
+    },
+    "rows": {
+     "t9dict.db/android_metadata": 1,
+     "tt9.db/android_metadata": 1,
+     "tt9.db/languages_meta": 2,
+     "tt9.db/words_453": 173916,
+     "tt9.db/word_positions_453": 155069,
+     "tt9.db/words_628325": 1035954,
+     "tt9.db/word_positions_628325": 797688,
+     "tt9.mindreader.db/android_metadata": 1,
+     "tt9.mindreader.db/mind_reader_tokens_453": 15,
+     "tt9.mindreader.db/mind_reader_ngrams_628325": 24767,
+     "tt9.mindreader.db/mind_reader_tokens_628325": 8047
+    }
+   },
+   "shots": [
+    "old_release_in_use-list.png",
+    "old_release_in_use-english-on.png",
+    "old_release_in_use-in-use.png"
+   ],
+   "seconds": 72.7
+  },
+  {
+   "name": "install_over_old_release",
+   "suite": "upgrade",
+   "feature": null,
+   "status": "pass",
+   "doc": "The new APK installs over the release and nothing is lost.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "install": "Performing Streamed Install\nSuccess",
+    "changed_settings": {},
+    "tables_with_fewer_rows": {},
+    "version": [
+     "versionCode=1",
+     "versionName=0.0"
+    ]
+   },
+   "shots": [],
+   "seconds": 4.7
+  },
+  {
+   "name": "works_after_upgrade",
+   "suite": "upgrade",
+   "feature": null,
+   "status": "fail",
+   "doc": "After the update: typing, next word, languages.",
+   "failures": [
+    "after the update nothing is proposed for 93.1 s"
+   ],
+   "traceback": null,
+   "notes": {
+    "dictionary": {
+     "seconds": 2.4,
+     "progress": []
+    },
+    "keyboard": {
+     "mode": "T9",
+     "lang": "ES",
+     "status": "[ Español ]",
+     "suggestions": []
+    },
+    "seconds_until_predictions": 93.1,
+    "hola": {
+     "text": "Hola ",
+     "words": [
+      {
+       "word": "hola",
+       "suggestions": [
+        "Hola",
+        "Hoja",
+        "Gola",
+        "Sola",
+        "Roja",
+        "Soja",
+        "Hojas"
+       ],
+       "composed": "Hola",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "chicos",
+      "cariño",
+      "papá",
+      "mamá"
+     ]
+    },
+    "hasta los": {
+     "context": "estoy hasta los",
+     "typed_ok": true,
+     "typed": null,
+     "suggestions": [
+      "huevos"
+     ],
+     "all_guesses": "[huevos]",
+     "expected_any": [
+      "huevos"
+     ],
+     "hits": [
+      "huevos"
+     ],
+     "best_rank": 1
+    },
+    "languages": [
+     "ES",
+     "EN"
+    ]
+   },
+   "shots": [
+    "works_after_upgrade.png",
+    "works_after_upgrade-hola.png",
+    "works_after_upgrade-at-the-end.png"
+   ],
+   "seconds": 116.9
+  },
+  {
+   "name": "symbols_after_upgrade",
+   "suite": "upgrade",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "After the update: SYM.",
+   "failures": [
+    "SYM does not open the symbol panel"
+   ],
+   "traceback": null,
+   "notes": {
+    "instead": {
+     "key": "SYM",
+     "suggestions": [
+      ",",
+      ".",
+      "-",
+      "«",
+      "»",
+      "(",
+      ")",
+      "&",
+      "`"
+     ]
+    }
+   },
+   "shots": [
+    "symbols_after_upgrade-no-panel.png",
+    "symbols_after_upgrade-at-the-end.png"
+   ],
+   "seconds": 6.3
+  }
+ ]
+}
