@@ -1,0 +1,45 @@
+{'android': '14', 'api': '34', 'size': 'Physical size: 1080x2340', 'density': 'Physical density: 440', 'locale': 'es-ES'}
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- fresh_install_defaults
+   fail (18.5 s) without touching the settings, holding the mode key does not give English: {'mode': 'T9', 'lang': '', 'status': '[ Español ]', 'suggestions': []}
+-- predictions_ready
+   fail (21.0 s) nothing is proposed for 19.5 s after the dictionary has loaded
+-- enable_english_in_settings
+   pass (11.6 s) 
+-- left_keys
+   pass (18.4 s) 
+-- modes_cycle
+   fail (21.3 s) the cycle is ['T9', '123', 'ABC', 'T9']
+-- language_long_press
+   pass (10.3 s) 
+-- language_hold_like_a_finger
+   pass (33.5 s) 
+-- language_persists
+   pass (10.8 s) 
+-- language_in_other_modes
+   pass (13.9 s) 
+-- language_tap_then_hold
+   fail (7.4 s) tap + hold: still ES (after the tap the mode is 123)
+-- language_with_app_hint
+   pass (6.2 s) 
+-- language_swipe_on_space
+   fail (6.5 s) swiping right: ['ES', 'ES']; swiping left: ['ES', 'ES']; the swipe wrote '  '
+-- symbol_panel_t9
+   fail (9.6 s) SYM does not open the symbol panel
+-- symbol_panel_abc
+   fail (8.0 s) SYM does not open the symbol panel
+-- symbol_panel_123
+   fail (7.9 s) SYM does not open the symbol panel
+-- emoji_key_opens_smileys
+   fail (5.5 s) no panel; the suggestion bar shows ['🙂', '😀', '🤣', '🤓', '😎', '😛', '😉']
+-- landscape
+   fail (10.6 s) typing hola gives ''
+-- predictions_survive_a_kill
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: already enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+   fail (88.7 s) after the kill: no next word is proposed after 60 s

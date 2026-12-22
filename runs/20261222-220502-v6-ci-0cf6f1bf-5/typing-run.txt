@@ -1,0 +1,41 @@
+{'android': '14', 'api': '34', 'size': 'Physical size: 1080x2340', 'density': 'Physical density: 440', 'locale': 'es-ES'}
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- fresh_install_defaults
+   fail (13.5 s) without touching the settings, holding the mode key does not give English: {'mode': 'T9', 'lang': '', 'status': '[ Español ]', 'suggestions': []}
+-- predictions_ready
+   fail (13.9 s) nothing is proposed for 13.1 s after the dictionary has loaded
+-- enable_english_in_settings
+   pass (9.0 s) 
+-- keyboard_layout
+   pass (2.3 s) 
+-- type_spanish
+   pass (15.8 s) 
+-- next_word_hasta_los
+   pass (3.5 s) 
+-- next_word_he
+   pass (3.2 s) 
+-- next_word_probes_es
+   fail (63.7 s) no next words after: ['me da igual', 'cómo estás', 'voy a ir', 'ya he llegado']
+-- tap_next_word
+   pass (4.7 s) 
+-- typo_tolerance
+   fail (7.7 s) como, 5 for 6: ['Clon', 'Almo', 'Alón', 'Alem', 'Aleo', 'Cuño']; hola, 8 for 5: ['Gota', 'Iota', 'Goza', 'Goya', 'Hoya', 'Rota']
+-- fast_typing_80ms
+   fail (9.2 s) lost or extra keys: 'Holaque va estás hoy vamos acomer d casa'; other keys than the ones pressed: 4652783 82 37827 469 82667 226637 3 2272 instead of 4652 783 825 37827 469 82667 2 26637 36 2272
+-- fast_typing_150ms
+   pass (11.6 s) 
+-- typing_soak
+   pass (63.2 s) 
+-- record_video
+   pass (21.5 s) 
+-- first_switch_to_english
+   pass (19.2 s) 
+-- type_english
+   pass (14.4 s) 
+-- next_word_probes_en
+   fail (45.6 s) no next words after: ['i love you', 'let me know', 'i have to', 'on my way', "i don't know"]; only 6 of 11 contexts show an expected word
