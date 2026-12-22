@@ -1,0 +1,70 @@
+{'android': '14', 'api': '34', 'size': 'Physical size: 1080x2340', 'density': 'Physical density: 440', 'locale': 'es-ES'}
+Serving...
+Performing Incremental Install
+Success
+Install command complete in 1443 ms
+All files should be loaded. Notifying the device.
+Performing Streamed Install
+Success
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- fresh_install_defaults
+   fail (27.1 s) the keyboard does not appear
+-- enable_english_in_settings
+   fail (41.2 s) the keyboard does not appear
+-- keyboard_layout
+   fail (24.8 s) the keyboard does not appear
+-- type_spanish
+   fail (24.8 s) the keyboard does not appear
+-- next_word_hasta_los
+   fail (24.8 s) the keyboard does not appear
+-- next_word_he
+   fail (24.9 s) the keyboard does not appear
+-- next_word_probes_es
+   fail (416.6 s) no next words after: ['estoy hasta los', 'he', 'buenos', 'buenas', 'muchas', 'por', 'te', 'nos vemos', 'hasta', 'me da igual', 'feliz', 'cómo estás', 'qué tal', 'voy a ir', 'tengo', 'no me lo', 'ya he llegado']; only 0 of 17 contexts show an expected word
+-- tap_next_word
+   fail (24.7 s) the keyboard does not appear
+-- typo_tolerance
+   fail (24.9 s) the keyboard does not appear
+-- fast_typing
+   fail (24.8 s) the keyboard does not appear
+-- record_video
+   fail (24.9 s) the keyboard does not appear
+-- left_keys
+   fail (24.9 s) the keyboard does not appear
+-- modes_cycle
+   fail (24.8 s) the keyboard does not appear
+-- language_long_press
+   fail (24.9 s) the keyboard does not appear
+-- type_english
+   fail (24.8 s) the keyboard does not appear
+-- next_word_probes_en
+   fail (24.9 s) the keyboard does not appear
+-- language_persists
+   fail (24.9 s) the keyboard does not appear
+-- language_in_other_modes
+   fail (24.8 s) the keyboard does not appear
+-- language_swipe_on_space
+   fail (24.8 s) the keyboard does not appear
+-- symbol_panel_t9
+   fail (24.8 s) the keyboard does not appear
+-- symbol_panel_abc
+   fail (24.8 s) the keyboard does not appear
+-- symbol_panel_123
+   fail (24.7 s) the keyboard does not appear
+-- emoji_key_opens_smileys
+   fail (24.8 s) the keyboard does not appear
+-- landscape
+   fail (29.2 s) the keyboard does not appear
+Performing Streamed Install
+Success
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- old_release_in_use
+   fail (25.4 s) the keyboard does not appear
+-- install_over_old_release
+   error (4.9 s) TypeError: 'NoneType' object is not subscriptable
+-- works_after_upgrade
+   fail (25.3 s) the keyboard does not appear
+-- symbols_after_upgrade
+   fail (25.4 s) the keyboard does not appear

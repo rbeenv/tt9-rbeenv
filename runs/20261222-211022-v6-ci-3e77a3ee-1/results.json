@@ -1,0 +1,594 @@
+{
+ "sha": "3e77a3ee3aa5013b91130f37c405c43e7b596b39",
+ "branch": "v6-ci",
+ "device": {
+  "android": "14",
+  "api": "34",
+  "size": "Physical size: 1080x2340",
+  "density": "Physical density: 440",
+  "locale": "es-ES"
+ },
+ "counts": {
+  "pass": 0,
+  "fail": 27,
+  "error": 1
+ },
+ "crashes": 0,
+ "seconds": 1126,
+ "tests": [
+  {
+   "name": "fresh_install_defaults",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Fresh install, nothing configured: which languages are there and does the mode key switch them?",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "fresh_install_defaults-at-the-end.png"
+   ],
+   "seconds": 27.1
+  },
+  {
+   "name": "enable_english_in_settings",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Settings > Languages: turn English on, like the user did.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {
+    "before": [
+     "628325"
+    ],
+    "switch_was_on": false,
+    "summary": [
+     "inglés, 173k palabras"
+    ],
+    "after": [
+     "453",
+     "628325"
+    ]
+   },
+   "shots": [
+    "enable_english_in_settings-list.png",
+    "enable_english_in_settings-english-on.png",
+    "enable_english_in_settings-at-the-end.png"
+   ],
+   "seconds": 41.2
+  },
+  {
+   "name": "keyboard_layout",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "The keyboard renders with the toolbar, the 4 left keys and the right column.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "keyboard_layout-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "type_spanish",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "hola / que tal / casa by digits, plus the proposals after the space.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "type_spanish-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "next_word_hasta_los",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "\"estoy hasta los \" proposes \"huevos\".",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "next_word_hasta_los-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "next_word_he",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "\"he \" proposes participles (comido, ido, hecho...).",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "next_word_he-at-the-end.png"
+   ],
+   "seconds": 24.9
+  },
+  {
+   "name": "next_word_probes_es",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Proposals after everyday Spanish contexts.",
+   "failures": [
+    "no next words after: ['estoy hasta los', 'he', 'buenos', 'buenas', 'muchas', 'por', 'te', 'nos vemos', 'hasta', 'me da igual', 'feliz', 'cómo estás', 'qué tal', 'voy a ir', 'tengo', 'no me lo', 'ya he llegado']",
+    "only 0 of 17 contexts show an expected word"
+   ],
+   "traceback": null,
+   "notes": {
+    "probes": [
+     {
+      "context": "estoy hasta los",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "he",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "buenos",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "buenas",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "muchas",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "por",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "te",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "nos vemos",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "hasta",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "me da igual",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "feliz",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "cómo estás",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "qué tal",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "voy a ir",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "tengo",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "no me lo",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     },
+     {
+      "context": "ya he llegado",
+      "error": "the keyboard does not appear",
+      "suggestions": [],
+      "hits": []
+     }
+    ],
+    "score": "0 of 17 contexts show one of the expected words"
+   },
+   "shots": [
+    "next_word_probes_es-estoy-hasta-los.png",
+    "next_word_probes_es-he.png",
+    "next_word_probes_es-buenos.png",
+    "next_word_probes_es-at-the-end.png"
+   ],
+   "seconds": 416.6
+  },
+  {
+   "name": "tap_next_word",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Tapping a proposed next word writes it, and the chain goes on.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "tap_next_word-at-the-end.png"
+   ],
+   "seconds": 24.7
+  },
+  {
+   "name": "typo_tolerance",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "\"como\" with one neighbouring key pressed by mistake (2566 instead of 2666).",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "typo_tolerance-at-the-end.png"
+   ],
+   "seconds": 24.9
+  },
+  {
+   "name": "fast_typing",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "A sentence with a tap every 80 ms: no key may get lost. Measures the time from finger-up to text.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "fast_typing-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "record_video",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "A short video of a sentence being typed.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "record_video-at-the-end.png"
+   ],
+   "seconds": 24.9
+  },
+  {
+   "name": "left_keys",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Tap and hold of the 4 keys on the left (the defaults: SYM, ? …, ¿ ?, ¡ !).",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "left_keys-at-the-end.png"
+   ],
+   "seconds": 24.9
+  },
+  {
+   "name": "modes_cycle",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "The mode key goes T9 -> Abc -> 123 -> T9 and each mode types.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "modes_cycle-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "language_long_press",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Holding the mode key switches ES -> EN and back; the space bar shows it.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "language_long_press-at-the-end.png"
+   ],
+   "seconds": 24.9
+  },
+  {
+   "name": "type_english",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "hello / the / how are in English.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "type_english-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "next_word_probes_en",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Proposals after everyday English contexts.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "next_word_probes_en-at-the-end.png"
+   ],
+   "seconds": 24.9
+  },
+  {
+   "name": "language_persists",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "English stays after hiding the keyboard, in the second field and in a new screen.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "language_persists-at-the-end.png"
+   ],
+   "seconds": 24.9
+  },
+  {
+   "name": "language_in_other_modes",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Holding the mode key also works in ABC, and does nothing odd in 123.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "language_in_other_modes-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "language_swipe_on_space",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "Swiping on the space bar changes the language, without writing anything.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "language_swipe_on_space-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "symbol_panel_t9",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "SYM in T9 mode: write symbols, delete, go through the tabs, come back.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "symbol_panel_t9-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "symbol_panel_abc",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "SYM in ABC mode.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "symbol_panel_abc-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "symbol_panel_123",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "SYM in 123 mode.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "symbol_panel_123-at-the-end.png"
+   ],
+   "seconds": 24.7
+  },
+  {
+   "name": "emoji_key_opens_smileys",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "The smiley of the toolbar opens the smileys tab of the panel.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "emoji_key_opens_smileys-at-the-end.png"
+   ],
+   "seconds": 24.8
+  },
+  {
+   "name": "landscape",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Landscape: it does not crash and it types.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "landscape-at-the-end.png"
+   ],
+   "seconds": 29.2
+  },
+  {
+   "name": "old_release_in_use",
+   "suite": "upgrade",
+   "feature": null,
+   "status": "fail",
+   "doc": "The current public release, installed and used for a while: English on, some text.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "old_release_in_use-at-the-end.png"
+   ],
+   "seconds": 25.4
+  },
+  {
+   "name": "install_over_old_release",
+   "suite": "upgrade",
+   "feature": null,
+   "status": "error",
+   "doc": "The new APK installs over the release and nothing is lost.",
+   "failures": [
+    "TypeError: 'NoneType' object is not subscriptable"
+   ],
+   "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/tt9-rbeenv/tt9-rbeenv/tests/emulator/run_tests.py\", line 986, in run_one\n    entry[\"fn\"](k, t)\n    ~~~~~~~~~~~^^^^^^\n  File \"/home/runner/work/tt9-rbeenv/tt9-rbeenv/tests/emulator/run_tests.py\", line 858, in install_over_old_release\n    changed = {x: [v, prefs.get(x)] for x, v in before[\"prefs\"].items() if prefs.get(x) != v}\n                                                ~~~~~~^^^^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n",
+   "notes": {
+    "install": "Performing Streamed Install\nSuccess"
+   },
+   "shots": [
+    "install_over_old_release-at-the-end.png"
+   ],
+   "seconds": 4.9
+  },
+  {
+   "name": "works_after_upgrade",
+   "suite": "upgrade",
+   "feature": null,
+   "status": "fail",
+   "doc": "After the update: typing, next word, languages.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "works_after_upgrade-at-the-end.png"
+   ],
+   "seconds": 25.3
+  },
+  {
+   "name": "symbols_after_upgrade",
+   "suite": "upgrade",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "After the update: SYM.",
+   "failures": [
+    "the keyboard does not appear"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "symbols_after_upgrade-at-the-end.png"
+   ],
+   "seconds": 25.4
+  }
+ ]
+}
