@@ -1,0 +1,1046 @@
+12-22 23:00:11.771  5866  5874 W ziparchive: Unable to open '/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/base.dm': No such file or directory
+12-22 23:00:11.771  5866  5874 W ziparchive: Unable to open '/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/base.dm': No such file or directory
+12-22 23:00:11.810  5866  5874 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/base.apk --oat-fd=8 --oat-location=/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:34 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:1,app-version-code:1,art-version:340818082
+12-22 23:00:11.810  5866  5874 I artd    : Opened FDs: 7:/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/base.apk 8:/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/oat/x86_64/base.odex.2dhpN6.tmp 9:/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/oat/x86_64/base.vdex.tY3Hmr.tmp 10:/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/oat/x86_64/base.odex.swap.jxo9Gf.tmp 
+12-22 23:00:11.879  5880  5880 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/base.apk --oat-fd=8 --oat-location=/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:34 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:1,app-version-code:1,art-version:340818082
+12-22 23:00:11.880  5880  5880 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:1,app-version-code:1,art-version:340818082
+12-22 23:00:12.129  3314  3368 I ArtService: Dexopt result: [packageName = com.tt9plus.testhost] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=321, dex2oatCpuTimeMillis=90, sizeBytes=35280, sizeBeforeBytes=0}
+12-22 23:00:12.141  3314  3368 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.tt9plus.testhost token=1 restoreSet=0
+12-22 23:00:12.331  3719  3719 D CarrierSvcBindHelper: onPackageAdded: com.tt9plus.testhost
+12-22 23:00:12.332  3314  3489 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.tt9plus.testhost, mAppProcessToken='null'}
+12-22 23:00:12.381  3669  3669 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.tt9plus.testhost, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-22 23:00:12.469  3719  3953 D ImsResolver: maybeAddedImsService, packageName: com.tt9plus.testhost
+12-22 23:00:12.915  3719  3719 D CarrierSvcBindHelper: onPackageModified: com.tt9plus.testhost
+12-22 23:00:12.963  3314  5239 I ActivityManager: Force stopping com.tt9plus.testhost appid=10192 user=0: from pid 5937
+12-22 23:00:13.239  5988  5988 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-22 23:00:13.243  3719  3953 D ImsResolver: maybeAddedImsService, packageName: com.tt9plus.testhost
+12-22 23:00:13.246  5988  5988 I AndroidRuntime: Using default boot image
+12-22 23:00:13.246  5988  5988 I AndroidRuntime: Leaving lock profiling enabled
+12-22 23:00:13.405  3719  3719 D CarrierSvcBindHelper: onHandleForceStop: [com.tt9plus.testhost]
+12-22 23:00:13.616  5988  5988 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-22 23:00:13.630  3314  5235 I ActivityManager: Force stopping com.tt9plus.testhost appid=10192 user=0: start instr
+12-22 23:00:13.645  3314  3346 I ActivityManager: Start proc 6062:com.tt9plus.testhost/u0a192 for added application com.tt9plus.testhost
+12-22 23:00:13.834  3314  6085 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.inputmethod.InputMethodManagerService$Lifecycle
+12-22 23:00:13.834  3314  6085 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.inputmethod.InputMethodManagerService$Lifecycle took to complete: 0ms
+12-22 23:00:13.900  6062  6062 D nativeloader: Configuring clns-6 for other apk /data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~VKYnc7c9MbDzvoLcKsnHzA==/com.tt9plus.testhost-POUWtBLpe9ReQjEsGpW4WA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.tt9plus.testhost
+12-22 23:00:13.982  6062  6062 V GraphicsEnvironment: ANGLE GameManagerService for com.tt9plus.testhost: false
+12-22 23:00:13.982  6062  6062 V GraphicsEnvironment: com.tt9plus.testhost is not listed in per-application setting
+12-22 23:00:14.552  4231  4231 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.tt9plus.testhost], userId:[0], reason:[package is added.].
+12-22 23:00:14.553  4231  4231 I AiAiEcho: AppFetcherImpl onPackageChanged com.tt9plus.testhost.
+12-22 23:00:14.556  4231  5537 I AiAiEcho: AppIndexer Package:[com.tt9plus.testhost] UserProfile:[0] Enabled:[true].
+12-22 23:00:14.556  4231  5537 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.tt9plus.testhost], userId:[0], reason:[package is updated.].
+12-22 23:00:14.603  3314  3368 W PackageManager: Not removing non-existent package io.github.sspanak.tt9.plus
+12-22 23:00:16.173  5866  5874 W ziparchive: Unable to open '/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/base.dm': No such file or directory
+12-22 23:00:16.173  5866  5874 W ziparchive: Unable to open '/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/base.dm': No such file or directory
+12-22 23:00:16.185  5866  5874 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10:11:12 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/base.apk --oat-fd=8 --oat-location=/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.0,app-version-code:1,art-version:340818082
+12-22 23:00:16.185  5866  5874 I artd    : Opened FDs: 7:/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/base.apk 8:/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/oat/x86_64/base.odex.umtTF6.tmp 9:/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/oat/x86_64/base.vdex.71iVUq.tmp 10:/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/oat/x86_64/base.odex.swap.ww3F5M.tmp 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 
+12-22 23:00:16.273  6362  6362 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/base.apk --oat-fd=8 --oat-location=/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.0,app-version-code:1,art-version:340818082
+12-22 23:00:16.274  6362  6362 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:0.0,app-version-code:1,art-version:340818082
+12-22 23:00:16.593  4252  4573 D MediaGrants: Removed 0 media_grants for 0 user for io.github.sspanak.tt9.plus. Reason: Mode changed: android:read_external_storage
+12-22 23:00:16.738  4252  4573 D MediaGrants: Removed 0 media_grants for 0 user for io.github.sspanak.tt9.plus. Reason: Mode changed: android:read_external_storage
+12-22 23:00:16.864  4252  4573 D MediaGrants: Removed 0 media_grants for 0 user for io.github.sspanak.tt9.plus. Reason: Mode changed: android:read_external_storage
+12-22 23:00:18.067  3314  3368 I ArtService: Dexopt result: [packageName = io.github.sspanak.tt9.plus] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=1880, dex2oatCpuTimeMillis=1040, sizeBytes=11632948, sizeBeforeBytes=0}
+12-22 23:00:18.069  3314  3368 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.github.sspanak.tt9.plus token=2 restoreSet=0
+12-22 23:00:18.878  3719  3719 D CarrierSvcBindHelper: onPackageAdded: io.github.sspanak.tt9.plus
+12-22 23:00:18.929  3314  3489 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10193, mPackageName='io.github.sspanak.tt9.plus, mAppProcessToken='null'}
+12-22 23:00:18.974  3314  5230 I ActivityManager: Force stopping io.github.sspanak.tt9.plus appid=10193 user=0: from pid 6546
+12-22 23:00:18.997  3719  3953 D ImsResolver: maybeAddedImsService, packageName: io.github.sspanak.tt9.plus
+12-22 23:00:19.154  3719  3719 D CarrierSvcBindHelper: onHandleForceStop: [io.github.sspanak.tt9.plus]
+12-22 23:00:19.314  3719  3719 D CarrierSvcBindHelper: onPackageModified: io.github.sspanak.tt9.plus
+12-22 23:00:19.362  3719  3953 D ImsResolver: maybeAddedImsService, packageName: io.github.sspanak.tt9.plus
+12-22 23:00:19.576  4231  4231 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.sspanak.tt9.plus], userId:[0], reason:[package is added.].
+12-22 23:00:19.712  3669  3669 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: io.github.sspanak.tt9.plus, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-22 23:00:19.838  4231  4231 I AiAiEcho: AppFetcherImpl onPackageChanged io.github.sspanak.tt9.plus.
+12-22 23:00:19.839  4231  5396 I AiAiEcho: AppIndexer Package:[io.github.sspanak.tt9.plus] UserProfile:[0] Enabled:[true].
+12-22 23:00:19.839  4231  5396 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.sspanak.tt9.plus], userId:[0], reason:[package is updated.].
+12-22 23:00:21.913  3314  3346 I ActivityManager: Start proc 6830:io.github.sspanak.tt9.plus/u0a193 for service {io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9}
+12-22 23:00:21.948  6830  6830 I spanak.tt9.plus: Using CollectorTypeCC GC.
+12-22 23:00:21.949  6830  6830 W spanak.tt9.plus: Unexpected CPU variant for x86: x86_64.
+12-22 23:00:21.949  6830  6830 W spanak.tt9.plus: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-22 23:00:22.002  6830  6830 E spanak.tt9.plus: Not starting debugger since process cannot load the jdwp agent.
+12-22 23:00:22.096  6830  6830 D nativeloader: Configuring clns-6 for other apk /data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.sspanak.tt9.plus
+12-22 23:00:22.105  6830  6830 V GraphicsEnvironment: ANGLE GameManagerService for io.github.sspanak.tt9.plus: false
+12-22 23:00:22.105  6830  6830 V GraphicsEnvironment: io.github.sspanak.tt9.plus is not listed in per-application setting
+12-22 23:00:22.164  6830  6855 D tt9/tt9.LanguageCollection: Found 54 languages
+12-22 23:00:22.434  3314  4421 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [es_ES] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.47 fontWeightAdjustment=0} unchanged for IME proc io.github.sspanak.tt9.plus
+12-22 23:00:22.434  3314  4421 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [es_ES] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.47 fontWeightAdjustment=0} unchanged for IME proc io.github.sspanak.tt9.plus
+12-22 23:00:22.520  6830  6855 D tt9/MAIN: Heavy initialization tasks completed successfully
+12-22 23:00:22.534  6830  6830 I tt9/MAIN: ===> Start Up; packageName: com.google.android.apps.nexuslauncher inputType: 0 actionId: 0 imeOptions: 0 privateImeOptions: null extras: null
+12-22 23:00:22.562  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:22.577  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:22.578  6830  6900 D tt9/DictionaryLoader: Indexes dropped for language 'Español' (628325) in: -1 ms
+12-22 23:00:22.579  6830  6900 D tt9/DictionaryLoader: Storage cleared for language 'Español' (628325) in: 1 ms
+12-22 23:00:22.579  6830  6900 D tt9/DictionaryLoader: Letters imported for language 'Español' (628325) in: 0 ms
+12-22 23:00:22.580  6830  6899 D tt9/MindReaderStore: Loaded 14 tokens for Español in 1 ms.
+12-22 23:00:22.580  6830  6899 D tt9/MindReaderStore: Loaded 0 N-grams for Español in 0 ms.
+12-22 23:00:22.580  6830  6899 D tt9/MindReader: Language changed from null to Español. Time: 1 ms
+12-22 23:00:22.660  6830  6899 D tt9/MindReader: Aborting MindReader factory N-grams import due to dictionary loading, to prevent invalid results. Stopped after: 80 ms
+12-22 23:00:22.892  4048  6545 I FontLog : Package com.tt9plus.testhost has no metadata [CONTEXT service_id=132 ]
+12-22 23:00:22.911  4414  6869 I BlockstoreStorage: Clearing Blockstore Data for package com.tt9plus.testhost [CONTEXT service_id=258 ]
+12-22 23:00:23.562  3314  5237 V SplashScreenExceptionList: SplashScreen checking exception for package com.tt9plus.testhost (target sdk:34) -> false
+12-22 23:00:23.565  3314  5237 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:00:23.566  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@c804ce2 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=73296 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2d9c873} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{dbf9330 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:00:23.668  3314  4196 D CoreBackPreview: Window{f4b15f2 u0 Splash Screen com.tt9plus.testhost}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@62153ee, mPriority=0, mIsAnimationCallback=false}
+12-22 23:00:23.912  3314  4985 D CoreBackPreview: Window{70c9976 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b20d702, mPriority=0, mIsAnimationCallback=false}
+12-22 23:00:24.204  3314  3331 V WindowManager: Sent Transition #5 createdAt=12-22 23:00:23.553 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=73296 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{77e0099 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:00:24.205  3314  3331 V WindowManager:     info={id=5 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} m=OPEN f=NONE leash=Surface(name=Task=7)/@0x8f7e661 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{42b0f5e Task{27ba4f1 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf04638a sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:00:24.278  3314  4430 W FillRequestEventLogger: Couldn't find packageName: io.github.sspanak.tt9.plus
+12-22 23:00:24.427  6830  6841 W spanak.tt9.plus: Cleared Reference was only reachable from finalizer (only reported once)
+12-22 23:00:24.482  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 1698873(42MB) AllocSpace objects, 16(548KB) LOS objects, 49% free, 9646KB/18MB, paused 1.401ms,11us total 345.359ms
+12-22 23:00:25.249  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 517448(11MB) AllocSpace objects, 0(0B) LOS objects, 58% free, 7988KB/18MB, paused 27us,8us total 105.961ms
+12-22 23:00:25.672  6062  6062 I ImeTracker: com.tt9plus.testhost:69a53af5: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-22 23:00:25.677  6062  6062 I ImeTracker: com.tt9plus.testhost:69a53af5: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 23:00:25.678  3314  3409 W system_server: Long monitor contention with owner android.bg (3344) at void com.android.server.inputmethod.InputMethodManagerService$MyPackageMonitor.onFinishPackageChangesInternal()(InputMethodManagerService.java:1562) waiters=1 in void com.android.server.inputmethod.InputMethodManagerService$2.add(int) for 186ms
+12-22 23:00:25.684  3314  3813 D ContentCapturePerUserService: Notified activity assist data for activity: Token{f4fce8d ActivityRecord{98bbfb7 u0 com.tt9plus.testhost/.ChatActivity t7}} without a session Id
+12-22 23:00:25.720  3314  3813 I ImeTracker: com.tt9plus.testhost:a7b3331: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-22 23:00:25.723  3314  4638 D CoreBackPreview: Window{f4b15f2 u0 Splash Screen com.tt9plus.testhost EXITING}: Setting back callback null
+12-22 23:00:25.733  3314  5237 W InputManager-JNI: Input channel object 'f4b15f2 Splash Screen com.tt9plus.testhost (client)' was disposed without first being removed with the input manager!
+12-22 23:00:25.741  3314  3331 I ActivityTaskManager: Displayed com.tt9plus.testhost/.ChatActivity for user 0: +2s95ms
+12-22 23:00:25.751  3314  4638 I ImeTracker: com.tt9plus.testhost:6fedb641: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-22 23:00:25.848  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:25.848  6830  6830 I ImeTracker: com.tt9plus.testhost:a7b3331: onFailed at PHASE_IME_ON_SHOW_SOFT_INPUT_TRUE
+12-22 23:00:25.851  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:25.859  6830  6830 I tt9/MAIN: ===> Start Up; packageName: com.tt9plus.testhost inputType: 180225 actionId: 0 imeOptions: 1207959557 privateImeOptions: null extras: null
+12-22 23:00:26.011  6830  6830 D tt9/MainLayoutNumpad: Reordered keys: 'WXYZ,5438'
+12-22 23:00:26.059  6830  6841 I spanak.tt9.plus: ThreadFlipBegin blocked for 30.776ms
+12-22 23:00:26.082  6830  6899 I spanak.tt9.plus: IncrementDisableThreadFlip blocked for 23.220ms
+12-22 23:00:26.083  6830  6900 I spanak.tt9.plus: IncrementDisableThreadFlip blocked for 54.354ms
+12-22 23:00:26.155  6830  6855 E tt9/WordPairStore: Cannot load word pairs while the DictionaryLoader is working.
+12-22 23:00:26.165  6830  6830 W tt9/StaticMainView: MainView already exists. Re-creating by request.
+12-22 23:00:26.382  6830  6899 D tt9/MindReader: Aborting MindReader factory N-grams import due to dictionary loading, to prevent invalid results. Stopped after: 402 ms
+12-22 23:00:26.382  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:00:26.382  6830  6899 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:00:26.382  6830  6899 D tt9/MindReader: Time: 412 ms
+12-22 23:00:26.382  6830  6899 D tt9/MindReader: No words
+12-22 23:00:26.464  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 647565(15MB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 10MB/21MB, paused 2.809ms,10us total 836.121ms
+12-22 23:00:26.502  6830  6830 D tt9/MainLayoutNumpad: Reordered keys: 'WXYZ,5438'
+12-22 23:00:26.539  4414  6892 I BlockstoreStorage: Clearing Blockstore Data for package io.github.sspanak.tt9.plus [CONTEXT service_id=258 ]
+12-22 23:00:26.550  3314  5234 D CoreBackPreview: Window{70c9976 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@80ee0ac, mPriority=0, mIsAnimationCallback=false}
+12-22 23:00:26.810  4048  6912 I FontLog : Package io.github.sspanak.tt9.plus has no metadata [CONTEXT service_id=132 ]
+12-22 23:00:27.901  6062  6062 I ImeTracker: com.tt9plus.testhost:6fedb641: onShown
+12-22 23:00:27.908  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 477315(11MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 10MB/21MB, paused 80us,11us total 169.432ms
+12-22 23:00:27.972  6830  6830 D tt9/MAIN: Not a zombie after 2 checks
+12-22 23:00:28.638  6830  7166 D ProfileInstaller: Installing profile for io.github.sspanak.tt9.plus
+12-22 23:00:30.546  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 229466(5653KB) AllocSpace objects, 0(0B) LOS objects, 10% free, 12MB/14MB, paused 28us,11us total 193.099ms
+12-22 23:00:30.788  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 412038(10MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 8769KB/17MB, paused 205us,9us total 224.367ms
+12-22 23:00:31.566  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 407696(10170KB) AllocSpace objects, 0(0B) LOS objects, 56% free, 7711KB/17MB, paused 7.365ms,9us total 19.213ms
+12-22 23:00:34.928  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 294685(7380KB) AllocSpace objects, 0(0B) LOS objects, 35% free, 10122KB/15MB, paused 33us,10us total 109.941ms
+12-22 23:00:35.370  6830  6841 W spanak.tt9.plus: Suspending all threads took: 14.976ms
+12-22 23:00:35.379  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 365609(9214KB) AllocSpace objects, 0(0B) LOS objects, 53% free, 7688KB/16MB, paused 31us,15.087ms total 34.187ms
+12-22 23:00:37.482  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 376367(10021KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 7946KB/15MB, paused 23us,50us total 166.314ms
+12-22 23:00:38.165  6062  6062 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.tt9plus.testhost>
+12-22 23:00:39.864  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 318757(8188KB) AllocSpace objects, 0(0B) LOS objects, 39% free, 9602KB/15MB, paused 30us,24us total 111.055ms
+12-22 23:00:40.651  6830  6900 D tt9/DictionaryLoader: Dictionary file imported for language 'Español' (628325) in: 18072 ms
+12-22 23:00:42.868  6830  6900 D tt9/DictionaryLoader: Indexes restored for language 'Español' (628325) in: 2217 ms
+12-22 23:00:42.869  6830  6900 D tt9/DictionaryLoader: Removed 0 custom words, which are already in the dictionary for language 'Español' (628325) in: 1 ms
+12-22 23:00:42.870  6830  6900 D tt9/DictionaryLoader: Custom words restored for language 'Español' (628325) in: 1 ms
+12-22 23:00:44.985  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:00:44.985  6830  6899 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:00:44.985  6830  6899 D tt9/MindReader: Time: 3 ms
+12-22 23:00:44.985  6830  6899 D tt9/MindReader: []
+12-22 23:00:44.986  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:00:44.986  6830  6855 D tt9/sqlite.WordStore: Word Count: 4.
+12-22 23:00:44.986  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:00:44.986  6830  6855 D tt9/sqlite.WordStore: [g, h, i, í]
+12-22 23:00:46.019  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:00:46.076  6830  6830 D tt9/ModeWords: Not recomposing invalid word: ''
+12-22 23:00:46.577  6830  6830 D tt9/ModeWords: Not recomposing invalid word: ''
+12-22 23:00:46.782  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@221cd08 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity } baseActivity=ComponentInfo{io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity} topActivity=ComponentInfo{io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity} origActivity=null realActivity=ComponentInfo{io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity} numActivities=1 lastActiveTime=96515 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@10ceca1} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{81ffec6 io.github.sspanak.tt9.preferences.PreferencesActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:00:46.790  3314  5228 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:00:47.252  3314  3331 V WindowManager: Sent Transition #6 createdAt=12-22 23:00:46.771 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity } baseActivity=ComponentInfo{io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity} topActivity=ComponentInfo{io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity} origActivity=null realActivity=ComponentInfo{io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity} numActivities=1 lastActiveTime=96515 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f3e2191 Task{891c07 #8 type=standard A=10193:io.github.sspanak.tt9.plus}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{2d4a8f6 io.github.sspanak.tt9.preferences.PreferencesActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:00:47.252  3314  3331 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f3e2191 Task{891c07 #8 type=standard A=10193:io.github.sspanak.tt9.plus}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x691721b sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} m=TO_BACK f=NONE leash=Surface(name=Task=7)/@0x8f7e661 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:00:47.323  6830  7537 D tt9/LegacyDb: Assuming no words, because of query error. no such table: words (code 1 SQLITE_ERROR): , while compiling: DROP TABLE words
+12-22 23:00:47.471  3314  4426 D CoreBackPreview: Window{c8a71c9 u0 io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f9b36fc, mPriority=-1, mIsAnimationCallback=false}
+12-22 23:00:48.017  3314  3331 I ActivityTaskManager: Displayed io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity for user 0: +1s242ms
+12-22 23:00:48.033  3314  4196 W InputManager-JNI: Input channel object 'e9171a3 Splash Screen io.github.sspanak.tt9.plus (client)' was disposed without first being removed with the input manager!
+12-22 23:00:48.100  3314  4985 D ContentCapturePerUserService: Notified activity assist data for activity: Token{5554134 ActivityRecord{2592246 u0 io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity t8}} without a session Id
+12-22 23:00:48.116  3314  4196 I ImeTracker: io.github.sspanak.tt9.plus:2f97cc97: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_AUTO_EDITOR_FORWARD_NAV
+12-22 23:00:48.127  3314  5228 D CoreBackPreview: Window{70c9976 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8abcdcf, mPriority=0, mIsAnimationCallback=false}
+12-22 23:00:48.132  3314  5237 I ImeTracker: io.github.sspanak.tt9.plus:d8099085: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-22 23:00:48.163  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:48.166  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:48.190  6830  6830 I tt9/MAIN: ===> Start Up; packageName: io.github.sspanak.tt9.plus inputType: 1 actionId: 0 imeOptions: 1 privateImeOptions: null extras: null
+12-22 23:00:48.198  6062  6062 I ImeTracker: io.github.sspanak.tt9.plus:2f97cc97: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-22 23:00:48.233  6830  6830 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:00:48.242  6830  7500 D tt9/WordPairStore: Loaded 0 word pairs for language: 628325
+12-22 23:00:48.244  6830  7500 D tt9/WordPairStore: Total 0 word pairs loaded in 2 ms
+12-22 23:00:48.306  3314  5228 D CoreBackPreview: Window{c8a71c9 u0 io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5fceb92, mPriority=0, mIsAnimationCallback=false}
+12-22 23:00:48.470  6830  6830 I ImeTracker: io.github.sspanak.tt9.plus:d8099085: onShown
+12-22 23:00:48.579  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 52034(2766KB) AllocSpace objects, 33(788KB) LOS objects, 49% free, 10MB/21MB, paused 95us,10us total 289.443ms
+12-22 23:00:50.244  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1544857(23MB) AllocSpace objects, 0(0B) LOS objects, 39% free, 19MB/32MB, paused 47.583ms,33us total 231.600ms
+12-22 23:00:50.503  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 1961622(29MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 17MB/34MB, paused 42us,15us total 126.581ms
+12-22 23:00:51.302  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:51.302  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:51.317  6830  6830 I tt9/MAIN: ===> Start Up; packageName: io.github.sspanak.tt9.plus inputType: 0 actionId: 0 imeOptions: 0 privateImeOptions: null extras: null
+12-22 23:00:51.318  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:51.335  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:51.336  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:51.341  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:51.463  3314  4985 D CoreBackPreview: Window{c8a71c9 u0 io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e8e99e, mPriority=-1, mIsAnimationCallback=false}
+12-22 23:00:51.592  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1236956(20MB) AllocSpace objects, 4(228KB) LOS objects, 49% free, 17MB/34MB, paused 86us,13us total 114.896ms
+12-22 23:00:51.928  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1267942(19MB) AllocSpace objects, 0(0B) LOS objects, 50% free, 17MB/34MB, paused 6.609ms,22us total 159.914ms
+12-22 23:00:52.665  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 2041572(31MB) AllocSpace objects, 8(528KB) LOS objects, 48% free, 25MB/49MB, paused 1.889ms,13us total 351.356ms
+12-22 23:00:53.266  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1832817(28MB) AllocSpace objects, 2(180KB) LOS objects, 58% free, 16MB/40MB, paused 15us,57us total 286.822ms
+12-22 23:00:53.269  6830  6830 D tt9/MAIN: Not a zombie after 2 checks
+12-22 23:00:54.936  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 1974200(30MB) AllocSpace objects, 4(360KB) LOS objects, 49% free, 24MB/48MB, paused 42us,12us total 417.421ms
+12-22 23:00:55.879  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1723813(26MB) AllocSpace objects, 0(0B) LOS objects, 37% free, 26MB/42MB, paused 36us,57us total 113.028ms
+12-22 23:00:56.194  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1711854(26MB) AllocSpace objects, 0(0B) LOS objects, 38% free, 25MB/42MB, paused 1.016ms,1.527ms total 163.583ms
+12-22 23:00:56.822  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1455600(22MB) AllocSpace objects, 0(0B) LOS objects, 37% free, 22MB/36MB, paused 44us,32us total 249.503ms
+12-22 23:00:57.124  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 1673838(25MB) AllocSpace objects, 2(216KB) LOS objects, 49% free, 16MB/33MB, paused 48us,12us total 119.287ms
+12-22 23:00:57.202  3314  4430 V SplashScreenExceptionList: SplashScreen checking exception for package com.tt9plus.testhost (target sdk:34) -> false
+12-22 23:00:57.204  3314  4430 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:00:57.219  3314  5235 D CoreBackPreview: Window{70c9976 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback null
+12-22 23:00:57.236  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@ad9ca62 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=96512 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@43137f3} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{f30cb0 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:00:57.258  3314  5235 W InputManager-JNI: Input channel object '70c9976 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity (client)' was disposed without first being removed with the input manager!
+12-22 23:00:57.333  3314  5235 D CoreBackPreview: Window{839d83c u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8021a4b, mPriority=0, mIsAnimationCallback=false}
+12-22 23:00:57.453  3314  5235 W FillRequestEventLogger: Couldn't find packageName: io.github.sspanak.tt9.plus
+12-22 23:00:57.471  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1187549(18MB) AllocSpace objects, 0(0B) LOS objects, 34% free, 21MB/33MB, paused 31us,12us total 166.623ms
+12-22 23:00:57.482  3314  3344 W UsageStatsService: Unexpected activity event reported! (com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity event : 23 instanceId : 256888461)
+12-22 23:00:57.485  3314  3813 D CoreBackPreview: Window{a38ff58 u0 Splash Screen com.tt9plus.testhost}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6eab904, mPriority=0, mIsAnimationCallback=false}
+12-22 23:00:57.573  3314  4421 D ContentCapturePerUserService: Notified activity assist data for activity: Token{84e18a4 ActivityRecord{febf036 u0 com.tt9plus.testhost/.ChatActivity t7}} without a session Id
+12-22 23:00:57.574  6062  6062 I ImeTracker: com.tt9plus.testhost:8706254c: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-22 23:00:57.574  6062  6062 I ImeTracker: com.tt9plus.testhost:8706254c: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 23:00:57.774  3314  3813 I ImeTracker: com.tt9plus.testhost:baae784c: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-22 23:00:57.781  3314  3331 I ActivityTaskManager: Displayed com.tt9plus.testhost/.ChatActivity for user 0: +356ms
+12-22 23:00:57.781  3314  3331 V WindowManager: Sent Transition #7 createdAt=12-22 23:00:57.194 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=96512 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{3935ba1 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:00:57.781  3314  3331 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=7)/@0x8f7e661 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{f3e2191 Task{891c07 #8 type=standard A=10193:io.github.sspanak.tt9.plus}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x691721b sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:00:57.908  3314  4022 D CoreBackPreview: Window{a38ff58 u0 Splash Screen com.tt9plus.testhost}: Setting back callback null
+12-22 23:00:57.920  3314  3862 W InputManager-JNI: Input channel object 'a38ff58 Splash Screen com.tt9plus.testhost (client)' was disposed without first being removed with the input manager!
+12-22 23:00:58.033  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:58.034  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:58.054  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:00:58.056  6830  6830 I tt9/MAIN: ===> Start Up; packageName: com.tt9plus.testhost inputType: 180225 actionId: 0 imeOptions: 1207959557 privateImeOptions: null extras: null
+12-22 23:00:58.257  6830  6830 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:00:58.269  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 1782074(27MB) AllocSpace objects, 2(228KB) LOS objects, 49% free, 24MB/48MB, paused 44us,11us total 613.507ms
+12-22 23:00:58.285  6830  7500 D tt9/WordPairStore: Loaded 0 word pairs for language: 453
+12-22 23:00:58.285  6830  7500 D tt9/WordPairStore: Loaded 0 word pairs for language: 628325
+12-22 23:00:58.285  6830  7500 D tt9/WordPairStore: Total 0 word pairs loaded in 5 ms
+12-22 23:00:58.315  3314  3502 D CoreBackPreview: Window{839d83c u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@68ff754, mPriority=0, mIsAnimationCallback=false}
+12-22 23:00:58.435  6062  6062 I ImeTracker: com.tt9plus.testhost:baae784c: onShown
+12-22 23:00:59.389  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1698299(26MB) AllocSpace objects, 0(0B) LOS objects, 56% free, 18MB/42MB, paused 38us,11us total 108.885ms
+12-22 23:01:00.125  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1670003(25MB) AllocSpace objects, 0(0B) LOS objects, 37% free, 26MB/42MB, paused 94us,12us total 141.803ms
+12-22 23:01:00.413  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 2564884(39MB) AllocSpace objects, 2(240KB) LOS objects, 49% free, 19MB/38MB, paused 68us,21us total 188.404ms
+12-22 23:01:01.009  3314  5235 V SplashScreenExceptionList: SplashScreen checking exception for package com.tt9plus.testhost (target sdk:34) -> false
+12-22 23:01:01.037  3314  5235 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:01:01.039  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@c646082 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=110716 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2b0e393} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{159dfd0 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:01:01.114  3314  3582 D CoreBackPreview: Window{3e75c5b u0 Splash Screen com.tt9plus.testhost}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dbede0d, mPriority=0, mIsAnimationCallback=false}
+12-22 23:01:01.150  3314  4426 D CoreBackPreview: Window{6f2fbd3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cc0b71a, mPriority=0, mIsAnimationCallback=false}
+12-22 23:01:01.181  3314  5238 W FillRequestEventLogger: Couldn't find packageName: io.github.sspanak.tt9.plus
+12-22 23:01:01.305  3515  3550 V WindowManagerShell: onTransitionReady android.os.BinderProxy@c646082: {id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{54c7186 u0 com.tt9plus.testhost/.ChatActivity)/@0x45c863d sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{febf036 u0 com.tt9plus.testhost/.ChatActivity)/@0xc79ee32 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:01:01.305  3515  3550 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{54c7186 u0 com.tt9plus.testhost/.ChatActivity)/@0x45c863d sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{febf036 u0 com.tt9plus.testhost/.ChatActivity)/@0xc79ee32 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:01:01.306  3515  3550 V WindowManagerShell: start default transition animation, info = {id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{54c7186 u0 com.tt9plus.testhost/.ChatActivity)/@0x45c863d sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{febf036 u0 com.tt9plus.testhost/.ChatActivity)/@0xc79ee32 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:01:01.311  3314  3331 I ActivityTaskManager: Displayed com.tt9plus.testhost/.ChatActivity for user 0: +311ms
+12-22 23:01:01.312  3314  3331 V WindowManager: Sent Transition #8 createdAt=12-22 23:01:00.981 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=110716 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{4821996 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:01:01.312  3314  3331 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{54c7186 u0 com.tt9plus.testhost/.ChatActivity)/@0xaa59758 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{febf036 u0 com.tt9plus.testhost/.ChatActivity)/@0x52243b sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:01:01.403  3314  5207 D ContentCapturePerUserService: Notified activity assist data for activity: Token{4b80c99 ActivityRecord{54c7186 u0 com.tt9plus.testhost/.ChatActivity t7}} without a session Id
+12-22 23:01:01.452  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1449828(22MB) AllocSpace objects, 0(0B) LOS objects, 41% free, 22MB/38MB, paused 54us,2.515ms total 251.659ms
+12-22 23:01:01.483  6062  6062 I ImeTracker: com.tt9plus.testhost:4adfb8bf: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-22 23:01:01.484  6062  6062 I ImeTracker: com.tt9plus.testhost:4adfb8bf: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 23:01:02.026  3314  3327 I ImeTracker: com.tt9plus.testhost:8fbd7f9e: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-22 23:01:02.039  3314  5230 D CoreBackPreview: Window{839d83c u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6a14e1c, mPriority=0, mIsAnimationCallback=false}
+12-22 23:01:02.039  3314  4430 W InputManager-JNI: Input channel object '3e75c5b Splash Screen com.tt9plus.testhost (client)' was disposed without first being removed with the input manager!
+12-22 23:01:02.041  3314  5230 D CoreBackPreview: Window{6f2fbd3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9833008, mPriority=0, mIsAnimationCallback=false}
+12-22 23:01:02.044  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:01:02.044  6830  6830 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:01:02.127  6830  6830 W tt9/InputConnectionAsync: GET_EXTRACTED_TEXT timed out
+12-22 23:01:02.145  6830  6830 I tt9/MAIN: ===> Start Up; packageName: com.tt9plus.testhost inputType: 180225 actionId: 0 imeOptions: 1207959557 privateImeOptions: null extras: null
+12-22 23:01:02.245  6830  6830 W tt9/InputConnectionAsync: GET_TEXT_AFTER_CURSOR timed out
+12-22 23:01:02.273  3314  5228 D CoreBackPreview: Window{839d83c u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback null
+12-22 23:01:02.274  3314  3582 W InputManager-JNI: Input channel object '839d83c com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity (client)' was disposed without first being removed with the input manager!
+12-22 23:01:02.276  3314  5232 D CoreBackPreview: Window{6f2fbd3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f0faf97, mPriority=0, mIsAnimationCallback=false}
+12-22 23:01:02.378  6830  6830 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:01:02.429  6830  7500 D tt9/WordPairStore: Loaded 0 word pairs for language: 453
+12-22 23:01:02.429  6830  7500 D tt9/WordPairStore: Loaded 0 word pairs for language: 628325
+12-22 23:01:02.429  6830  7500 D tt9/WordPairStore: Total 0 word pairs loaded in 18 ms
+12-22 23:01:02.451  3314  5228 D CoreBackPreview: Window{6f2fbd3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@54da57f, mPriority=0, mIsAnimationCallback=false}
+12-22 23:01:02.497  6062  6062 I ImeTracker: com.tt9plus.testhost:8fbd7f9e: onShown
+12-22 23:01:02.614  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 4225726(65MB) AllocSpace objects, 2(252KB) LOS objects, 41% free, 33MB/57MB, paused 47us,15us total 844.455ms
+12-22 23:01:03.061  6830  6830 D tt9/MAIN: Not a zombie after 2 checks
+12-22 23:01:03.343  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1684423(25MB) AllocSpace objects, 0(0B) LOS objects, 38% free, 26MB/42MB, paused 34us,11us total 126.734ms
+12-22 23:01:03.914  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:03.914  6830  6855 D tt9/sqlite.WordStore: Word Count: 5.
+12-22 23:01:03.914  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:03.914  6830  6855 D tt9/sqlite.WordStore: [m, n, o, ñ, ó]
+12-22 23:01:04.187  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:04.187  6830  7500 D tt9/sqlite.WordStore: Word Count: 14.
+12-22 23:01:04.187  6830  7500 D tt9/sqlite.WordStore: Time: 2 ms (positions: 2 ms, words: 0 ms).
+12-22 23:01:04.187  6830  7500 D tt9/sqlite.WordStore: [no, ño, Noa, nos, Ona, Noé, mor, moa, Noe, ONG, mol, non, ños, ONU]
+12-22 23:01:04.384  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:04.384  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:04.384  6830  6855 D tt9/sqlite.WordStore: Time: 1 ms (positions: 1 ms, words: 0 ms).
+12-22 23:01:04.384  6830  6855 D tt9/sqlite.WordStore: [nos, mor, ños, mora, Nora, more, Mori, moro, morá, moré, morí, moró, mosca, morca, moral, moscá, nopal, morcá, morad, Noral]
+12-22 23:01:04.451  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 667 added 6 words in 67 ms
+12-22 23:01:04.731  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1575138(24MB) AllocSpace objects, 0(0B) LOS objects, 0% free, 43MB/43MB, paused 5.262ms,2.242ms total 517.629ms
+12-22 23:01:04.883  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 1982694(30MB) AllocSpace objects, 2(260KB) LOS objects, 50% free, 17MB/35MB, paused 1.552ms,14us total 144.696ms
+12-22 23:01:06.282  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 2359005(36MB) AllocSpace objects, 2(272KB) LOS objects, 44% free, 29MB/53MB, paused 9.656ms,11us total 276.594ms
+12-22 23:01:06.746  6830  7500 D tt9/sqlite.WordStore: Word 'Nos' is already the top word. Time: 0 ms
+12-22 23:01:06.749  6830  6830 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:01:07.893  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1828846(28MB) AllocSpace objects, 0(0B) LOS objects, 36% free, 28MB/45MB, paused 39us,12us total 117.089ms
+12-22 23:01:08.133  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1772713(27MB) AllocSpace objects, 0(0B) LOS objects, 36% free, 29MB/45MB, paused 51us,510us total 143.379ms
+12-22 23:01:08.351  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 2282251(35MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 18MB/36MB, paused 45us,13us total 120.468ms
+12-22 23:01:09.210  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1318214(20MB) AllocSpace objects, 0(0B) LOS objects, 29% free, 26MB/36MB, paused 3.681ms,13us total 105.349ms
+12-22 23:01:09.734  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 2244002(34MB) AllocSpace objects, 2(284KB) LOS objects, 47% free, 26MB/50MB, paused 3.254ms,13us total 438.927ms
+12-22 23:01:10.071  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 2198359(33MB) AllocSpace objects, 0(0B) LOS objects, 54% free, 20MB/44MB, paused 25us,14us total 110.931ms
+12-22 23:01:10.987  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:10.987  6830  7500 D tt9/sqlite.WordStore: Word Count: 5.
+12-22 23:01:10.987  6830  7500 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:10.987  6830  7500 D tt9/sqlite.WordStore: [t, u, v, ú, ü]
+12-22 23:01:11.181  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:11.181  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:11.181  6830  6855 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:01:11.181  6830  6855 D tt9/sqlite.WordStore: [te, ve, Ud, té, Vd, uf, vé, veo, ver, ven, ten, vea, Teo, tea, uff, ufo, Vda, ved, tel, Vdo]
+12-22 23:01:11.353  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:11.353  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:11.353  6830  7500 D tt9/sqlite.WordStore: Time: 2 ms (positions: 1 ms, words: 1 ms).
+12-22 23:01:11.353  6830  7500 D tt9/sqlite.WordStore: [veo, ven, ten, Teo, ufo, Vdo, teme, tema, tené, vení, temo, vena, veme, temí, Teno, ufos, tena, temé, teñí, tfno]
+12-22 23:01:11.370  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1734413(26MB) AllocSpace objects, 0(0B) LOS objects, 48% free, 22MB/44MB, paused 73us,71us total 195.453ms
+12-22 23:01:11.382  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 836 added 6 words in 29 ms
+12-22 23:01:11.623  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:11.623  6830  6855 D tt9/sqlite.WordStore: Word Count: 14.
+12-22 23:01:11.623  6830  6855 D tt9/sqlite.WordStore: Time: 2 ms (positions: 2 ms, words: 0 ms).
+12-22 23:01:11.623  6830  6855 D tt9/sqlite.WordStore: [temo, Teno, tfno, vemos, temor, tenor, tenme, venos, venosa, venoso, Temoac, tennos, temosa, temoso]
+12-22 23:01:11.722  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 8366 added 6 words in 99 ms
+12-22 23:01:11.766  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:11.766  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:11.766  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:11.766  6830  6855 D tt9/sqlite.WordStore: [vemos, temor, tenor, venos, venosa, venoso, temosa, temoso, venosas, temores, venosos, temosas, tenores, tenorio, vénosla, vénoslo, temosos, tenorios, vénoslas, vénoslos]
+12-22 23:01:11.782  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 83667 added 6 words in 16 ms
+12-22 23:01:12.285  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 2282592(35MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 22MB/44MB, paused 51us,11us total 458.215ms
+12-22 23:01:12.741  6062  6062 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.tt9plus.testhost>
+12-22 23:01:13.414  6830  6830 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:01:15.438  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1462808(22MB) AllocSpace objects, 0(0B) LOS objects, 39% free, 26MB/44MB, paused 37us,26us total 138.566ms
+12-22 23:01:15.692  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 2342431(36MB) AllocSpace objects, 0(0B) LOS objects, 48% free, 25MB/49MB, paused 37us,13us total 135.321ms
+12-22 23:01:16.307  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:16.307  6830  6855 D tt9/sqlite.WordStore: Word Count: 4.
+12-22 23:01:16.307  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:16.307  6830  6855 D tt9/sqlite.WordStore: [a, b, c, á]
+12-22 23:01:16.410  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 1837853(28MB) AllocSpace objects, 0(0B) LOS objects, 51% free, 22MB/45MB, paused 614us,29us total 170.769ms
+12-22 23:01:16.559  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:16.559  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:16.559  6830  7500 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:01:16.559  6830  7500 D tt9/sqlite.WordStore: [ca, can, cao, bar, bao, cap, Aco, car, acá, cae, caí, cal, Bco, cas, abc, caé, bah, caj, Baó, ABS]
+12-22 23:01:16.671  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:16.671  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:16.671  6830  6855 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:01:16.671  6830  6855 D tt9/sqlite.WordStore: [bar, cap, car, cas, ABS, casa, base, cara, abre, capa, case, basa, acre, abra, cape, casá, casé, capá, basé, basá]
+12-22 23:01:16.680  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 227 added 6 words in 9 ms
+12-22 23:01:16.756  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:16.756  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:16.756  6830  7500 D tt9/sqlite.WordStore: Time: 1 ms (positions: 1 ms, words: 0 ms).
+12-22 23:01:16.756  6830  7500 D tt9/sqlite.WordStore: [casa, cara, capa, basa, abra, casá, capá, basá, barba, barca, casca, carca, barbe, basca, barbé, carba, casad, cascá, basad, barbá]
+12-22 23:01:16.777  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 2272 added 6 words in 21 ms
+12-22 23:01:17.359  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 2257015(35MB) AllocSpace objects, 0(0B) LOS objects, 47% free, 26MB/50MB, paused 53us,27us total 354.881ms
+12-22 23:01:18.206  6830  6830 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:01:18.608  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:18.608  6830  6899 D tt9/MindReader: Imported 24762 factory N-grams and 8046 tokens for Español in: 30410 ms
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: Time: 30412 ms
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: No words
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: Factory N-grams for Español are up-to-date. Import stopped after: 0 ms
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: Factory N-grams for Español are up-to-date. Import stopped after: 0 ms
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: Time: 20550 ms
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: No words
+12-22 23:01:18.609  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:18.610  6830  6899 D tt9/MindReader: Factory N-grams for Español are up-to-date. Import stopped after: 1 ms
+12-22 23:01:18.610  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:18.610  6830  6899 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:01:18.610  6830  6899 D tt9/MindReader: Time: 16288 ms
+12-22 23:01:18.610  6830  6899 D tt9/MindReader: No words
+12-22 23:01:18.611  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:18.611  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:18.611  6830  6899 D tt9/MindReader: context: raw=".Nos", tokens=[., Nos]
+12-22 23:01:18.611  6830  6899 D tt9/MindReader: Time: 11872 ms
+12-22 23:01:18.611  6830  6899 D tt9/MindReader: No words
+12-22 23:01:18.612  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:18.612  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:18.612  6830  6899 D tt9/MindReader: context: raw=".Nos vemos", tokens=[., Nos, vemos]
+12-22 23:01:18.612  6830  6899 D tt9/MindReader: Time: 5207 ms
+12-22 23:01:18.612  6830  6899 D tt9/MindReader: No words
+12-22 23:01:18.613  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:18.613  6830  6899 D tt9/MindReader: context: raw=".Nos vemos", tokens=[., Nos, vemos]
+12-22 23:01:18.613  6830  6899 D tt9/MindReader: Time: 2308 ms
+12-22 23:01:18.613  6830  6899 D tt9/MindReader: []
+12-22 23:01:18.613  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:18.616  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:18.616  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa", tokens=[., Nos, vemos, casa]
+12-22 23:01:18.616  6830  6899 D tt9/MindReader: Time: 411 ms
+12-22 23:01:18.616  6830  6899 D tt9/MindReader: No words
+12-22 23:01:18.617  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:18.617  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa", tokens=[., Nos, vemos, casa]
+12-22 23:01:18.617  6830  6899 D tt9/MindReader: Time: 384 ms
+12-22 23:01:18.617  6830  6899 D tt9/MindReader: []
+12-22 23:01:20.977  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:20.977  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa", tokens=[., Nos, vemos, casa]
+12-22 23:01:20.977  6830  6899 D tt9/MindReader: Time: 0 ms
+12-22 23:01:20.977  6830  6899 D tt9/MindReader: []
+12-22 23:01:20.978  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:20.978  6830  6855 D tt9/sqlite.WordStore: Word Count: 5.
+12-22 23:01:20.978  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:20.978  6830  6855 D tt9/sqlite.WordStore: [m, n, o, ñ, ó]
+12-22 23:01:21.117  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:21.119  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:21.119  6830  6855 D tt9/sqlite.WordStore: Word Count: 14.
+12-22 23:01:21.119  6830  6855 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:01:21.119  6830  6855 D tt9/sqlite.WordStore: [no, ño, Noa, nos, Ona, Noé, mor, moa, Noe, ONG, mol, non, ños, ONU]
+12-22 23:01:21.368  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:21.368  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:21.368  6830  7500 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:21.368  6830  7500 D tt9/sqlite.WordStore: [nos, mor, ños, mora, Nora, more, Mori, moro, morá, moré, morí, moró, mosca, morca, moral, moscá, nopal, morcá, morad, Noral]
+12-22 23:01:21.383  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 667 added 6 words in 15 ms
+12-22 23:01:22.530  6830  6830 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:01:22.530  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:22.530  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos", tokens=[Nos, vemos, casa, nos]
+12-22 23:01:22.530  6830  6899 D tt9/MindReader: Time: 1 ms
+12-22 23:01:22.530  6830  6899 D tt9/MindReader: No words
+12-22 23:01:22.612  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:22.612  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos", tokens=[Nos, vemos, casa, nos]
+12-22 23:01:22.612  6830  6899 D tt9/MindReader: Time: 0 ms
+12-22 23:01:22.612  6830  6899 D tt9/MindReader: []
+12-22 23:01:25.665  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:25.665  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos", tokens=[Nos, vemos, casa, nos]
+12-22 23:01:25.665  6830  6899 D tt9/MindReader: Time: 0 ms
+12-22 23:01:25.665  6830  6899 D tt9/MindReader: []
+12-22 23:01:25.666  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:25.666  6830  6855 D tt9/sqlite.WordStore: Word Count: 5.
+12-22 23:01:25.666  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:25.666  6830  6855 D tt9/sqlite.WordStore: [t, u, v, ú, ü]
+12-22 23:01:25.858  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:25.858  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:25.858  6830  7500 D tt9/sqlite.WordStore: Time: 1 ms (positions: 1 ms, words: 0 ms).
+12-22 23:01:25.858  6830  7500 D tt9/sqlite.WordStore: [te, ve, Ud, té, Vd, uf, vé, veo, ver, ven, ten, vea, Teo, tea, uff, ufo, Vda, ved, tel, Vdo]
+12-22 23:01:25.860  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:25.973  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:25.973  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:25.973  6830  7500 D tt9/sqlite.WordStore: Time: 3 ms (positions: 2 ms, words: 1 ms).
+12-22 23:01:25.973  6830  7500 D tt9/sqlite.WordStore: [veo, ven, ten, Teo, ufo, Vdo, teme, tema, tené, vení, temo, vena, veme, temí, Teno, ufos, tena, temé, teñí, tfno]
+12-22 23:01:26.015  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 836 added 6 words in 42 ms
+12-22 23:01:26.103  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:26.103  6830  6855 D tt9/sqlite.WordStore: Word Count: 14.
+12-22 23:01:26.103  6830  6855 D tt9/sqlite.WordStore: Time: 5 ms (positions: 5 ms, words: 0 ms).
+12-22 23:01:26.103  6830  6855 D tt9/sqlite.WordStore: [temo, Teno, tfno, vemos, temor, tenor, tenme, venos, venosa, venoso, Temoac, tennos, temosa, temoso]
+12-22 23:01:26.145  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 8366 added 6 words in 42 ms
+12-22 23:01:26.232  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:26.232  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:26.232  6830  7500 D tt9/sqlite.WordStore: Time: 2 ms (positions: 2 ms, words: 0 ms).
+12-22 23:01:26.232  6830  7500 D tt9/sqlite.WordStore: [vemos, temor, tenor, venos, venosa, venoso, temosa, temoso, venosas, temores, venosos, temosas, tenores, tenorio, vénosla, vénoslo, temosos, tenorios, vénoslas, vénoslos]
+12-22 23:01:26.244  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 83667 added 6 words in 12 ms
+12-22 23:01:27.984  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:27.984  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos", tokens=[vemos, casa, nos, vemos]
+12-22 23:01:27.984  6830  6899 D tt9/MindReader: Time: 1 ms
+12-22 23:01:27.984  6830  6899 D tt9/MindReader: No words
+12-22 23:01:27.988  6830  6830 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:01:28.061  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:28.061  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos", tokens=[vemos, casa, nos, vemos]
+12-22 23:01:28.061  6830  6899 D tt9/MindReader: Time: 1 ms
+12-22 23:01:28.061  6830  6899 D tt9/MindReader: []
+12-22 23:01:31.283  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:31.283  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos", tokens=[vemos, casa, nos, vemos]
+12-22 23:01:31.283  6830  6899 D tt9/MindReader: Time: 0 ms
+12-22 23:01:31.283  6830  6899 D tt9/MindReader: []
+12-22 23:01:31.283  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:31.283  6830  6855 D tt9/sqlite.WordStore: Word Count: 4.
+12-22 23:01:31.283  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:31.283  6830  6855 D tt9/sqlite.WordStore: [a, b, c, á]
+12-22 23:01:31.538  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:31.538  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:31.538  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:31.538  6830  7500 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:31.538  6830  7500 D tt9/sqlite.WordStore: [ca, can, cao, bar, bao, cap, Aco, car, acá, cae, caí, cal, Bco, cas, abc, caé, bah, caj, Baó, ABS]
+12-22 23:01:31.670  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:31.670  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:31.670  6830  7500 D tt9/sqlite.WordStore: Time: 1 ms (positions: 1 ms, words: 0 ms).
+12-22 23:01:31.670  6830  7500 D tt9/sqlite.WordStore: [bar, cap, car, cas, ABS, casa, base, cara, abre, capa, case, basa, acre, abra, cape, casá, casé, capá, basé, basá]
+12-22 23:01:31.678  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 227 added 6 words in 7 ms
+12-22 23:01:31.823  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:31.823  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:31.823  6830  6855 D tt9/sqlite.WordStore: Time: 1 ms (positions: 1 ms, words: 0 ms).
+12-22 23:01:31.823  6830  6855 D tt9/sqlite.WordStore: [casa, cara, capa, basa, abra, casá, capá, basá, barba, barca, casca, carca, barbe, basca, barbé, carba, casad, cascá, basad, barbá]
+12-22 23:01:31.857  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 2272 added 6 words in 34 ms
+12-22 23:01:33.373  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:33.373  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa", tokens=[casa, nos, vemos, casa]
+12-22 23:01:33.373  6830  6899 D tt9/MindReader: Time: 4 ms
+12-22 23:01:33.373  6830  6899 D tt9/MindReader: No words
+12-22 23:01:33.379  6830  6830 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:01:33.451  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:33.451  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa", tokens=[casa, nos, vemos, casa]
+12-22 23:01:33.451  6830  6899 D tt9/MindReader: Time: 4 ms
+12-22 23:01:33.451  6830  6899 D tt9/MindReader: [nos]
+12-22 23:01:34.682  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:34.682  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa", tokens=[casa, nos, vemos, casa]
+12-22 23:01:34.682  6830  6899 D tt9/MindReader: Time: 4 ms
+12-22 23:01:34.682  6830  6899 D tt9/MindReader: [nos]
+12-22 23:01:34.682  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:34.682  6830  6855 D tt9/sqlite.WordStore: Word Count: 5.
+12-22 23:01:34.682  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:34.682  6830  6855 D tt9/sqlite.WordStore: [m, n, o, ñ, ó]
+12-22 23:01:34.867  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:34.871  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:34.871  6830  7500 D tt9/sqlite.WordStore: Word Count: 14.
+12-22 23:01:34.871  6830  7500 D tt9/sqlite.WordStore: Time: 4 ms (positions: 4 ms, words: 0 ms).
+12-22 23:01:34.871  6830  7500 D tt9/sqlite.WordStore: [no, ño, Noa, nos, Ona, Noé, mor, moa, Noe, ONG, mol, non, ños, ONU]
+12-22 23:01:35.038  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:35.038  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:35.038  6830  6855 D tt9/sqlite.WordStore: Time: 5 ms (positions: 5 ms, words: 0 ms).
+12-22 23:01:35.038  6830  6855 D tt9/sqlite.WordStore: [nos, mor, ños, mora, Nora, more, Mori, moro, morá, moré, morí, moró, mosca, morca, moral, moscá, nopal, morcá, morad, Noral]
+12-22 23:01:35.117  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 667 added 6 words in 79 ms
+12-22 23:01:36.828  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:36.828  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa nos", tokens=[nos, vemos, casa, nos]
+12-22 23:01:36.828  6830  6899 D tt9/MindReader: Time: 1 ms
+12-22 23:01:36.828  6830  6899 D tt9/MindReader: No words
+12-22 23:01:36.831  6830  6830 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:01:36.883  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:36.883  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa nos", tokens=[nos, vemos, casa, nos]
+12-22 23:01:36.883  6830  6899 D tt9/MindReader: Time: 2 ms
+12-22 23:01:36.883  6830  6899 D tt9/MindReader: [vemos]
+12-22 23:01:38.103  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:38.103  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa nos", tokens=[nos, vemos, casa, nos]
+12-22 23:01:38.103  6830  6899 D tt9/MindReader: Time: 0 ms
+12-22 23:01:38.103  6830  6899 D tt9/MindReader: [vemos]
+12-22 23:01:38.104  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:38.104  6830  7500 D tt9/sqlite.WordStore: Word Count: 5.
+12-22 23:01:38.104  6830  7500 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:38.104  6830  7500 D tt9/sqlite.WordStore: [t, u, v, ú, ü]
+12-22 23:01:38.343  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:38.345  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:38.345  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:38.345  6830  6855 D tt9/sqlite.WordStore: Time: 2 ms (positions: 1 ms, words: 1 ms).
+12-22 23:01:38.345  6830  6855 D tt9/sqlite.WordStore: [te, ve, Ud, té, Vd, uf, vé, veo, ver, ven, ten, vea, Teo, tea, uff, ufo, Vda, ved, tel, Vdo]
+12-22 23:01:38.488  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:38.488  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:38.488  6830  7500 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:38.488  6830  7500 D tt9/sqlite.WordStore: [veo, ven, ten, Teo, ufo, Vdo, teme, tema, tené, vení, temo, vena, veme, temí, Teno, ufos, tena, temé, teñí, tfno]
+12-22 23:01:38.568  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 836 added 6 words in 73 ms
+12-22 23:01:38.624  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:38.624  6830  7500 D tt9/sqlite.WordStore: Word Count: 14.
+12-22 23:01:38.624  6830  7500 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:01:38.624  6830  7500 D tt9/sqlite.WordStore: [temo, Teno, tfno, vemos, temor, tenor, tenme, venos, venosa, venoso, Temoac, tennos, temosa, temoso]
+12-22 23:01:38.686  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 8366 added 6 words in 62 ms
+12-22 23:01:38.833  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:38.833  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:38.833  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:38.833  6830  6855 D tt9/sqlite.WordStore: [vemos, temor, tenor, venos, venosa, venoso, temosa, temoso, venosas, temores, venosos, temosas, tenores, tenorio, vénosla, vénoslo, temosos, tenorios, vénoslas, vénoslos]
+12-22 23:01:38.865  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 83667 added 6 words in 32 ms
+12-22 23:01:39.955  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:39.955  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa nos vemos", tokens=[vemos, casa, nos, vemos]
+12-22 23:01:39.955  6830  6899 D tt9/MindReader: Time: 0 ms
+12-22 23:01:39.955  6830  6899 D tt9/MindReader: No words
+12-22 23:01:39.962  6830  6830 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:01:39.998  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:39.998  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa nos vemos", tokens=[vemos, casa, nos, vemos]
+12-22 23:01:39.998  6830  6899 D tt9/MindReader: Time: 6 ms
+12-22 23:01:39.998  6830  6899 D tt9/MindReader: [casa]
+12-22 23:01:40.982  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:40.982  6830  6855 D tt9/sqlite.WordStore: Word Count: 4.
+12-22 23:01:40.982  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:40.982  6830  6855 D tt9/sqlite.WordStore: [a, b, c, á]
+12-22 23:01:40.984  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:40.984  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa nos vemos", tokens=[vemos, casa, nos, vemos]
+12-22 23:01:40.984  6830  6899 D tt9/MindReader: Time: 2 ms
+12-22 23:01:40.984  6830  6899 D tt9/MindReader: [casa]
+12-22 23:01:41.162  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:41.163  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:41.163  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:41.163  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:41.163  6830  6855 D tt9/sqlite.WordStore: [ca, can, cao, bar, bao, cap, Aco, car, acá, cae, caí, cal, Bco, cas, abc, caé, bah, caj, Baó, ABS]
+12-22 23:01:41.333  6830  6830 W tt9/InputConnectionAsync: GET_TEXT_BEFORE_CURSOR timed out
+12-22 23:01:41.346  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:41.346  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:41.346  6830  7500 D tt9/sqlite.WordStore: Time: 1 ms (positions: 1 ms, words: 0 ms).
+12-22 23:01:41.346  6830  7500 D tt9/sqlite.WordStore: [bar, cap, car, cas, ABS, casa, base, cara, abre, capa, case, basa, acre, abra, cape, casá, casé, capá, basé, basá]
+12-22 23:01:41.366  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 227 added 6 words in 20 ms
+12-22 23:01:41.422  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:41.422  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:41.422  6830  6855 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:01:41.422  6830  6855 D tt9/sqlite.WordStore: [casa, cara, capa, basa, abra, casá, capá, basá, barba, barca, casca, carca, barbe, basca, barbé, carba, casad, cascá, basad, barbá]
+12-22 23:01:41.454  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 2272 added 6 words in 32 ms
+12-22 23:01:42.554  6830  6830 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:01:42.571  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:42.571  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa nos vemos casa", tokens=[casa, nos, vemos, casa]
+12-22 23:01:42.571  6830  6899 D tt9/MindReader: Time: 18 ms
+12-22 23:01:42.571  6830  6899 D tt9/MindReader: No words
+12-22 23:01:42.576  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:42.576  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa nos vemos casa", tokens=[casa, nos, vemos, casa]
+12-22 23:01:42.576  6830  6899 D tt9/MindReader: Time: 1 ms
+12-22 23:01:42.576  6830  6899 D tt9/MindReader: [nos]
+12-22 23:01:45.336  6830  6830 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:01:45.356  6830  8567 D tt9/DictionaryLoader: Indexes dropped for language 'English' (453) in: 62486 ms
+12-22 23:01:45.356  6830  8567 D tt9/DictionaryLoader: Storage cleared for language 'English' (453) in: 0 ms
+12-22 23:01:45.357  6830  8567 D tt9/DictionaryLoader: Letters imported for language 'English' (453) in: 1 ms
+12-22 23:01:45.533  6830  6841 I spanak.tt9.plus: Background young concurrent copying GC freed 528358(21MB) AllocSpace objects, 1(20KB) LOS objects, 23% free, 33MB/44MB, paused 120us,11us total 164.696ms
+12-22 23:01:45.714  6830  6899 D tt9/MindReaderStore: Saved mind reading data for: Español. Time: 362 ms (N-grams: 230 ms, tokens: 113 ms).
+12-22 23:01:45.714  6830  6899 D tt9/MindReaderStore: Loaded 14 tokens for English in 0 ms.
+12-22 23:01:45.714  6830  6899 D tt9/MindReaderStore: Loaded 0 N-grams for English in 0 ms.
+12-22 23:01:45.714  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:45.714  6830  6899 D tt9/MindReader: Language changed from Español to English. Time: 363 ms
+12-22 23:01:45.755  6830  6899 D tt9/MindReader: Aborting MindReader factory N-grams import due to dictionary loading, to prevent invalid results. Stopped after: 41 ms
+12-22 23:01:45.939  6830  6841 I spanak.tt9.plus: Background concurrent copying GC freed 1265937(34MB) AllocSpace objects, 6(440KB) LOS objects, 49% free, 19MB/38MB, paused 76us,13us total 307.613ms
+12-22 23:01:47.369  6830  8567 D tt9/DictionaryLoader: Dictionary file imported for language 'English' (453) in: 2011 ms
+12-22 23:01:47.844  6830  8567 D tt9/DictionaryLoader: Indexes restored for language 'English' (453) in: 476 ms
+12-22 23:01:47.844  6830  8567 D tt9/DictionaryLoader: Removed 0 custom words, which are already in the dictionary for language 'English' (453) in: 0 ms
+12-22 23:01:47.845  6830  8567 D tt9/DictionaryLoader: Custom words restored for language 'English' (453) in: 1 ms
+12-22 23:01:48.374  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:48.374  6830  6855 D tt9/sqlite.WordStore: Word Count: 3.
+12-22 23:01:48.374  6830  6855 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:01:48.374  6830  6855 D tt9/sqlite.WordStore: [I, g, h]
+12-22 23:01:48.376  6830  6899 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:01:48.376  6830  6899 D tt9/MindReader: context: raw=".Nos vemos casa nos vemos casa nos vemos casa", tokens=[casa, ∅, ∅, casa]
+12-22 23:01:48.376  6830  6899 D tt9/MindReader: Time: 4 ms
+12-22 23:01:48.376  6830  6899 D tt9/MindReader: []
+12-22 23:01:49.600  6830  6899 D tt9/MindReader: Mind reader context cleared
+12-22 23:01:49.663  6830  6830 D tt9/ModeWords: Not recomposing invalid word: ''
+12-22 23:01:50.403  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:50.403  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:50.403  6830  7500 D tt9/sqlite.WordStore: Time: 10 ms (positions: 9 ms, words: 1 ms).
+12-22 23:01:50.403  6830  7500 D tt9/sqlite.WordStore: [casa, carb, barb, CBSA, Abra, Cara, Bara, barbs, Barbi, Abram, carbs, carat, Basch, carbo, casas, barca, Absci, basal, Baran, Capas]
+12-22 23:01:50.436  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 2272 added 6 words in 33 ms
+12-22 23:01:51.691  6830  7500 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:51.691  6830  7500 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:51.691  6830  7500 D tt9/sqlite.WordStore: Time: 2 ms (positions: 2 ms, words: 0 ms).
+12-22 23:01:51.691  6830  7500 D tt9/sqlite.WordStore: [casa, cara, capa, basa, abra, casá, capá, basá, barba, barca, casca, carca, barbe, basca, barbé, carba, casad, cascá, basad, barbá]
+12-22 23:01:51.696  6830  6899 D tt9/MindReaderStore: Saved mind reading data for: English. Time: 6 ms (N-grams: 0 ms, tokens: 0 ms).
+12-22 23:01:51.702  6830  7500 D tt9/sqlite.WordStore: Fuzzy search for: 2272 added 6 words in 11 ms
+12-22 23:01:51.717  6830  6830 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:01:51.753  6830  6899 D tt9/MindReaderStore: Loaded 8046 tokens for Español in 57 ms.
+12-22 23:01:51.786  6830  6899 D tt9/MindReaderStore: Loaded 24766 N-grams for Español in 33 ms.
+12-22 23:01:51.786  6830  6899 D tt9/MindReader: Language changed from English to Español. Time: 96 ms
+12-22 23:01:51.786  6830  6899 D tt9/MindReader: Factory N-grams for Español are up-to-date. Import stopped after: 0 ms
+12-22 23:01:54.039  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:54.039  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:54.039  6830  6855 D tt9/sqlite.WordStore: Time: 2 ms (positions: 1 ms, words: 1 ms).
+12-22 23:01:54.039  6830  6855 D tt9/sqlite.WordStore: [casáis, abráis, basáis, barcia, caráis, Caraga, Carchi, capáis, Abraham, barcina, barciné, barcino, Abrahan, barcias, barbijo, barciná, barcine, barcinó, abscisa, Baraguá]
+12-22 23:01:54.072  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 22724 added 6 words in 33 ms
+12-22 23:01:55.064  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:55.064  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:55.064  6830  6855 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:01:55.064  6830  6855 D tt9/sqlite.WordStore: [casa, cara, capa, basa, abra, casá, capá, basá, barba, barca, casca, carca, barbe, basca, barbé, carba, casad, cascá, basad, barbá]
+12-22 23:01:55.080  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 2272 added 6 words in 16 ms
+12-22 23:01:55.547  6830  6855 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:01:55.547  6830  6855 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:01:55.547  6830  6855 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:01:55.547  6830  6855 D tt9/sqlite.WordStore: [bar, cap, car, cas, ABS, casa, base, cara, abre, capa, case, basa, acre, abra, cape, casá, casé, capá, basé, basá]
+12-22 23:01:55.563  6830  6855 D tt9/sqlite.WordStore: Fuzzy search for: 227 added 6 words in 16 ms
+12-22 23:02:08.511  3314  5233 I ImeTracker: com.tt9plus.testhost:e8fa6a37: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SOFT_INPUT_BY_BACK_KEY
+12-22 23:02:08.532  3314  3503 D CoreBackPreview: Window{6f2fbd3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e5d9a46, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:08.565  6062  6062 I ImeTracker: com.tt9plus.testhost:968c9585: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-22 23:02:08.581  3314  5236 I ImeTracker: com.tt9plus.testhost:968c9585: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:02:08.588  6062  6062 I ImeTracker: com.tt9plus.testhost:e8fa6a37: onHidden
+12-22 23:02:08.774  3314  3345 I ActivityManager: Force stopping io.github.sspanak.tt9.plus appid=10193 user=-1: installPackageLI
+12-22 23:02:08.776  3314  3345 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [es_ES] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.47 fontWeightAdjustment=0} unchanged for IME proc io.github.sspanak.tt9.plus
+12-22 23:02:08.776  3314  3368 I PackageManager: Update package io.github.sspanak.tt9.plus code path from /data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ== to /data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==; Retain data and using new
+12-22 23:02:08.776  3314  3345 I ActivityManager: Killing 6830:io.github.sspanak.tt9.plus/u0a193 (adj 200): stop io.github.sspanak.tt9.plus due to installPackageLI
+12-22 23:02:08.777  3314  3345 W ActivityTaskManager: Force removing ActivityRecord{2592246 u0 io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity t8 f}}: app died, no saved state
+12-22 23:02:08.777  3314  3345 W InputManager-JNI: Input channel object 'c8a71c9 io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity (client)' was disposed without first being removed with the input manager!
+12-22 23:02:08.900  3314  3344 W UsageStatsService: Unexpected activity event reported! (io.github.sspanak.tt9.plus/io.github.sspanak.tt9.preferences.PreferencesActivity event : 23 instanceId : 89473332)
+12-22 23:02:08.906  3314  3813 V ActivityManager: Got obituary of 6830:io.github.sspanak.tt9.plus
+12-22 23:02:08.965  8675  8677 W ziparchive: Unable to open '/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/base.dm': No such file or directory
+12-22 23:02:08.965  8675  8677 W ziparchive: Unable to open '/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/base.dm': No such file or directory
+12-22 23:02:08.972  8675  8677 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10:11:12 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/base.apk --oat-fd=8 --oat-location=/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.0,app-version-code:1,art-version:340818082
+12-22 23:02:08.972  8675  8677 I artd    : Opened FDs: 7:/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/base.apk 8:/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/oat/x86_64/base.odex.sPn3yy.tmp 9:/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/oat/x86_64/base.vdex.JtABWY.tmp 10:/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/oat/x86_64/base.odex.swap.RdKFRk.tmp 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 
+12-22 23:02:09.009  8678  8678 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/base.apk --oat-fd=8 --oat-location=/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.0,app-version-code:1,art-version:340818082
+12-22 23:02:09.009  8678  8678 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:0.0,app-version-code:1,art-version:340818082
+12-22 23:02:09.632  3314  3368 I ArtService: Dexopt result: [packageName = io.github.sspanak.tt9.plus] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=664, dex2oatCpuTimeMillis=930, sizeBytes=11683984, sizeBeforeBytes=0}
+12-22 23:02:09.639  3314  3368 I ActivityManager: Force stopping io.github.sspanak.tt9.plus appid=10193 user=0: pkg removed
+12-22 23:02:09.661  3314  3344 I InputMethodManagerService: Input method reinstalling, clearing additional subtypes: ComponentInfo{io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9}
+12-22 23:02:09.677  3314  3414 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.sspanak.tt9.plus and userId: 0
+12-22 23:02:09.677  3314  3489 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10193, mPackageName='io.github.sspanak.tt9.plus, mAppProcessToken='null'}
+12-22 23:02:09.692  3669  3669 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: io.github.sspanak.tt9.plus, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+12-22 23:02:09.707  3314  3314 I Telecom : CarModeTracker: Package io.github.sspanak.tt9.plus is not tracked.: SSH.oR@APA🔒
+12-22 23:02:09.715  3314  3314 W AlarmManager: Package io.github.sspanak.tt9.plus, uid 10193 lost permission to set exact alarms!
+12-22 23:02:09.719  3314  3489 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10193, mPackageName='io.github.sspanak.tt9.plus, mAppProcessToken='null'}
+12-22 23:02:09.759  3719  3719 D CarrierSvcBindHelper: onPackageUpdateFinished: io.github.sspanak.tt9.plus
+12-22 23:02:09.766  3719  3719 D CarrierSvcBindHelper: onPackageModified: io.github.sspanak.tt9.plus
+12-22 23:02:09.801  3719  3953 D ImsResolver: maybeAddedImsService, packageName: io.github.sspanak.tt9.plus
+12-22 23:02:09.817  4231  4231 I AiAiEcho: AppFetcherImpl onPackageChanged io.github.sspanak.tt9.plus.
+12-22 23:02:09.818  4231  6151 I AiAiEcho: AppIndexer Package:[io.github.sspanak.tt9.plus] UserProfile:[0] Enabled:[true].
+12-22 23:02:09.818  4231  6151 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.sspanak.tt9.plus], userId:[0], reason:[package is updated.].
+12-22 23:02:10.234  7982  8656 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) io.github.sspanak.tt9.plus
+12-22 23:02:10.249  7982  8693 I FontLog : Package io.github.sspanak.tt9.plus has no metadata [CONTEXT service_id=132 ]
+12-22 23:02:10.390  8044  8703 W SQLiteLog: (28) double-quoted string literal: "io.github.sspanak.tt9.plus"
+12-22 23:02:13.611  3314  3656 V SplashScreenExceptionList: SplashScreen checking exception for package com.tt9plus.testhost (target sdk:34) -> false
+12-22 23:02:13.612  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@bd258ce TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=183343 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@cf2c3ef} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{4ea6efc com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:13.613  3314  3656 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:02:13.618  3314  4430 D CoreBackPreview: Window{47b60bc u0 Splash Screen com.tt9plus.testhost}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9159ccb, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:13.660  3314  4430 D CoreBackPreview: Window{c8183c1 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ce188c0, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:13.686  3314  3331 V WindowManager: Sent Transition #9 createdAt=12-22 23:02:13.609 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=183343 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{8b670ec com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:13.686  3314  3331 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{5b9cc89 u0 com.tt9plus.testhost/.ChatActivity)/@0x220ad3e sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{54c7186 u0 com.tt9plus.testhost/.ChatActivity)/@0xaa59758 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:13.687  3314  4430 W FillRequestEventLogger: Couldn't find packageName: io.github.sspanak.tt9.plus
+12-22 23:02:13.694  3515  3550 V WindowManagerShell: onTransitionReady android.os.BinderProxy@bd258ce: {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{5b9cc89 u0 com.tt9plus.testhost/.ChatActivity)/@0x1b8c9db sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{54c7186 u0 com.tt9plus.testhost/.ChatActivity)/@0x390dc78 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:13.694  3515  3550 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{5b9cc89 u0 com.tt9plus.testhost/.ChatActivity)/@0x1b8c9db sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{54c7186 u0 com.tt9plus.testhost/.ChatActivity)/@0x390dc78 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:13.694  3515  3550 V WindowManagerShell: start default transition animation, info = {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{5b9cc89 u0 com.tt9plus.testhost/.ChatActivity)/@0x1b8c9db sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{54c7186 u0 com.tt9plus.testhost/.ChatActivity)/@0x390dc78 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:13.768  3314  3331 I ActivityTaskManager: Displayed com.tt9plus.testhost/.ChatActivity for user 0: +140ms
+12-22 23:02:13.778  3314  5233 D ContentCapturePerUserService: Notified activity assist data for activity: Token{764048e ActivityRecord{5b9cc89 u0 com.tt9plus.testhost/.ChatActivity t7}} without a session Id
+12-22 23:02:13.858  6062  6062 I ImeTracker: com.tt9plus.testhost:a02be1b4: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-22 23:02:13.858  6062  6062 I ImeTracker: com.tt9plus.testhost:a02be1b4: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 23:02:13.929  3314  3582 D CoreBackPreview: Window{47b60bc u0 Splash Screen com.tt9plus.testhost EXITING}: Setting back callback null
+12-22 23:02:13.931  3314  3582 W InputManager-JNI: Input channel object '47b60bc Splash Screen com.tt9plus.testhost (client)' was disposed without first being removed with the input manager!
+12-22 23:02:13.955  3314  4430 I ImeTracker: com.tt9plus.testhost:ad8d9609: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-22 23:02:13.972  3314  3346 I ActivityManager: Start proc 8736:io.github.sspanak.tt9.plus/u0a193 for service {io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9}
+12-22 23:02:13.976  8736  8736 I spanak.tt9.plus: Using CollectorTypeCC GC.
+12-22 23:02:13.976  8736  8736 W spanak.tt9.plus: Unexpected CPU variant for x86: x86_64.
+12-22 23:02:13.976  8736  8736 W spanak.tt9.plus: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-22 23:02:13.981  8736  8736 E spanak.tt9.plus: Not starting debugger since process cannot load the jdwp agent.
+12-22 23:02:14.025  3314  3582 D CoreBackPreview: Window{6f2fbd3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback null
+12-22 23:02:14.029  3314  3582 W InputManager-JNI: Input channel object '6f2fbd3 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity (client)' was disposed without first being removed with the input manager!
+12-22 23:02:14.126  8736  8736 I spanak.tt9.plus: Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/base.apk (canonical path /data/app/~~xbNlSeLnel2EpwjRyer8bw==/io.github.sspanak.tt9.plus-STaAcO1GuqWjsVSt5HMqyQ==/base.apk) in OatFile /data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/oat/x86_64/base.odex
+12-22 23:02:14.127  8736  8736 D nativeloader: Configuring clns-6 for other apk /data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~QLzG5Je4pCkYqANJMgP-4g==/io.github.sspanak.tt9.plus-iXHg-NnxXnxrHD4ZakhTkQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.sspanak.tt9.plus
+12-22 23:02:14.154  8736  8736 V GraphicsEnvironment: ANGLE GameManagerService for io.github.sspanak.tt9.plus: false
+12-22 23:02:14.154  8736  8736 V GraphicsEnvironment: io.github.sspanak.tt9.plus is not listed in per-application setting
+12-22 23:02:14.204  8736  8754 D tt9/tt9.LanguageCollection: Found 54 languages
+12-22 23:02:14.211  8736  8754 D tt9/MAIN: Heavy initialization tasks completed successfully
+12-22 23:02:14.272  3314  4430 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [es_ES] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.47 fontWeightAdjustment=0} unchanged for IME proc io.github.sspanak.tt9.plus
+12-22 23:02:14.272  3314  4430 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [es_ES] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.47 fontWeightAdjustment=0} unchanged for IME proc io.github.sspanak.tt9.plus
+12-22 23:02:14.275  8736  8736 I tt9/MAIN: ===> Start Up; packageName: com.tt9plus.testhost inputType: 180225 actionId: 0 imeOptions: 1207959557 privateImeOptions: null extras: null
+12-22 23:02:14.302  8736  8736 D tt9/MainLayoutNumpad: Reordered keys: 'WXYZ,5438'
+12-22 23:02:14.329  8736  8754 D tt9/WordPairStore: Loaded 0 word pairs for language: 453
+12-22 23:02:14.329  8736  8754 D tt9/WordPairStore: Loaded 0 word pairs for language: 628325
+12-22 23:02:14.329  8736  8754 D tt9/WordPairStore: Total 0 word pairs loaded in 1 ms
+12-22 23:02:14.338  8736  8736 W tt9/StaticMainView: MainView already exists. Re-creating by request.
+12-22 23:02:14.390  8736  8736 D tt9/MainLayoutNumpad: Reordered keys: 'WXYZ,5438'
+12-22 23:02:14.402  3314  3582 D CoreBackPreview: Window{c8183c1 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1c13a4f, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:14.495  8736  8759 D tt9/LanguageModels: Loaded language model: languages/ngrams/es-lm.bin in 208 ms
+12-22 23:02:14.530  8736  8759 D tt9/MindReaderStore: Loaded 8046 tokens for Español in 33 ms.
+12-22 23:02:14.555  8736  8759 D tt9/MindReaderStore: Loaded 24766 N-grams for Español in 25 ms.
+12-22 23:02:14.555  8736  8759 D tt9/MindReader: Language changed from null to Español. Time: 58 ms
+12-22 23:02:14.850  8736  8759 D tt9/MindReaderStore: Saved mind reading data for: Español. Time: 10 ms (N-grams: 2 ms, tokens: 0 ms).
+12-22 23:02:14.850  8736  8759 D tt9/MindReader: Removed 24762 factory N-grams for Español. Remaining: 4
+12-22 23:02:14.851  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:14.851  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:14.851  8736  8759 D tt9/MindReader: Time: 564 ms
+12-22 23:02:14.851  8736  8759 D tt9/MindReader: No words
+12-22 23:02:15.235  6062  6062 I ImeTracker: com.tt9plus.testhost:ad8d9609: onShown
+12-22 23:02:16.100  8736  8744 W spanak.tt9.plus: Cleared Reference was only reachable from finalizer (only reported once)
+12-22 23:02:17.640  8736  8754 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:17.640  8736  8754 D tt9/sqlite.WordStore: Word Count: 4.
+12-22 23:02:17.640  8736  8754 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:02:17.640  8736  8754 D tt9/sqlite.WordStore: [g, h, i, í]
+12-22 23:02:17.643  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:17.643  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:17.643  8736  8759 D tt9/MindReader: Time: 5 ms
+12-22 23:02:17.643  8736  8759 D tt9/MindReader: [he, hay, hoy, has, ha]
+12-22 23:02:18.670  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:18.689  8736  8736 D tt9/ModeWords: Not recomposing invalid word: ''
+12-22 23:02:18.904  6062  6062 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.tt9plus.testhost>
+12-22 23:02:19.153  8736  8736 D tt9/ModeWords: Not recomposing invalid word: ''
+12-22 23:02:19.506  3314  4457 V SplashScreenExceptionList: SplashScreen checking exception for package com.tt9plus.testhost (target sdk:34) -> false
+12-22 23:02:19.507  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@73fefc0 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=189238 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@fc5c4f9} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{aceec3e com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:19.508  3314  4457 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:02:19.532  3314  5235 D CoreBackPreview: Window{8218686 u0 Splash Screen com.tt9plus.testhost}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4f0ac9d, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:19.567  3314  3331 V WindowManager: Sent Transition #10 createdAt=12-22 23:02:19.504 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=189238 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{e02a46a com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:19.567  3314  3331 V WindowManager:     info={id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{52fe36b u0 com.tt9plus.testhost/.ChatActivity)/@0x94ce05e sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{5b9cc89 u0 com.tt9plus.testhost/.ChatActivity)/@0x220ad3e sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:19.568  3515  3550 V WindowManagerShell: onTransitionReady android.os.BinderProxy@73fefc0: {id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{52fe36b u0 com.tt9plus.testhost/.ChatActivity)/@0xc24de69 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{5b9cc89 u0 com.tt9plus.testhost/.ChatActivity)/@0x5ace0ee sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:19.568  3515  3550 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{52fe36b u0 com.tt9plus.testhost/.ChatActivity)/@0xc24de69 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{5b9cc89 u0 com.tt9plus.testhost/.ChatActivity)/@0x5ace0ee sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:19.568  3515  3550 V WindowManagerShell: start default transition animation, info = {id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{52fe36b u0 com.tt9plus.testhost/.ChatActivity)/@0xc24de69 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{5b9cc89 u0 com.tt9plus.testhost/.ChatActivity)/@0x5ace0ee sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:19.603  3314  4022 D CoreBackPreview: Window{7c354e3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9347d5b, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:19.641  3314  4022 W FillRequestEventLogger: Couldn't find packageName: io.github.sspanak.tt9.plus
+12-22 23:02:19.756  3314  3331 I ActivityTaskManager: Displayed com.tt9plus.testhost/.ChatActivity for user 0: +251ms
+12-22 23:02:19.882  3314  5235 D ContentCapturePerUserService: Notified activity assist data for activity: Token{c709ec8 ActivityRecord{52fe36b u0 com.tt9plus.testhost/.ChatActivity t7}} without a session Id
+12-22 23:02:19.912  6062  6062 I ImeTracker: com.tt9plus.testhost:5d3018c8: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-22 23:02:19.912  6062  6062 I ImeTracker: com.tt9plus.testhost:5d3018c8: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 23:02:20.119  3314  5228 D CoreBackPreview: Window{c8183c1 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f3bf6a, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:20.119  3314  5228 D CoreBackPreview: Window{7c354e3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@216fc5b, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:20.119  3314  5234 D CoreBackPreview: Window{8218686 u0 Splash Screen com.tt9plus.testhost}: Setting back callback null
+12-22 23:02:20.125  3314  5237 I ImeTracker: com.tt9plus.testhost:737e9ac3: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-22 23:02:20.133  3314  4022 W InputManager-JNI: Input channel object '8218686 Splash Screen com.tt9plus.testhost (client)' was disposed without first being removed with the input manager!
+12-22 23:02:20.138  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:20.138  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:20.193  8736  8736 W tt9/InputConnectionAsync: GET_EXTRACTED_TEXT timed out
+12-22 23:02:20.194  8736  8736 I tt9/MAIN: ===> Start Up; packageName: com.tt9plus.testhost inputType: 180225 actionId: 0 imeOptions: 1207959557 privateImeOptions: null extras: null
+12-22 23:02:20.248  8736  8736 W tt9/InputConnectionAsync: GET_TEXT_AFTER_CURSOR timed out
+12-22 23:02:20.297  3314  4196 W InputManager-JNI: Input channel object 'c8183c1 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity (client)' was disposed without first being removed with the input manager!
+12-22 23:02:20.300  8736  8736 W tt9/InputConnectionAsync: GET_TEXT_BEFORE_CURSOR timed out
+12-22 23:02:20.324  3314  5235 I WindowManager: setOnBackInvokedCallback(): No window state for package:com.tt9plus.testhost
+12-22 23:02:20.324  3314  5235 D CoreBackPreview: Window{7c354e3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ec4ee09, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:20.328  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:20.328  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:20.328  8736  8759 D tt9/MindReader: Time: 0 ms
+12-22 23:02:20.328  8736  8759 D tt9/MindReader: No words
+12-22 23:02:20.428  8736  8736 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:02:20.442  8736  8843 D tt9/WordPairStore: Loaded 0 word pairs for language: 453
+12-22 23:02:20.442  8736  8843 D tt9/WordPairStore: Loaded 0 word pairs for language: 628325
+12-22 23:02:20.442  8736  8843 D tt9/WordPairStore: Total 0 word pairs loaded in 1 ms
+12-22 23:02:20.455  3314  4457 D CoreBackPreview: Window{7c354e3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e56480e, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:20.467  8736  8872 D ProfileInstaller: Installing profile for io.github.sspanak.tt9.plus
+12-22 23:02:20.495  6062  6062 I ImeTracker: com.tt9plus.testhost:737e9ac3: onShown
+12-22 23:02:21.474  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:21.474  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:21.474  8736  8759 D tt9/MindReader: Time: 1 ms
+12-22 23:02:21.474  8736  8759 D tt9/MindReader: [por, qué, se, quiero, si]
+12-22 23:02:21.474  8736  8843 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:21.474  8736  8843 D tt9/sqlite.WordStore: Word Count: 4.
+12-22 23:02:21.474  8736  8843 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:02:21.474  8736  8843 D tt9/sqlite.WordStore: [p, q, r, s]
+12-22 23:02:21.661  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:21.666  8736  8754 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:21.666  8736  8754 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:02:21.666  8736  8754 D tt9/sqlite.WordStore: Time: 10 ms (positions: 10 ms, words: 0 ms).
+12-22 23:02:21.666  8736  8754 D tt9/sqlite.WordStore: [so, ro, por, sos, pop, rob, son, soc, sol, ron, roa, roe, Roi, rol, pon, Roc, roé, roí, Pol, roo]
+12-22 23:02:21.782  8736  8843 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:21.782  8736  8843 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:02:21.782  8736  8843 D tt9/sqlite.WordStore: Time: 4 ms (positions: 3 ms, words: 1 ms).
+12-22 23:02:21.782  8736  8843 D tt9/sqlite.WordStore: [por, sos, pop, pos, SMS, sor, ros, ropa, rosa, sopa, sosa, popa, posa, sora, rora, sopá, rosá, rorá, posá, popá]
+12-22 23:02:22.967  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:22.967  8736  8759 D tt9/MindReader: context: raw=".Por", tokens=[., Por]
+12-22 23:02:22.967  8736  8759 D tt9/MindReader: Time: 1 ms
+12-22 23:02:22.967  8736  8759 D tt9/MindReader: No words
+12-22 23:02:22.974  8736  8736 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:02:23.025  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:23.025  8736  8759 D tt9/MindReader: context: raw=".Por", tokens=[., Por]
+12-22 23:02:23.025  8736  8759 D tt9/MindReader: Time: 1 ms
+12-22 23:02:23.025  8736  8759 D tt9/MindReader: [qué, favor, eso, fin, supuesto, cierto, la, cuánto]
+12-22 23:02:23.914  3314  5234 V SplashScreenExceptionList: SplashScreen checking exception for package com.tt9plus.testhost (target sdk:34) -> false
+12-22 23:02:23.916  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@f388511 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=193644 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@fc20676} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{8d8e477 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:23.916  3314  5234 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:02:23.996  3314  5235 D CoreBackPreview: Window{7cae56e u0 Splash Screen com.tt9plus.testhost}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@743ea7a, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:24.048  3314  3331 V WindowManager: Sent Transition #11 createdAt=12-22 23:02:23.910 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=193644 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{148855d com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:24.048  3314  3331 V WindowManager:     info={id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c067fb3 u0 com.tt9plus.testhost/.ChatActivity)/@0x785c607 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{52fe36b u0 com.tt9plus.testhost/.ChatActivity)/@0x94ce05e sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:24.050  3515  3550 V WindowManagerShell: onTransitionReady android.os.BinderProxy@f388511: {id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c067fb3 u0 com.tt9plus.testhost/.ChatActivity)/@0x715d967 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{52fe36b u0 com.tt9plus.testhost/.ChatActivity)/@0x9352314 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:24.051  3515  3550 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c067fb3 u0 com.tt9plus.testhost/.ChatActivity)/@0x715d967 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{52fe36b u0 com.tt9plus.testhost/.ChatActivity)/@0x9352314 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:24.051  3515  3550 V WindowManagerShell: start default transition animation, info = {id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c067fb3 u0 com.tt9plus.testhost/.ChatActivity)/@0x715d967 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{52fe36b u0 com.tt9plus.testhost/.ChatActivity)/@0x9352314 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:24.063  3314  4196 D CoreBackPreview: Window{ef8a688 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ff1861e, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:24.154  3314  5231 W FillRequestEventLogger: Couldn't find packageName: io.github.sspanak.tt9.plus
+12-22 23:02:24.240  3314  3331 I ActivityTaskManager: Displayed com.tt9plus.testhost/.ChatActivity for user 0: +330ms
+12-22 23:02:24.428  3314  5231 D ContentCapturePerUserService: Notified activity assist data for activity: Token{11f1970 ActivityRecord{c067fb3 u0 com.tt9plus.testhost/.ChatActivity t7}} without a session Id
+12-22 23:02:24.428  6062  6062 I ImeTracker: com.tt9plus.testhost:d53ded87: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-22 23:02:24.428  6062  6062 I ImeTracker: com.tt9plus.testhost:d53ded87: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 23:02:24.768  3314  5231 D CoreBackPreview: Window{7cae56e u0 Splash Screen com.tt9plus.testhost EXITING}: Setting back callback null
+12-22 23:02:24.769  3314  4196 D CoreBackPreview: Window{7c354e3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8071082, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:24.769  3314  4196 D CoreBackPreview: Window{ef8a688 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@895d393, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:24.772  3314  4196 W InputManager-JNI: Input channel object '7cae56e Splash Screen com.tt9plus.testhost (client)' was disposed without first being removed with the input manager!
+12-22 23:02:24.785  3314  5228 I ImeTracker: com.tt9plus.testhost:b873553b: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-22 23:02:24.793  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:24.793  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:24.794  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:24.865  8736  8736 W tt9/InputConnectionAsync: GET_EXTRACTED_TEXT timed out
+12-22 23:02:24.868  8736  8736 I tt9/MAIN: ===> Start Up; packageName: com.tt9plus.testhost inputType: 180225 actionId: 0 imeOptions: 1207959557 privateImeOptions: null extras: null
+12-22 23:02:24.928  8736  8736 W tt9/InputConnectionAsync: GET_TEXT_AFTER_CURSOR timed out
+12-22 23:02:24.973  3314  4196 D CoreBackPreview: Window{7c354e3 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback null
+12-22 23:02:24.973  3314  4196 W InputManager-JNI: Input channel object '7c354e3 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity (client)' was disposed without first being removed with the input manager!
+12-22 23:02:24.980  8736  8736 W tt9/InputConnectionAsync: GET_TEXT_BEFORE_CURSOR timed out
+12-22 23:02:24.985  3314  5228 D CoreBackPreview: Window{ef8a688 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@44ed3e7, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:25.068  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:25.068  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:25.068  8736  8759 D tt9/MindReader: Time: 13 ms
+12-22 23:02:25.068  8736  8759 D tt9/MindReader: No words
+12-22 23:02:25.155  8736  8736 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:02:25.170  8736  8843 D tt9/WordPairStore: Loaded 0 word pairs for language: 453
+12-22 23:02:25.170  8736  8843 D tt9/WordPairStore: Loaded 0 word pairs for language: 628325
+12-22 23:02:25.170  8736  8843 D tt9/WordPairStore: Total 0 word pairs loaded in 0 ms
+12-22 23:02:25.179  3314  5231 D CoreBackPreview: Window{ef8a688 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e289e32, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:25.223  8736  8736 D tt9/MAIN: Not a zombie after 2 checks
+12-22 23:02:25.237  6062  6062 I ImeTracker: com.tt9plus.testhost:b873553b: onShown
+12-22 23:02:25.517  6062  6062 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.tt9plus.testhost>
+12-22 23:02:26.430  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:26.430  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:26.430  8736  8759 D tt9/MindReader: Time: 0 ms
+12-22 23:02:26.430  8736  8759 D tt9/MindReader: [he, hay, hoy, has, ha]
+12-22 23:02:26.431  8736  8754 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:26.431  8736  8754 D tt9/sqlite.WordStore: Word Count: 4.
+12-22 23:02:26.431  8736  8754 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:02:26.431  8736  8754 D tt9/sqlite.WordStore: [g, h, i, í]
+12-22 23:02:26.581  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:26.582  8736  8843 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:26.582  8736  8843 D tt9/sqlite.WordStore: Word Count: 13.
+12-22 23:02:26.582  8736  8843 D tt9/sqlite.WordStore: Time: 1 ms (positions: 0 ms, words: 1 ms).
+12-22 23:02:26.582  8736  8843 D tt9/sqlite.WordStore: [in, Ion, gob, hno, iOS, hoy, hna, INE, ing, gol, ión, imp, hoz]
+12-22 23:02:26.782  8736  8754 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:26.782  8736  8754 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:02:26.782  8736  8754 D tt9/sqlite.WordStore: Time: 1 ms (positions: 1 ms, words: 0 ms).
+12-22 23:02:26.782  8736  8754 D tt9/sqlite.WordStore: [gol, hola, hoja, gola, golf, golfa, golea, hojeé, hojea, holeé, holeá, holee, holea, hojee, hojas, hojeá, goleé, holco, golas, goleá]
+12-22 23:02:26.860  8736  8754 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:26.860  8736  8754 D tt9/sqlite.WordStore: Word Count: 8.
+12-22 23:02:26.860  8736  8754 D tt9/sqlite.WordStore: Time: 1 ms (positions: 1 ms, words: 0 ms).
+12-22 23:02:26.860  8736  8754 D tt9/sqlite.WordStore: [hola, hoja, gola, hojas, holco, golas, holcos, golazo]
+12-22 23:02:27.891  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:27.891  8736  8759 D tt9/MindReader: context: raw=".Hola", tokens=[., Hola]
+12-22 23:02:27.891  8736  8759 D tt9/MindReader: Time: 0 ms
+12-22 23:02:27.891  8736  8759 D tt9/MindReader: No words
+12-22 23:02:27.893  8736  8736 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:02:27.954  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:27.954  8736  8759 D tt9/MindReader: context: raw=".Hola", tokens=[., Hola]
+12-22 23:02:27.954  8736  8759 D tt9/MindReader: Time: 0 ms
+12-22 23:02:27.954  8736  8759 D tt9/MindReader: [a, tío, guapa, por, que, de, y, la]
+12-22 23:02:29.227  3314  3624 V SplashScreenExceptionList: SplashScreen checking exception for package com.tt9plus.testhost (target sdk:34) -> false
+12-22 23:02:29.228  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@b242bae TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=198959 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a49cd4f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{814acdc com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:29.229  3314  3624 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:02:29.271  3314  5228 D CoreBackPreview: Window{83407cc u0 Splash Screen com.tt9plus.testhost}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8237b1b, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:29.298  3314  3331 V WindowManager: Sent Transition #12 createdAt=12-22 23:02:29.225 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=198959 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{2b105f6 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:29.298  3314  3331 V WindowManager:     info={id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{8345159 u0 com.tt9plus.testhost/.ChatActivity)/@0x87fd4b8 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c067fb3 u0 com.tt9plus.testhost/.ChatActivity)/@0x785c607 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:29.300  3515  3550 V WindowManagerShell: onTransitionReady android.os.BinderProxy@b242bae: {id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{8345159 u0 com.tt9plus.testhost/.ChatActivity)/@0x9cb050c sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c067fb3 u0 com.tt9plus.testhost/.ChatActivity)/@0xa42fe55 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:29.300  3515  3550 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{8345159 u0 com.tt9plus.testhost/.ChatActivity)/@0x9cb050c sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c067fb3 u0 com.tt9plus.testhost/.ChatActivity)/@0xa42fe55 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:29.300  3515  3550 V WindowManagerShell: start default transition animation, info = {id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{8345159 u0 com.tt9plus.testhost/.ChatActivity)/@0x9cb050c sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c067fb3 u0 com.tt9plus.testhost/.ChatActivity)/@0xa42fe55 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:29.359  3314  4457 D CoreBackPreview: Window{7ac06cd u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2aefbfc, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:29.366  3314  4022 W FillRequestEventLogger: Couldn't find packageName: io.github.sspanak.tt9.plus
+12-22 23:02:29.473  3314  3331 I ActivityTaskManager: Displayed com.tt9plus.testhost/.ChatActivity for user 0: +248ms
+12-22 23:02:29.516  3314  3624 D ContentCapturePerUserService: Notified activity assist data for activity: Token{2e5f11e ActivityRecord{8345159 u0 com.tt9plus.testhost/.ChatActivity t7}} without a session Id
+12-22 23:02:29.582  6062  6062 I ImeTracker: com.tt9plus.testhost:fadc6dbc: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-22 23:02:29.584  6062  6062 I ImeTracker: com.tt9plus.testhost:fadc6dbc: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 23:02:29.758  3314  4022 I ImeTracker: com.tt9plus.testhost:4be47223: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-22 23:02:29.760  3314  3624 D CoreBackPreview: Window{ef8a688 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1c4e7b8, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:29.762  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:29.762  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:29.764  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:29.767  3314  3624 D CoreBackPreview: Window{7ac06cd u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@19e39c9, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:29.785  3314  4196 D CoreBackPreview: Window{83407cc u0 Splash Screen com.tt9plus.testhost EXITING}: Setting back callback null
+12-22 23:02:29.794  3314  4196 W InputManager-JNI: Input channel object '83407cc Splash Screen com.tt9plus.testhost (client)' was disposed without first being removed with the input manager!
+12-22 23:02:29.809  8736  8736 I tt9/MAIN: ===> Start Up; packageName: com.tt9plus.testhost inputType: 180225 actionId: 0 imeOptions: 1207959557 privateImeOptions: null extras: null
+12-22 23:02:29.864  8736  8736 W tt9/InputConnectionAsync: GET_TEXT_AFTER_CURSOR timed out
+12-22 23:02:29.883  3314  4022 D CoreBackPreview: Window{7ac06cd u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bb31e7, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:29.919  8736  8736 W tt9/InputConnectionAsync: GET_TEXT_BEFORE_CURSOR timed out
+12-22 23:02:29.937  3314  4196 D CoreBackPreview: Window{ef8a688 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback null
+12-22 23:02:29.947  3314  5235 W InputManager-JNI: Input channel object 'ef8a688 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity (client)' was disposed without first being removed with the input manager!
+12-22 23:02:29.972  8736  8736 W tt9/InputConnectionAsync: GET_TEXT_BEFORE_CURSOR timed out
+12-22 23:02:30.017  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:30.017  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:30.017  8736  8759 D tt9/MindReader: Time: 0 ms
+12-22 23:02:30.017  8736  8759 D tt9/MindReader: No words
+12-22 23:02:30.107  8736  8736 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:02:30.123  8736  8843 D tt9/WordPairStore: Loaded 0 word pairs for language: 453
+12-22 23:02:30.124  8736  8843 D tt9/WordPairStore: Loaded 0 word pairs for language: 628325
+12-22 23:02:30.124  8736  8843 D tt9/WordPairStore: Total 0 word pairs loaded in 1 ms
+12-22 23:02:30.157  3314  3327 D CoreBackPreview: Window{7ac06cd u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dff0583, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:30.188  6062  6062 I ImeTracker: com.tt9plus.testhost:4be47223: onShown
+12-22 23:02:30.736  6062  6062 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.tt9plus.testhost>
+12-22 23:02:31.258  8736  8843 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:31.258  8736  8843 D tt9/sqlite.WordStore: Word Count: 3.
+12-22 23:02:31.258  8736  8843 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:02:31.258  8736  8843 D tt9/sqlite.WordStore: [j, k, l]
+12-22 23:02:31.258  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:31.258  8736  8759 D tt9/MindReader: context: raw=".estoy hasta", tokens=[., estoy, hasta]
+12-22 23:02:31.258  8736  8759 D tt9/MindReader: Time: 1 ms
+12-22 23:02:31.258  8736  8759 D tt9/MindReader: [los, las, la, luego, lo]
+12-22 23:02:31.467  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:31.472  8736  8754 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:31.472  8736  8754 D tt9/sqlite.WordStore: Word Count: 12.
+12-22 23:02:31.472  8736  8754 D tt9/sqlite.WordStore: Time: 1 ms (positions: 1 ms, words: 0 ms).
+12-22 23:02:31.472  8736  8754 D tt9/sqlite.WordStore: [lo, km, jo, loa, Jon, loc, loe, loo, loá, loé, loó, los]
+12-22 23:02:31.582  8736  8843 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:31.582  8736  8843 D tt9/sqlite.WordStore: Word Count: 20.
+12-22 23:02:31.582  8736  8843 D tt9/sqlite.WordStore: Time: 2 ms (positions: 2 ms, words: 0 ms).
+12-22 23:02:31.582  8736  8843 D tt9/sqlite.WordStore: [los, José, Lora, Jose, losa, lord, josa, Lope, loro, jora, lose, jopo, jopa, losé, loso, losá, jope, losó, jopá, jopé]
+12-22 23:02:32.705  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:32.705  8736  8759 D tt9/MindReader: context: raw=".estoy hasta los", tokens=[., estoy, hasta, los]
+12-22 23:02:32.705  8736  8759 D tt9/MindReader: Time: 1 ms
+12-22 23:02:32.705  8736  8759 D tt9/MindReader: No words
+12-22 23:02:32.705  8736  8736 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:02:32.774  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:32.774  8736  8759 D tt9/MindReader: context: raw=".estoy hasta los", tokens=[., estoy, hasta, los]
+12-22 23:02:32.774  8736  8759 D tt9/MindReader: Time: 2 ms
+12-22 23:02:32.774  8736  8759 D tt9/MindReader: [huevos, cien, huesos, dientes, niños, hombres, tres, de]
+12-22 23:02:33.531  3314  3327 V SplashScreenExceptionList: SplashScreen checking exception for package com.tt9plus.testhost (target sdk:34) -> false
+12-22 23:02:33.532  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@ce9da45 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=203263 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@671259a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{6be1ecb com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:33.533  3314  3327 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:02:33.566  3314  4457 D CoreBackPreview: Window{31ea9f4 u0 Splash Screen com.tt9plus.testhost}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ca58163, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:33.606  3314  3624 D CoreBackPreview: Window{a39b619 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dc1438c, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:33.615  3314  3331 V WindowManager: Sent Transition #13 createdAt=12-22 23:02:33.529 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=203263 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{15e63b6 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:33.615  3314  3331 V WindowManager:     info={id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bd86be1 u0 com.tt9plus.testhost/.ChatActivity)/@0xe050c78 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{8345159 u0 com.tt9plus.testhost/.ChatActivity)/@0x87fd4b8 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:33.616  3515  3550 V WindowManagerShell: onTransitionReady android.os.BinderProxy@ce9da45: {id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bd86be1 u0 com.tt9plus.testhost/.ChatActivity)/@0xd9bb131 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{8345159 u0 com.tt9plus.testhost/.ChatActivity)/@0x82d9016 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:33.617  3515  3550 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bd86be1 u0 com.tt9plus.testhost/.ChatActivity)/@0xd9bb131 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{8345159 u0 com.tt9plus.testhost/.ChatActivity)/@0x82d9016 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:33.617  3515  3550 V WindowManagerShell: start default transition animation, info = {id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bd86be1 u0 com.tt9plus.testhost/.ChatActivity)/@0xd9bb131 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{8345159 u0 com.tt9plus.testhost/.ChatActivity)/@0x82d9016 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:33.619  3314  3624 W FillRequestEventLogger: Couldn't find packageName: io.github.sspanak.tt9.plus
+12-22 23:02:33.670  3314  3331 I ActivityTaskManager: Displayed com.tt9plus.testhost/.ChatActivity for user 0: +134ms
+12-22 23:02:33.713  3314  3327 D ContentCapturePerUserService: Notified activity assist data for activity: Token{d0aad06 ActivityRecord{bd86be1 u0 com.tt9plus.testhost/.ChatActivity t7}} without a session Id
+12-22 23:02:33.816  6062  6062 I ImeTracker: com.tt9plus.testhost:8cd516b9: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-22 23:02:33.816  6062  6062 I ImeTracker: com.tt9plus.testhost:8cd516b9: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 23:02:34.104  3314  5228 D CoreBackPreview: Window{7ac06cd u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@142338e, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:34.105  3314  5228 D CoreBackPreview: Window{a39b619 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2b967af, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:34.106  3314  5228 I ImeTracker: com.tt9plus.testhost:1b938054: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-22 23:02:34.109  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:34.109  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:34.109  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:34.153  3314  4022 W InputManager-JNI: Input channel object '31ea9f4 Splash Screen com.tt9plus.testhost (client)' was disposed without first being removed with the input manager!
+12-22 23:02:34.163  8736  8736 W tt9/InputConnectionAsync: GET_EXTRACTED_TEXT timed out
+12-22 23:02:34.164  8736  8736 I tt9/MAIN: ===> Start Up; packageName: com.tt9plus.testhost inputType: 180225 actionId: 0 imeOptions: 1207959557 privateImeOptions: null extras: null
+12-22 23:02:34.215  8736  8736 W tt9/InputConnectionAsync: GET_TEXT_AFTER_CURSOR timed out
+12-22 23:02:34.290  8736  8736 W tt9/InputConnectionAsync: GET_TEXT_BEFORE_CURSOR timed out
+12-22 23:02:34.311  3314  5228 D CoreBackPreview: Window{a39b619 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4f61fc0, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:34.315  3314  5228 D CoreBackPreview: Window{7ac06cd u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback null
+12-22 23:02:34.324  3314  5228 W InputManager-JNI: Input channel object '7ac06cd com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity (client)' was disposed without first being removed with the input manager!
+12-22 23:02:34.334  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:34.334  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:34.334  8736  8759 D tt9/MindReader: Time: 2 ms
+12-22 23:02:34.334  8736  8759 D tt9/MindReader: No words
+12-22 23:02:34.385  8736  8736 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:02:34.401  8736  8843 D tt9/WordPairStore: Loaded 0 word pairs for language: 453
+12-22 23:02:34.401  8736  8843 D tt9/WordPairStore: Loaded 0 word pairs for language: 628325
+12-22 23:02:34.402  8736  8843 D tt9/WordPairStore: Total 0 word pairs loaded in 1 ms
+12-22 23:02:34.415  3314  4457 D CoreBackPreview: Window{a39b619 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2fd77ec, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:34.462  6062  6062 I ImeTracker: com.tt9plus.testhost:1b938054: onShown
+12-22 23:02:34.810  8736  8736 D tt9/MAIN: Not a zombie after 2 checks
+12-22 23:02:35.481  6062  6062 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.tt9plus.testhost>
+12-22 23:02:35.962  8736  8736 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:02:36.203  8736  8759 D tt9/LanguageModels: Loaded language model: languages/ngrams/en-lm.bin in 232 ms
+12-22 23:02:36.219  8736  8759 D tt9/MindReaderStore: Saved mind reading data for: Español. Time: 13 ms (N-grams: 0 ms, tokens: 0 ms).
+12-22 23:02:36.220  8736  8759 D tt9/MindReaderStore: Loaded 15 tokens for English in 0 ms.
+12-22 23:02:36.229  8736  8759 D tt9/MindReaderStore: Loaded 0 N-grams for English in 0 ms.
+12-22 23:02:36.230  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:36.230  8736  8759 D tt9/MindReader: Language changed from Español to English. Time: 24 ms
+12-22 23:02:36.230  8736  8759 D tt9/MindReaderStore: Saved mind reading data for: English. Time: 0 ms (N-grams: 0 ms, tokens: 0 ms).
+12-22 23:02:36.230  8736  8759 D tt9/MindReader: Removed 0 factory N-grams for English. Remaining: 0
+12-22 23:02:36.232  8736  8744 I spanak.tt9.plus: Background concurrent copying GC freed 784370(21MB) AllocSpace objects, 13(2304KB) LOS objects, 42% free, 32MB/56MB, paused 47us,12us total 145.167ms
+12-22 23:02:38.329  3314  4022 W NotificationService: Toast already killed. pkg=io.github.sspanak.tt9.plus token=android.os.BinderProxy@731da5d
+12-22 23:02:38.678  8736  8736 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:02:38.684  3314  4022 I NotificationService: cancelToast pkg=io.github.sspanak.tt9.plus token=android.os.BinderProxy@731da5d
+12-22 23:02:38.684  3314  4022 W NotificationService: Toast already cancelled. pkg=io.github.sspanak.tt9.plus token=android.os.BinderProxy@731da5d
+12-22 23:02:38.687  8736  8759 D tt9/MindReaderStore: Saved mind reading data for: English. Time: 1 ms (N-grams: 0 ms, tokens: 0 ms).
+12-22 23:02:38.765  8736  8759 D tt9/MindReaderStore: Loaded 8046 tokens for Español in 77 ms.
+12-22 23:02:38.765  8736  8759 D tt9/MindReaderStore: Loaded 7 N-grams for Español in 0 ms.
+12-22 23:02:38.765  8736  8759 D tt9/MindReader: Language changed from English to Español. Time: 79 ms
+12-22 23:02:40.436  6062  6062 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.tt9plus.testhost>
+12-22 23:02:40.983  8736  8843 D tt9/sqlite.WordStore: ===== Word Loading Summary =====
+12-22 23:02:40.983  8736  8843 D tt9/sqlite.WordStore: Word Count: 4.
+12-22 23:02:40.983  8736  8843 D tt9/sqlite.WordStore: Time: 0 ms (positions: 0 ms, words: 0 ms).
+12-22 23:02:40.983  8736  8843 D tt9/sqlite.WordStore: [g, h, i, í]
+12-22 23:02:40.983  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:40.983  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:40.983  8736  8759 D tt9/MindReader: Time: 1 ms
+12-22 23:02:40.983  8736  8759 D tt9/MindReader: [hola, he, hay, hoy, has]
+12-22 23:02:41.066  3314  4196 W NotificationService: Toast already killed. pkg=io.github.sspanak.tt9.plus token=android.os.BinderProxy@b7930c9
+12-22 23:02:41.967  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:42.005  8736  8736 D tt9/ModeWords: Not recomposing invalid word: ''
+12-22 23:02:42.475  8736  8736 D tt9/ModeWords: Not recomposing invalid word: ''
+12-22 23:02:42.657  3314  4457 V SplashScreenExceptionList: SplashScreen checking exception for package com.tt9plus.testhost (target sdk:34) -> false
+12-22 23:02:42.658  3515  3550 V WindowManagerShell: Transition requested: android.os.BinderProxy@175e436 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=212388 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@27ecf37} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{eab2ca4 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:42.661  3314  4457 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 23:02:42.709  3314  4022 D CoreBackPreview: Window{19b60e7 u0 Splash Screen com.tt9plus.testhost}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@50fcb3d, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:42.745  3314  3331 V WindowManager: Sent Transition #14 createdAt=12-22 23:02:42.654 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=com.tt9plus.testhost/.ChatActivity } baseActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} topActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} origActivity=null realActivity=ComponentInfo{com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity} numActivities=1 lastActiveTime=212388 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84b55e0 Task{3749324 #7 type=standard A=10192:com.tt9plus.testhost}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{bb2de39 com.tt9plus.testhost.ChatActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-22 23:02:42.745  3515  3550 V WindowManagerShell: onTransitionReady android.os.BinderProxy@175e436: {id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{f7981e8 u0 com.tt9plus.testhost/.ChatActivity)/@0x18506d4 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bd86be1 u0 com.tt9plus.testhost/.ChatActivity)/@0x9b0b07d sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:42.745  3314  3331 V WindowManager:     info={id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{f7981e8 u0 com.tt9plus.testhost/.ChatActivity)/@0xe332483 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bd86be1 u0 com.tt9plus.testhost/.ChatActivity)/@0xe050c78 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:42.745  3515  3550 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{f7981e8 u0 com.tt9plus.testhost/.ChatActivity)/@0x18506d4 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bd86be1 u0 com.tt9plus.testhost/.ChatActivity)/@0x9b0b07d sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:42.745  3515  3550 V WindowManagerShell: start default transition animation, info = {id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{f7981e8 u0 com.tt9plus.testhost/.ChatActivity)/@0x18506d4 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bd86be1 u0 com.tt9plus.testhost/.ChatActivity)/@0x9b0b07d sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-22 23:02:42.778  3314  5237 D CoreBackPreview: Window{bf985df u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aa2928a, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:42.848  3314  4196 W FillRequestEventLogger: Couldn't find packageName: io.github.sspanak.tt9.plus
+12-22 23:02:42.974  3314  3331 I ActivityTaskManager: Displayed com.tt9plus.testhost/.ChatActivity for user 0: +320ms
+12-22 23:02:43.069  3314  4457 D ContentCapturePerUserService: Notified activity assist data for activity: Token{dc13001 ActivityRecord{f7981e8 u0 com.tt9plus.testhost/.ChatActivity t7}} without a session Id
+12-22 23:02:43.069  6062  6062 I ImeTracker: com.tt9plus.testhost:8752dc61: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-22 23:02:43.070  6062  6062 I ImeTracker: com.tt9plus.testhost:8752dc61: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 23:02:43.314  3314  4457 D CoreBackPreview: Window{19b60e7 u0 Splash Screen com.tt9plus.testhost EXITING}: Setting back callback null
+12-22 23:02:43.315  3314  4196 W InputManager-JNI: Input channel object '19b60e7 Splash Screen com.tt9plus.testhost (client)' was disposed without first being removed with the input manager!
+12-22 23:02:43.414  3314  4196 D CoreBackPreview: Window{a39b619 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@222cf4, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:43.414  3314  4196 D CoreBackPreview: Window{a39b619 u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback null
+12-22 23:02:43.427  3314  4457 W InputManager-JNI: Input channel object 'a39b619 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity (client)' was disposed without first being removed with the input manager!
+12-22 23:02:43.438  3314  4457 I ImeTracker: com.tt9plus.testhost:6158a6dd: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-22 23:02:43.442  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:43.442  8736  8736 D tt9/MindReader: The current input field is not mind-readable.
+12-22 23:02:43.521  8736  8736 W tt9/InputConnectionAsync: GET_EXTRACTED_TEXT timed out
+12-22 23:02:43.526  8736  8736 I tt9/MAIN: ===> Start Up; packageName: com.tt9plus.testhost inputType: 180225 actionId: 0 imeOptions: 1207959557 privateImeOptions: null extras: null
+12-22 23:02:43.568  8736  8759 D tt9/MindReader: ===== Mind Reading Summary =====
+12-22 23:02:43.568  8736  8759 D tt9/MindReader: context: raw=".", tokens=[.]
+12-22 23:02:43.568  8736  8759 D tt9/MindReader: Time: 1 ms
+12-22 23:02:43.568  8736  8759 D tt9/MindReader: No words
+12-22 23:02:43.618  8736  8736 D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'
+12-22 23:02:43.635  8736  8754 D tt9/WordPairStore: Loaded 0 word pairs for language: 453
+12-22 23:02:43.635  8736  8754 D tt9/WordPairStore: Loaded 0 word pairs for language: 628325
+12-22 23:02:43.635  8736  8754 D tt9/WordPairStore: Total 0 word pairs loaded in 1 ms
+12-22 23:02:43.646  3314  4196 D CoreBackPreview: Window{bf985df u0 com.tt9plus.testhost/com.tt9plus.testhost.ChatActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@152268c, mPriority=0, mIsAnimationCallback=false}
+12-22 23:02:43.671  6062  6062 I ImeTracker: com.tt9plus.testhost:6158a6dd: onShown
+12-22 23:02:44.708  6062  6062 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.tt9plus.testhost>
+12-22 23:02:44.919  8736  8736 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:02:46.859  8736  8736 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:02:46.861  8736  8759 D tt9/MindReader: Mind reader context cleared
+12-22 23:02:48.106  8736  8736 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
+12-22 23:02:48.526  8736  8736 D tt9/MAIN: Not a zombie after 2 checks
+12-22 23:02:49.406  8736  8736 I tt9/ModeWords: Current word is empty or invalid. Nothing to accept.
