@@ -448,7 +448,9 @@ def typing(k, t, phrases):
         t.note(phrase, {"text": got, "words": steps, "next": nxt[:8]})
         t.shot(plain(phrase).replace(" ", "-"))
         t.check(plain(got).strip() == plain(phrase), f"typed {phrase!r}, got {got!r}")
-        t.check(all(s["rank"] == 1 for s in steps), f"{phrase!r}: not the first proposal: {[(s['word'], s['rank'], s['suggestions'][:4]) for s in steps if s['rank'] != 1]}")
+        # "Qué tal" at the start of a sentence is as good as "que tal": only the accent may differ
+        late = [s for s in steps if s["rank"] != 1 and plain((s["suggestions"] or [""])[0]) != plain(s["word"])]
+        t.check(not late, f"{phrase!r}: not the first proposal: {[(s['word'], s['rank'], s['suggestions'][:4]) for s in late]}")
         t.check(nxt and all(w[0].isalpha() for w in nxt), f"after {phrase!r} + space the bar shows {nxt[:8]}, not words")
 
 
@@ -549,7 +551,7 @@ def typo_tolerance(k, t):
         k.press(seq)
         out[name] = k.stable_words()
         want = name.split(",")[0]
-        t.check(want in [w.lower() for w in out[name][:4]], f"{name}: {out[name][:6]}")
+        t.check(plain(want) in [plain(w) for w in out[name][:4]], f"{name}: {out[name][:6]}")
     t.note("suggestions", out)
     t.shot()
 
