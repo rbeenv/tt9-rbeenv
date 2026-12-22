@@ -48,6 +48,15 @@ Fork personal de [Traditional T9](https://github.com/sspanak/tt9) (licencia Apac
 8. **Versión 5**
    - Arreglo de la palabra siguiente: en modo predictivo, el espacio se quedaba "pendiente" (mostrando la lista de la tecla 0) hasta la siguiente pulsación, y por ese camino TT9 nunca pedía la palabra siguiente. Ahora la barra espaciadora escribe el espacio al momento y las predicciones salen enseguida. Se puede desactivar en Modo predictivo → "El espacio se escribe al momento".
 
+9. **Versión 6**
+   - Palabra siguiente: modelo de lenguaje propio (hasta 4 palabras de contexto) entrenado con miles de frases en español y en inglés. Está en `app/languages/ngrams/{es,en}-lm.bin` (menos de 4 MB cada uno) y se genera con `scripts/lm/`. Con mensajes de chat de prueba en español, la palabra correcta está entre las 5 primeras el 40 % de las veces (v5: 5 %). Los mensajes de prueba los escribió la misma fuente que parte del entrenamiento, así que la cifra real puede ser algo menor.
+   - Corrección de teclas equivocadas: también tiene en cuenta las palabras anteriores.
+   - Idioma: español e inglés activados de serie. Se cambia deslizando la barra espaciadora o manteniendo la tecla T9, y se conserva al cambiar de campo o de aplicación.
+   - SYM abre un panel a pantalla de teclado con símbolos y emojis por pestañas (recientes, símbolos, caras, naturaleza, objetos, viajes y formas).
+   - Botones de la izquierda: se mantiene pulsado SYM y se abre la pantalla para elegir qué escribe cada uno al tocarlo y al mantenerlo (un signo, una palabra, una frase o un emoji).
+   - Ya no se pierden letras al escribir muy rápido ni en la primera palabra.
+   - Pruebas automáticas en un Android emulado (`tests/emulator/`, workflow `emulator-tests.yml`) con cada push a una rama `v6-*`.
+
 ## Resultados (simulación con el diccionario español de TT9)
 
 Palabras comunes con una tecla vecina mal pulsada:
