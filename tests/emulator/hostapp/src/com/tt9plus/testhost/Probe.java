@@ -11,6 +11,7 @@ import android.os.SystemClock;
 import android.util.Log;
 import android.view.InputDevice;
 import android.view.MotionEvent;
+import android.view.WindowInsets;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import android.view.inputmethod.BaseInputConnection;
@@ -158,9 +159,9 @@ public class Probe extends Instrumentation {
 		int hold = r.optInt("hold", 40);
 		int gap = r.optInt("gap", 120);
 		JSONArray downs = new JSONArray();
-		long next = SystemClock.uptimeMillis();
+		long start = SystemClock.uptimeMillis();
 		for (int i = 0; i < points.length(); i++) {
-			SystemClock.sleep(Math.max(0, next - SystemClock.uptimeMillis()));
+			SystemClock.sleep(Math.max(0, start + (long) i * gap - SystemClock.uptimeMillis()));
 			float x = (float) points.getJSONArray(i).getDouble(0);
 			float y = (float) points.getJSONArray(i).getDouble(1);
 			long down = SystemClock.uptimeMillis();
@@ -168,7 +169,6 @@ public class Probe extends Instrumentation {
 			touch(MotionEvent.ACTION_DOWN, down, x, y, false);
 			SystemClock.sleep(hold);
 			touch(MotionEvent.ACTION_UP, down, x, y, i == points.length() - 1);
-			next = down + gap;
 		}
 		return new JSONObject().put("downs", downs).put("hold", hold);
 	}
@@ -230,9 +230,12 @@ public class Probe extends Instrumentation {
 			if (clear) {
 				ChatActivity.changes.clear();
 			}
+			WindowInsets insets = activity.input.getRootWindowInsets();
 			out.put("input", describe(activity.input))
 				.put("second", describe(activity.second))
 				.put("focus", activity.second.hasFocus() ? "second" : "input")
+				.put("instance", ChatActivity.instances)
+				.put("ime", activity.hasWindowFocus() && insets != null && insets.isVisible(WindowInsets.Type.ime()))
 				.put("changes", changes);
 		});
 	}

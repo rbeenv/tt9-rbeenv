@@ -20,7 +20,7 @@ import traceback
 import unicodedata
 from pathlib import Path
 
-from device import (HOST, IME, IME_WINDOW, PKG, PREFS_ACTIVITY, Logcat, Probe, Screen,
+from device import (DATA, HOST, IME, IME_WINDOW, PKG, PREFS_ACTIVITY, PREFS_FILE, Logcat, Probe, Screen,
                     adb, edit_prefs, read_prefs, row_counts, shell)
 
 KEYS = {c: d for d, letters in {2: "abc", 3: "def", 4: "ghi", 5: "jkl", 6: "mno", 7: "pqrs", 8: "tuv", 9: "wxyz"}.items() for c in letters}
@@ -219,15 +219,33 @@ class Keyboard:
         if text2:
             args += f" --es text2 {shlex.quote(text2)}"
         for _ in range(3):
+            try:
+                previous = self.state()["instance"]
+            except RuntimeError:
+                previous = 0
             answer = shell(args)
-            if poll(lambda: self.screen().keyboard_shown, 8):
-                time.sleep(0.4)
+            if poll(lambda: self.ready(previous), 8):
                 self.state(clear=True)
                 return
             if not self.close_dialogs():
                 select_ime()
         s = self.screen()
         raise AssertionError(f"the keyboard does not appear; windows: {[(w['type'], w['pkg']) for w in s.windows]}; {answer[-300:]}")
+
+    def ready(self, previous_instance):
+        """The new screen is there, and its keyboard has stopped moving (it hides and shows again between screens)."""
+        def look():
+            try:
+                state = self.state()
+            except RuntimeError:
+                return None
+            key = self.screen().one("soft_key_5", pkg=PKG)
+            return key["b"] if key and state["ime"] and state["instance"] > previous_instance else None
+        first = look()
+        if not first:
+            return False
+        time.sleep(0.35)
+        return look() == first
 
     def close_dialogs(self):
         s = self.screen()
@@ -259,6 +277,17 @@ class Keyboard:
                 return {"seconds": round(time.time() - start, 1), "progress": seen[:3] + seen[-1:]}
             time.sleep(1)
         raise AssertionError(f"the dictionary did not load in {timeout} s; status: {self.status()!r}")
+
+    def wait_predictions(self, word="por", timeout=150):
+        """The keyboard learns its n-grams after the dictionary, in silence. Returns the seconds it took."""
+        start = time.time()
+        while time.time() - start < timeout:
+            self.open()
+            self.type_word(word)
+            if self.next_words():
+                return round(time.time() - start, 1)
+            time.sleep(1)
+        raise AssertionError(f"no next word is proposed after {timeout} s")
 
     def set_mode(self, mode):
         for _ in range(4):
@@ -350,6 +379,16 @@ def fresh_install_defaults(k, t):
 
 
 @test("fresh")
+def predictions_ready(k, t):
+    """How long after the dictionary has loaded the next word starts to be proposed."""
+    seconds = k.wait_predictions()
+    t.note("seconds_after_dictionary", seconds)
+    t.note("log", [x[31:] for x in k.r.log.since(0, r"Imported \d+ factory|Aborting MindReader")])
+    t.shot()
+    t.check(seconds <= 10, f"nothing is proposed for {seconds} s after the dictionary has loaded")
+
+
+@test("fresh")
 def enable_english_in_settings(k, t):
     """Settings > Languages: turn English on, like the user did."""
     t.note("before", read_prefs().get("pref_languages"))
@@ -423,12 +462,16 @@ def type_spanish(k, t):
 
 
 def probe(k, before, word, expected):
+    mark = k.r.log.mark()
     k.open(text=before)
     typed = k.type_word(word)
     words = k.next_words()
     shown = [w.lower() for w in words]
     hits = [w for w in expected.split() if w in shown]
-    return {"context": before + word, "typed_ok": typed["rank"] is not None, "suggestions": words,
+    lists = k.r.log.since(mark, r"MindReader: \[")
+    return {"context": before + word, "typed_ok": typed["rank"] is not None,
+            "typed": None if typed["rank"] == 1 else {x: typed[x] for x in ("rank", "suggestions", "composed")},
+            "suggestions": words, "all_guesses": lists[-1].split("MindReader: ", 1)[1][:600] if lists else "",
             "expected_any": expected.split(), "hits": hits, "best_rank": min((shown.index(h) + 1 for h in hits), default=None)}
 
 
@@ -508,15 +551,25 @@ def typo_tolerance(k, t):
 
 
 @test("fresh")
-def fast_typing(k, t):
+def fast_typing_80ms(k, t):
     """A sentence with a tap every 80 ms: no key may get lost. Measures the time from finger-up to text."""
+    fast(k, t, 80)
+
+
+@test("fresh")
+def fast_typing_150ms(k, t):
+    """The same at the speed of a quick person."""
+    fast(k, t, 150)
+
+
+def fast(k, t, gap):
     sentence = "hola que tal estas hoy vamos a comer en casa"
     k.open()
     k.press("4")  # warm up
     time.sleep(0.5)
     k.open()
     sequence = digits(sentence)
-    r = k.press(sequence, gap=80, hold=30)
+    r = k.press(sequence, gap=gap, hold=30)
     time.sleep(1.5)
     state = k.state()
     text = state["input"]["text"]
@@ -625,6 +678,47 @@ def language_long_press(k, t):
     t.note("log", [x[31:] for x in k.r.log.since(mark, r"tt9/") if not re.search(r"Heart|MindReader|Mind", x)][:40])
     langs = [s["lang"] for s in steps]
     t.check(langs in (["EN", "ES", "EN"], ["ES", "EN", "ES"]), f"holding 3 times gives {langs}")
+
+
+@test("fresh")
+def language_hold_like_a_finger(k, t):
+    """The hold that switches the language, as real fingers do it: short, moving a bit, in the middle of a word."""
+    k.open()
+    k.set_mode("T9")
+    key = k.node("soft_key_lf4")
+    width, height = key["b"][2] - key["b"][0], key.height
+    t.note("key_px", [width, height])
+    out = {}
+
+    def attempt(name, ms, dx=0, dy=0, before=None, needed=True):
+        k.open()
+        k.set_mode("T9")
+        if before:
+            k.press(before)
+            time.sleep(0.5)
+        was = k.lang()
+        x, y = k.node("soft_key_lf4").center
+        k.p.call("swipe", x1=x, y1=y, x2=x + dx, y2=y + dy, ms=ms)
+        time.sleep(1.0)
+        s = k.screen()
+        out[name] = {"from": was, "to": k.lang(s), "mode": k.mode(s), "ime_window": s.keyboard_shown,
+                     "windows": [w["pkg"] or w["title"] for w in s.windows if w["pkg"] != HOST]}
+        if needed:
+            t.check(out[name]["to"] and was != out[name]["to"], f"{name}: {was} -> {out[name]['to']}, mode {out[name]['mode']}")
+        if not s.keyboard_shown or not ime_selected():
+            t.shot(name.replace(" ", "-"))
+            k.p.call("back")
+            time.sleep(0.5)
+            select_ime()
+
+    attempt("350 ms", 350, needed=False)
+    attempt("500 ms", 500, needed=False)
+    attempt("700 ms", 700)
+    attempt("drifting 25 px down", 900, dy=25)
+    attempt("drifting 60 px down", 900, dy=60)
+    attempt("drifting 60 px left", 900, dx=-60)
+    attempt("in the middle of a word", 900, before="4652")
+    t.note("attempts", out)
 
 
 @test("fresh")
@@ -833,6 +927,27 @@ def landscape(k, t):
     t.check(k.space(), "the keyboard does not come back in portrait")
 
 
+@test("fresh")
+def predictions_survive_a_kill(k, t):
+    """Android kills the keyboard right after it has learned its n-grams: are they still there afterwards?"""
+    k.open()
+    if k.lang() == "EN":
+        k.set_lang("ES")
+    shell(f"am force-stop {PKG}")
+    shell(f"rm -f {DATA}/databases/tt9.mindreader.db*; sed -i '/mind_reader_factory_ngrams_revision/d' {PREFS_FILE}")
+    time.sleep(2)
+    select_ime()
+    t.note("seconds_to_learn", k.wait_predictions())
+    shell(f"kill -9 $(pidof {PKG})")
+    time.sleep(3)
+    select_ime()
+    try:
+        t.note("seconds_after_the_kill", k.wait_predictions(timeout=60))
+    except AssertionError as e:
+        t.check(False, f"after the kill: {e}")
+    t.shot()
+
+
 # ---- update over the public release ----
 
 @test("upgrade")
@@ -851,7 +966,7 @@ def old_release_in_use(k, t):
     k.set_lang("ES")
     time.sleep(12)  # the keyboard saves what it learned in the background
     k.r.before_upgrade = {"prefs": read_prefs(), "rows": row_counts()}
-    t.note("rows", k.r.before_upgrade["rows"])
+    t.note("rows", {x: n for x, n in k.r.before_upgrade["rows"].items() if n})
 
 
 @test("upgrade")
@@ -883,6 +998,9 @@ def works_after_upgrade(k, t):
     t.shot()
     t.note("dictionary", k.wait_dictionary())
     t.note("keyboard", k.describe())
+    seconds = k.wait_predictions()
+    t.note("seconds_until_predictions", seconds)
+    t.check(seconds <= 10, f"after the update nothing is proposed for {seconds} s")
     typing(k, t, ["hola"])
     r = probe(k, "estoy hasta ", "los", "huevos")
     t.note("hasta los", r)
@@ -977,7 +1095,7 @@ class Runner:
         if self.args.old_apk and Path(self.args.old_apk).exists():
             suites.append(("upgrade", self.args.old_apk))
         for suite, apk in suites:
-            tests = [x for x in TESTS if x["suite"] == suite and (not only or only.search(x["name"]) or x["name"] in ("fresh_install_defaults", "enable_english_in_settings", "old_release_in_use", "install_over_old_release"))]
+            tests = [x for x in TESTS if x["suite"] == suite and (not only or only.search(x["name"]) or x["name"] in ("fresh_install_defaults", "predictions_ready", "enable_english_in_settings", "old_release_in_use", "install_over_old_release"))]
             if only and not any(only.search(x["name"]) for x in tests):
                 continue
             try:

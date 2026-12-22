@@ -14,6 +14,7 @@ import java.util.ArrayList;
 /** A chat-like screen: a message box, a second field and a "send" button that clears the message. */
 public class ChatActivity extends Activity {
 	static volatile ChatActivity current;
+	static int instances = 0;
 	/** {uptimeMillis, text} of every change in the message box; main thread only */
 	static final ArrayList<Object[]> changes = new ArrayList<>();
 
@@ -55,6 +56,7 @@ public class ChatActivity extends Activity {
 		});
 
 		focus("second".equals(getIntent().getStringExtra("field")) ? second : input);
+		instances++;
 		current = this;
 	}
 
