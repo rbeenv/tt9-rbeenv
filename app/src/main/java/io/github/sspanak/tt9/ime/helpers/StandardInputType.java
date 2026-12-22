@@ -198,8 +198,9 @@ abstract public class StandardInputType {
 
 				// For all unknown input types, default to the alphabetic
 				// keyboard with no special features.
-				allowedModes.add(InputMode.MODE_123);
+				// TT9 Plus: the order of the mode key is T9 -> Abc -> 123
 				allowedModes.add(InputMode.MODE_ABC);
+				allowedModes.add(InputMode.MODE_123);
 
 				return allowedModes;
 		}

@@ -147,6 +147,9 @@ abstract public class BaseSwipeableKey extends BaseSoftKeyWithSideText {
 			case MotionEvent.ACTION_UP:
 				onRelease(event);
 				break;
+			case MotionEvent.ACTION_CANCEL:
+				cancelLongClick(); // TT9 Plus: e.g. when the touch turns into a system gesture
+				break;
 		}
 
 		return super.onTouch(v, event);

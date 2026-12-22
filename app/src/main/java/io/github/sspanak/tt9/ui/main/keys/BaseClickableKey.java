@@ -108,6 +108,10 @@ public class BaseClickableKey extends com.google.android.material.button.Materia
 				return release();
 			}
 			repeat = false;
+		} else if (action == MotionEvent.ACTION_CANCEL) {
+			// TT9 Plus: there will be no ACTION_UP, so stop repeating and do not ignore the next click
+			preventRepeat();
+			repeat = false;
 		}
 
 		return false;

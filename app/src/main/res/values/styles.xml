@@ -84,6 +84,20 @@
 		<item name="android:background">@color/keyboard_top_separator</item>
 	</style>
 
+	<!-- TT9 Plus: tabs of the symbol panel -->
+	<style name="TTheme.SymbolTab">
+		<item name="android:layout_width">0dp</item>
+		<item name="android:layout_height">match_parent</item>
+		<item name="android:layout_weight">1</item>
+		<item name="android:background">?android:attr/selectableItemBackground</item>
+		<item name="android:clickable">true</item>
+		<item name="android:focusable">false</item>
+		<item name="android:hapticFeedbackEnabled">false</item>
+		<item name="android:paddingTop">8dp</item>
+		<item name="android:paddingBottom">8dp</item>
+		<item name="android:scaleType">fitCenter</item>
+	</style>
+
 	<style name="TTheme.Bumper.TopSeparator" parent="TTheme.Keyboard.TopSeparator">
 		<item name="android:background">@color/keyboard_wrapper_top_separator</item>
 	</style>

@@ -6,6 +6,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,6 +27,8 @@ class MainLayoutNumpad extends MainLayoutClassic {
 	@NonNull private String lastFnKeyOrder = "";
 	private int lastLFnWrapperId = -1;
 	private int lastRFnWrapperId = -1;
+
+	@Nullable private SymbolPanel symbolPanel; // TT9 Plus
 
 
 	MainLayoutNumpad(TraditionalT9 tt9) {
@@ -265,6 +268,72 @@ class MainLayoutNumpad extends MainLayoutClassic {
 		}
 
 		return viewId != null ? viewId : -1;
+	}
+
+
+	/**
+	 * TT9 Plus: shows the symbol panel instead of everything else, without changing the keyboard height.
+	 */
+	@Override
+	boolean showSymbolPanel(int tab) {
+		if (view == null || view.findViewById(R.id.symbol_panel) == null) {
+			return false;
+		}
+
+		if (symbolPanel == null) {
+			symbolPanel = new SymbolPanel(tt9, view);
+		}
+
+		final int height = getKeyboardHeight();
+		toggleTextEditingColumns(false);
+		toggleKeys(false);
+		if (height > 0) {
+			setKeyboardHeight(height);
+		}
+		symbolPanel.show(tab);
+
+		return true;
+	}
+
+
+	@Override
+	boolean isSymbolPanelShown() {
+		return symbolPanel != null && symbolPanel.isShown();
+	}
+
+
+	@Override
+	protected boolean isFnPanelVisible() {
+		return super.isFnPanelVisible() || isSymbolPanelShown();
+	}
+
+
+	private void hideSymbolPanel() {
+		if (symbolPanel != null && symbolPanel.isShown()) {
+			symbolPanel.hide();
+			toggleKeys(true);
+		}
+	}
+
+
+	private void toggleKeys(boolean show) {
+		togglePanel(R.id.status_bar_container, show);
+		togglePanel(R.id.numpad_toolbar, show);
+		togglePanel(R.id.main_soft_keys, show);
+	}
+
+
+	@Override
+	void showKeyboard() {
+		hideSymbolPanel();
+		super.showKeyboard();
+	}
+
+
+	@Override
+	void showTextEditingPalette() {
+		hideSymbolPanel();
+		super.showTextEditingPalette();
 	}
 
 

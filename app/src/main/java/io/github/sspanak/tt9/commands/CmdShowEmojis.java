@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 import io.github.sspanak.tt9.R;
 import io.github.sspanak.tt9.ime.TraditionalT9;
 import io.github.sspanak.tt9.ime.modes.InputModeKind;
+import io.github.sspanak.tt9.ui.main.SymbolSets;
 
 public class CmdShowEmojis implements Command {
 	public static final String ID = "key_show_emojis";
@@ -14,6 +15,10 @@ public class CmdShowEmojis implements Command {
 
 
 	@Override public boolean isAvailable(@Nullable TraditionalT9 tt9) {
+		if (CmdShowSymbols.hasPanel(tt9)) {
+			return CmdShowSymbols.isPanelAvailable(tt9);
+		}
+
 		return
 			tt9 != null
 			&& isAvailableStd(tt9)
@@ -28,6 +33,10 @@ public class CmdShowEmojis implements Command {
 	public boolean run(@Nullable TraditionalT9 tt9) {
 		if (tt9 == null || !isAvailable(tt9)) {
 			return false;
+		}
+
+		if (CmdShowSymbols.showPanel(tt9, SymbolSets.TAB_SMILEYS)) { // TT9 Plus
+			return true;
 		}
 
 		if (!tt9.getInputMode().containsEmojis()) {

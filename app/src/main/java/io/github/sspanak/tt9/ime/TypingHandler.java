@@ -94,9 +94,7 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 		setInputField(field);
 
-		// 1. In case we are back from Settings screen, update the language list
-		// 2. If the connected app hints it is in a language different than the current one,
-		// we try to switch.
+		// In case we are back from Settings screen, update the language list
 		boolean languageChanged = determineLanguage();
 
 		// ignore multiple calls for the same field, caused by requestShowSelf() -> showWindow(),
@@ -304,6 +302,53 @@ public abstract class TypingHandler extends KeyPadHandler {
 	}
 
 
+	/**
+	 * TT9 Plus: finishes the word being typed and leaves no suggestions. The next-word predictions the
+	 * user has not selected are discarded.
+	 */
+	public void finishCurrentWord() {
+		suggestionOps.cancelDelayedAccept();
+
+		if (suggestionOps.containsOnlyGuesses()) {
+			discardGuesses();
+		} else {
+			mInputMode.onAcceptSuggestion(suggestionOps.acceptIncomplete());
+			suggestionOps.set(null);
+		}
+
+		mInputMode.reset();
+	}
+
+
+	protected void discardGuesses() {
+		if (settings.getMindReadingSortPredictionsLast()) {
+			suggestionOps.set(null);
+		} else {
+			suggestionOps.clear(); // the first guess is also in the text field, as composing text
+		}
+	}
+
+
+	/**
+	 * TT9 Plus: types a character from the symbol panel exactly as it is. Unlike onText(), it works in
+	 * all input modes and never adds or deletes spaces around it.
+	 */
+	public boolean onSymbol(@NonNull String symbol) {
+		if (symbol.isEmpty() || shouldBeOff()) {
+			return false;
+		}
+
+		finishCurrentWord();
+		resetKeyRepeat();
+		stopWaitingForSpaceTrimKey();
+		mindReader.clearContext();
+		textField.setText(symbol);
+		updateShiftStateDebounced(null, true, false);
+
+		return true;
+	}
+
+
 	@NonNull
 	protected String[] autoCorrectSpace(@Nullable String currentWord, @NonNull String[] surroundingChars, boolean isWordAcceptedManually, int nextKey) {
 		if (currentWord == null || currentWord.isEmpty() || !settings.isAutoAssistanceOn(mInputMode)) {
@@ -355,20 +400,19 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 	/**
 	 * determineLanguage
-	 * Restore the last language or auto-select a more appropriate one, if the application hints so.
+	 * Restore the last language selected by the user.
 	 * In case the settings are not valid, we will fall back to the default language.
 	 */
 	private boolean determineLanguage() {
+		settings.enableSpanishAndEnglishOnce(); // TT9 Plus
 		mEnabledLanguages = settings.getEnabledLanguageIds();
 
 		int oldLang = mLanguage != null ? mLanguage.getId() : -1;
 		mLanguage = LanguageCollection.getLanguage(settings.getInputLanguage());
 		validateLanguages();
 
-		Language appLanguage = textField.getLanguage(mEnabledLanguages);
-		if (appLanguage != null) {
-			mLanguage = appLanguage;
-		}
+		// TT9 Plus: the original switches to the language hinted by the app here. This silently undoes the
+		// choice of the user in every field with a hint, so we always keep the last selected language.
 
 		return oldLang != mLanguage.getId();
 	}

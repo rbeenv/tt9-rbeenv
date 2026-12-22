@@ -6,6 +6,7 @@ import android.util.TypedValue;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import io.github.sspanak.tt9.R;
@@ -33,9 +34,11 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 	public static final String DEFAULT_LFN_KEY_ORDER = "WXYZ";
 	public static final String DEFAULT_RFN_KEY_ORDER = "5438";
 
-	// TT9 Plus: user-defined keys. Format: "tap hold", e.g. "¡ !". "SYM" shows the symbol list.
+	// TT9 Plus: user-defined keys. Format: "tap hold", e.g. "¡ !". "SYM" opens the symbol panel.
 	public static final String CUSTOM_KEY_SYMBOLS = "SYM";
 	private static final String[] DEFAULT_CUSTOM_KEYS = { CUSTOM_KEY_SYMBOLS, "? …", "¿ ?", "¡ !" };
+
+	private static final int RECENT_SYMBOLS_MAX = 36;
 
 	public static final HashMap<Character, Integer> KEY_ORDER_MAP = new HashMap<>() {{
 		put('1', R.id.soft_key_wrapper_1);
@@ -74,6 +77,38 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 		final String value = prefs.getString("pref_custom_key_" + slot, DEFAULT_CUSTOM_KEYS[slot - 1]);
 		return value != null ? value : "";
 	}
+
+	@NonNull
+	public String getDefaultCustomKey(int slot) {
+		return slot < 1 || slot > DEFAULT_CUSTOM_KEYS.length ? "" : DEFAULT_CUSTOM_KEYS[slot - 1];
+	}
+
+
+	/**
+	 * TT9 Plus: the last used characters of the symbol panel, the most recent one first.
+	 */
+	@NonNull
+	public ArrayList<String> getRecentSymbols() {
+		final ArrayList<String> recent = new ArrayList<>();
+		for (String symbol : prefs.getString("pref_recent_symbols", "").split(" ")) {
+			if (!symbol.isEmpty()) {
+				recent.add(symbol);
+			}
+		}
+		return recent;
+	}
+
+
+	public void addRecentSymbol(@NonNull String symbol) {
+		final ArrayList<String> recent = getRecentSymbols();
+		recent.remove(symbol);
+		recent.add(0, symbol);
+		while (recent.size() > RECENT_SYMBOLS_MAX) {
+			recent.remove(recent.size() - 1);
+		}
+		getPrefsEditor().putString("pref_recent_symbols", String.join(" ", recent)).apply();
+	}
+
 
 	public boolean getAllowSystemTapSound() {
 		return prefs.getBoolean(SwitchAllowSystemTapSound.NAME, SwitchAllowSystemTapSound.DEFAULT);
