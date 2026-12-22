@@ -1,0 +1,187 @@
+name: Emulator tests
+
+# Builds the APK, uses it on an emulator like a person would (tests/emulator/run_tests.py) and puts
+# screenshots, logs and results into the branch "emulator-results". Never publishes a release:
+# that is only done by build-fork.yml, from master.
+on:
+  push:
+    branches:
+      - "v6-**"
+  workflow_dispatch:
+
+concurrency:
+  group: emulator-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # with pipefail
+
+env:
+  ORG_GRADLE_PROJECT_tt9Dictionaries: es,en
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    # The dictionaries of the other 50 languages (900 MB) never get into the APK: they are left out.
+    # The depth is the same as in build-fork.yml, because the version code is the number of commits.
+    - name: Checkout project sources
+      uses: actions/checkout@v5
+      with:
+        filter: blob:none
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /*
+          !/downloads/*
+          !/screenshots/*
+          !/fastlane/*
+          !/app/languages/dictionaries/*
+          /app/languages/dictionaries/es-*
+          /app/languages/dictionaries/en-*
+    - name: Setup Java
+      uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: 21
+
+    - name: Build the test host
+      run: |
+        tests/emulator/hostapp/build.sh host.apk
+
+    - name: Setup Gradle
+      uses: gradle/gradle-build-action@v3
+      with:
+        cache-read-only: false
+
+    - name: Install the signing key
+      env:
+        KEYSTORE_B64: ${{ secrets.TT9PLUS_KEYSTORE_B64 }}
+      run: |
+        if [ -z "$KEYSTORE_B64" ]; then
+          echo "::warning::Secret TT9PLUS_KEYSTORE_B64 missing: the update over the public release cannot work."
+        else
+          mkdir -p ~/.android
+          echo "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > ~/.android/debug.keystore
+        fi
+
+    # The other languages get an empty dictionary; build-fork.yml validates the real ones.
+    - name: Build APK
+      run: |
+        mkdir -p downloads
+        sed -n 's/^dictionaryFile: *//p' app/languages/definitions/*.yml | tr -d '\r' | while read -r f; do
+          [ -e "app/languages/dictionaries/$f" ] || touch "app/languages/dictionaries/$f"
+        done
+        ./gradlew --console=plain generateDocs buildDefinition buildDictionaryDownloads copyDownloadsToAssets assembleFullDebug -x validateLanguages 2>&1 | tee build.log
+        cp app/build/outputs/apk/full/debug/*.apk new.apk
+        ls -la new.apk
+
+    - name: Download the public release
+      run: curl -fsSL --retry 3 -o old.apk "https://github.com/${{ github.repository }}/releases/latest/download/TT9-Plus.apk" || echo "::warning::no public release"
+
+    - name: Keep the APKs for the tests
+      uses: actions/upload-artifact@v4
+      with:
+        name: apks
+        path: "*.apk"
+        compression-level: 0
+        retention-days: 3
+    - name: Keep the log of a failed build
+      if: failure()
+      run: |
+        mkdir -p out
+        [ ! -f build.log ] || tail -c 60000 build.log > out/build-apk.txt
+    - uses: actions/upload-artifact@v4
+      if: failure()
+      with:
+        name: results-build
+        path: out
+        retention-days: 3
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [typing, features, upgrade]
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        filter: blob:none
+        sparse-checkout: tests/emulator
+    - uses: actions/download-artifact@v4
+      with:
+        name: apks
+
+    - name: Enable KVM
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+        pip install --quiet --break-system-packages pillow
+        mkdir -p out
+
+    # Pixel 5: 1080x2340. google_apis images are rootable, the ones with Play Store are not.
+    # The tests themselves never fail this step: see the job "results".
+    - name: Run the tests on the emulator
+      uses: reactivecircus/android-emulator-runner@v2
+      with:
+        api-level: 34
+        target: google_apis
+        arch: x86_64
+        profile: pixel_5
+        cores: 4
+        ram-size: 4096M
+        disk-size: 6000M
+        disable-animations: true
+        emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+        script: python3 -u tests/emulator/run_tests.py --suite ${{ matrix.suite }} --apk new.apk --old-apk old.apk --host host.apk --out out --sha ${{ github.sha }} --branch ${{ github.ref_name }} 2>&1 | tee out/run.txt
+
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: results-${{ matrix.suite }}
+        path: out
+        retention-days: 3
+
+  results:
+    needs: [build, test]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # to push to the branch "emulator-results"
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        filter: blob:none
+        sparse-checkout: tests/emulator
+    - uses: actions/download-artifact@v4
+      with:
+        pattern: results-*
+        path: parts
+    - name: Publish the results
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        mkdir -p parts
+        cd parts && for d in results-*; do [ ! -d "$d" ] || mv "$d" "${d#results-}"; done && cd ..
+        python3 tests/emulator/report.py parts out
+        sed '/<img/d' out/summary.md >> "$GITHUB_STEP_SUMMARY"
+        tests/emulator/publish_results.sh out
+    - name: Verdict
+      run: |
+        python3 - <<'PY'
+        import json, sys
+        r = json.load(open("out/results.json"))
+        print(r["counts"], "crashes:", r["crashes"])
+        bad = [f"{t['suite']}/{t['name']}" for t in r["tests"] if t["status"] != "pass"]
+        print("\n".join(bad))
+        sys.exit(1 if bad or not r["tests"] else 0)
+        PY
