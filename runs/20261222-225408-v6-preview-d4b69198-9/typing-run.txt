@@ -1,0 +1,41 @@
+{'android': '14', 'api': '34', 'size': 'Physical size: 1080x2340', 'density': 'Physical density: 440', 'locale': 'es-ES'}
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- fresh_install_defaults
+   pass (31.1 s) 
+-- predictions_ready
+   pass (6.8 s) 
+-- enable_english_in_settings
+   pass (10.2 s) 
+-- keyboard_layout
+   pass (3.8 s) 
+-- type_spanish
+   pass (23.1 s) 
+-- next_word_hasta_los
+   fail (6.3 s) no "huevos" in ['no', 'casa', 'el', 'él', 'me', 'por', 'que', 'ella']
+-- next_word_he
+   pass (5.4 s) 
+-- next_word_probes_es
+   pass (76.1 s) 
+-- tap_next_word
+   pass (6.0 s) 
+-- typo_tolerance
+   pass (9.5 s) 
+-- fast_typing_80ms
+   pass (11.1 s) 
+-- fast_typing_150ms
+   pass (13.1 s) 
+-- typing_soak
+   pass (73.0 s) 
+-- record_video
+   pass (21.8 s) 
+-- first_switch_to_english
+   pass (9.2 s) 
+-- type_english
+   pass (19.3 s) 
+-- next_word_probes_en
+   pass (48.0 s) 
