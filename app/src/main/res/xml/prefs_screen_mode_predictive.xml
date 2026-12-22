@@ -15,6 +15,13 @@
 	<SwitchPreferenceCompat
 		android:defaultValue="true"
 		android:dependency="pref_predictive_mode"
+		android:key="space_bar_types_at_once"
+		android:summary="@string/pref_space_bar_types_at_once_summary"
+		android:title="@string/pref_space_bar_types_at_once" />
+
+	<SwitchPreferenceCompat
+		android:defaultValue="true"
+		android:dependency="pref_predictive_mode"
 		android:key="auto_text_case_predictive"
 		android:summary="@string/pref_auto_text_case_summary"
 		android:title="@string/pref_auto_text_case" />

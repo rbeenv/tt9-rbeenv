@@ -361,6 +361,30 @@ class ModeWords extends ModeCheonjiin {
 	}
 
 
+	/**
+	 * TT9 Plus: the space bar types a space at once, like on TouchPal or the Samsung keyboard, instead
+	 * of waiting for the next key press. Accepting the space right away is what lets the next-word
+	 * predictions appear. The other characters of the 0-key are still on the SYM key.
+	 */
+	@Override
+	protected boolean loadSpecialCharacters() {
+		if (!super.loadSpecialCharacters()) {
+			return false;
+		}
+
+		if (
+			settings.getSpaceBarTypesAtOnce()
+			&& digitSequence.equals(seq.CHARS_0_SEQUENCE)
+			&& !suggestions.isEmpty()
+			&& Characters.getSpace(language).equals(suggestions.get(0))
+		) {
+			autoAcceptTimeout = 0;
+		}
+
+		return true;
+	}
+
+
 	protected boolean loadPreferredChar() {
 		if (!digitSequence.equals(seq.PREFERRED_CHAR_SEQUENCE)) {
 			return false;

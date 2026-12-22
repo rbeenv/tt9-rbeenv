@@ -392,4 +392,6 @@
 	<string name="pref_custom_key_y">Key Y</string>
 	<string name="pref_custom_key_z">Key Z</string>
 	<string name="pref_color_scheme_touchpal">TouchPal (dark)</string>
+	<string name="pref_space_bar_types_at_once">Space bar types a space at once</string>
+	<string name="pref_space_bar_types_at_once_summary">Needed for next-word predictions. The other 0-key characters are on the SYM key.</string>
 </resources>

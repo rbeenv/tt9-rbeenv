@@ -338,4 +338,6 @@
 	<string name="pref_custom_key_y">Tecla Y</string>
 	<string name="pref_custom_key_z">Tecla Z</string>
 	<string name="pref_color_scheme_touchpal">TouchPal (oscuro)</string>
+	<string name="pref_space_bar_types_at_once">El espacio se escribe al momento</string>
+	<string name="pref_space_bar_types_at_once_summary">Necesario para que salga la palabra siguiente. Los demás caracteres de la tecla 0 están en la tecla SYM.</string>
 </resources>

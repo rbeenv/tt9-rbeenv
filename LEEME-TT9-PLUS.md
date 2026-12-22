@@ -45,6 +45,9 @@ Fork personal de [Traditional T9](https://github.com/sspanak/tt9) (licencia Apac
    - Tema oscuro "TouchPal" con el intro en turquesa (por defecto; se puede cambiar en Apariencia).
    - Palabra siguiente activada en todos los campos de texto (WhatsApp incluido) y más expresiones coloquiales ("estoy hasta los…", "he comido / ido / trabajado"...).
 
+8. **Versión 5**
+   - Arreglo de la palabra siguiente: en modo predictivo, el espacio se quedaba "pendiente" (mostrando la lista de la tecla 0) hasta la siguiente pulsación, y por ese camino TT9 nunca pedía la palabra siguiente. Ahora la barra espaciadora escribe el espacio al momento y las predicciones salen enseguida. Se puede desactivar en Modo predictivo → "El espacio se escribe al momento".
+
 ## Resultados (simulación con el diccionario español de TT9)
 
 Palabras comunes con una tecla vecina mal pulsada:
