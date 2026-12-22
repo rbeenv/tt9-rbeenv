@@ -189,15 +189,18 @@ def read_prefs():
     return out
 
 
-def edit_prefs(**strings):
-    """Stops the keyboard and sets string preferences behind its back."""
+def edit_prefs(**values):
+    """Stops the keyboard and sets preferences (strings or booleans) behind its back."""
     shell(f"am force-stop {PKG}")
     raw = shell(f"cat {PREFS_FILE} 2>/dev/null")
     root = ET.fromstring(raw[raw.index("<map"):raw.rindex(">") + 1]) if "<map" in raw else ET.Element("map")
-    for name, value in strings.items():
+    for name, value in values.items():
         for old in [e for e in root if e.get("name") == name]:
             root.remove(old)
-        ET.SubElement(root, "string", name=name).text = value
+        if isinstance(value, bool):
+            ET.SubElement(root, "boolean", name=name, value=str(value).lower())
+        else:
+            ET.SubElement(root, "string", name=name).text = value
     tmp = Path("/tmp/tt9-prefs.xml")
     tmp.write_bytes(b"<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n" + ET.tostring(root, encoding="utf-8"))
     adb("push", str(tmp), "/data/local/tmp/tt9-prefs.xml", check=True)

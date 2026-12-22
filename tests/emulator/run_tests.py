@@ -957,7 +957,10 @@ class Runner:
         adb("uninstall", PKG)
         print(adb("install", str(apk), timeout=240, check=True))
         shell(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
-        edit_prefs(pref_log_level="3")  # debug messages in logcat; nothing else is touched
+        # The emulator claims to have physical number keys, so the keyboard would choose the tiny layout for
+        # such phones. These are the defaults of a phone without keys; all the rest stays untouched.
+        edit_prefs(pref_layout_type="4", pref_status_icon=False,
+                   pref_log_level="3")  # debug messages in logcat
         poll(lambda: PKG in shell("ime list -a -s"), 20)
         time.sleep(2)  # Android deselects a keyboard some time after it was force-stopped
         if not select_ime():
