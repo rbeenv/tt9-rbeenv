@@ -1009,10 +1009,20 @@ def landscape(k, t):
         k.open()
         k.set_mode("T9")
         t.shot()
-        k.press("4652")
-        time.sleep(0.8)
-        t.note("text", k.text())
-        t.check(k.text().lower() == "hola", f"typing hola gives {k.text()!r}")
+        # just opened, later on the same screen, and slowly: a word may be dropped only in the first moments
+        tries = {}
+        for name, wait, gap in (("just opened", 0, 130), ("4 s later", 4, 130), ("slowly", 0, 500)):
+            if tries:
+                k.open()
+            time.sleep(wait)
+            k.state(clear=True)
+            r = k.press("4652", gap=gap)
+            time.sleep(0.8)
+            state = k.state()
+            tries[name] = {"text": state["input"]["text"], "history": history(state, r["downs"])}
+        t.note("tries", tries)
+        for name, x in tries.items():
+            t.check(x["text"].lower() == "hola", f"typing hola, {name}, gives {x['text']!r}")
         s = k.screen()
         t.note("missing_keys", [i for i in LEFT_KEYS + RIGHT_KEYS if not s.one(i, pkg=PKG)])
     finally:
