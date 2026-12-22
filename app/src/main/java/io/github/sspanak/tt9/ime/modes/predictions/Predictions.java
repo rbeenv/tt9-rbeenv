@@ -33,7 +33,7 @@ abstract public class Predictions {
 	protected Runnable onWordsChanged = () -> {};
 
 	// data
-	private final AtomicInteger lastRequest = new AtomicInteger(); // TT9 Plus: for ignoring outdated words
+	protected final AtomicInteger lastRequest = new AtomicInteger(); // TT9 Plus: for ignoring outdated words
 	protected volatile boolean areThereDbWords = true;
 	protected volatile boolean containsGeneratedWords = false;
 	@NonNull protected volatile ArrayList<String> words = new ArrayList<>();

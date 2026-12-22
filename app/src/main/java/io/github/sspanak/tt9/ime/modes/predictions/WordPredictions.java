@@ -77,9 +77,17 @@ public class WordPredictions extends Predictions {
 	}
 
 
-	private void loadWithoutLeadingPunctuation() {
+	private void loadWithoutLeadingPunctuation(int request) {
+		if (request != lastRequest.get()) {
+			return;
+		}
+
 		DataStore.getWords(
 			(dbWords) -> {
+				if (request != lastRequest.get()) {
+					return;
+				}
+
 				char firstChar = inputWord.isEmpty() ? 0 : inputWord.charAt(0);
 				for (int i = 0; firstChar > 0 && i < dbWords.size(); i++) {
 					dbWords.set(i, firstChar + dbWords.get(i));
@@ -129,6 +137,7 @@ public class WordPredictions extends Predictions {
 	 * external handler it is now possible to use it with "getList()".
 	 */
 	protected void onDbWords(ArrayList<String> dbWords, boolean isRetryAllowed) {
+		final int request = lastRequest.get();
 		dbWords = isRetryAllowed ? rankByContext(dbWords) : dbWords;
 
 		// only the first round matters, the second one is just for getting the letters for a given key
@@ -140,7 +149,7 @@ public class WordPredictions extends Predictions {
 		// If there were no database words for ",a", try getting the letters only (e.g. "a", "b", "c").
 		// We do this to display them in the correct order.
 		if (isRetryAllowed && dbWords.isEmpty() && digitSequence.length() == 2 && digitSequence.charAt(0) == '1') {
-			loadWithoutLeadingPunctuation();
+			loadWithoutLeadingPunctuation(request);
 			return;
 		}
 

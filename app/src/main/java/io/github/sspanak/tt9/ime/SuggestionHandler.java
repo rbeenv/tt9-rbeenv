@@ -131,8 +131,9 @@ abstract public class SuggestionHandler extends TypingHandler {
 			}
 		} else {
 			onWordRequested();
+			final int request = wordRequestId;
 			mInputMode
-				.setOnSuggestionsUpdated(() -> handleSuggestionsAsync(loadingId, onComplete))
+				.setOnSuggestionsUpdated(() -> handleSuggestionsAsync(loadingId, onComplete, request))
 				.loadSuggestions(currentWord == null ? suggestionOps.getCurrent() : currentWord);
 		}
 	}
@@ -140,22 +141,24 @@ abstract public class SuggestionHandler extends TypingHandler {
 
 	@WorkerThread
 	public void handleSuggestionsAsync() {
-		handleSuggestionsAsync(0, null);
+		handleSuggestionsAsync(0, null, wordRequestId);
 	}
 
 
 	@WorkerThread
-	protected void handleSuggestionsAsync(double loadingId, @Nullable Runnable onComplete) {
+	protected void handleSuggestionsAsync(double loadingId, @Nullable Runnable onComplete, int request) {
 		final Handler handler = getAsyncHandler();
 		handler.removeCallbacksAndMessages(null);
-		handler.post(() -> handleSuggestions(loadingId, onComplete));
+		handler.post(() -> handleSuggestions(loadingId, onComplete, request));
 	}
 
 
 	@MainThread
-	protected void handleSuggestions(double loadingId, @Nullable Runnable onComplete) {
+	protected void handleSuggestions(double loadingId, @Nullable Runnable onComplete, int request) {
 		showSuggestions(loadingId, onComplete);
-		onWordReady();
+		if (request == wordRequestId) { // otherwise, a newer word is still loading
+			onWordReady();
+		}
 	}
 
 
