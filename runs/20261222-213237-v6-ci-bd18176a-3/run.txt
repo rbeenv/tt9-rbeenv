@@ -1,0 +1,70 @@
+{'android': '14', 'api': '34', 'size': 'Physical size: 1080x2340', 'density': 'Physical density: 440', 'locale': 'es-ES'}
+Serving...
+Performing Incremental Install
+Success
+Install command complete in 647 ms
+All files should be loaded. Notifying the device.
+Performing Streamed Install
+Success
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- fresh_install_defaults
+   fail (18.9 s) without touching the settings, holding the mode key does not give English: {'mode': 'T9', 'lang': '', 'status': '[ Español ]', 'suggestions': []}
+-- enable_english_in_settings
+   pass (10.6 s) 
+-- keyboard_layout
+   pass (3.1 s) 
+-- type_spanish
+   fail (4.6 s) the key '4' is not on the screen
+-- next_word_hasta_los
+   fail (2.2 s) the key '5' is not on the screen
+-- next_word_he
+   fail (7.7 s) no participle in []
+-- next_word_probes_es
+   fail (78.9 s) no next words after: ['buenos', 'me da igual', 'cómo estás', 'voy a ir', 'ya he llegado']
+-- tap_next_word
+   pass (4.9 s) 
+-- typo_tolerance
+   fail (8.7 s) como, 5 for 6: ['Clon', 'Almo', 'Alón', 'Alem', 'Aleo', 'Cuño']; hola, 8 for 5: ['Gota', 'Iota', 'Goza', 'Goya', 'Hoya', 'Rota']
+-- fast_typing
+   fail (9.8 s) lost or extra keys: 'Gol quetal estáshoy  A come en casa'; other keys than the ones pressed: 465 783825 37827469  2 2663 36 2272 instead of 4652 783 825 37827 469 82667 2 26637 36 2272
+-- record_video
+   pass (21.2 s) 
+-- left_keys
+   pass (13.0 s) 
+-- modes_cycle
+   fail (18.2 s) the cycle is ['T9', '123', 'ABC', 'T9']
+-- language_long_press
+   pass (9.4 s) 
+-- type_english
+   pass (15.7 s) 
+-- next_word_probes_en
+   fail (49.7 s) no next words after: ['i love you', 'let me know', 'i have to', 'on my way', "i don't know"]; only 6 of 11 contexts show an expected word
+-- language_persists
+   pass (7.2 s) 
+-- language_in_other_modes
+   pass (12.6 s) 
+-- language_swipe_on_space
+   fail (5.9 s) swiping right: ['ES', 'ES']; swiping left: ['ES', 'ES']; the swipe wrote '  '
+-- symbol_panel_t9
+   fail (5.1 s) SYM does not open the symbol panel
+-- symbol_panel_abc
+   fail (7.3 s) SYM does not open the symbol panel
+-- symbol_panel_123
+   fail (7.2 s) SYM does not open the symbol panel
+-- emoji_key_opens_smileys
+   fail (4.6 s) no panel; the suggestion bar shows ['🙂', '😀', '🤣', '🤓', '😎', '😛', '😉']
+-- landscape
+   fail (8.9 s) typing hola gives 'A'
+Performing Streamed Install
+Success
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- old_release_in_use
+   pass (67.9 s) 
+-- install_over_old_release
+   pass (4.3 s) 
+-- works_after_upgrade
+   fail (24.7 s) after 'hola' + space the bar shows [], not words; no "huevos" in []
+-- symbols_after_upgrade
+   fail (5.8 s) SYM does not open the symbol panel

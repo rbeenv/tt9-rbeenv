@@ -1,0 +1,1684 @@
+{
+ "sha": "bd18176ae91787084b4ccc28a6cf948fdf1e3904",
+ "branch": "v6-ci",
+ "device": {
+  "android": "14",
+  "api": "34",
+  "size": "Physical size: 1080x2340",
+  "density": "Physical density: 440",
+  "locale": "es-ES"
+ },
+ "counts": {
+  "pass": 11,
+  "fail": 17,
+  "error": 0
+ },
+ "crashes": 0,
+ "seconds": 477,
+ "tests": [
+  {
+   "name": "fresh_install_defaults",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Fresh install, nothing configured: which languages are there and does the mode key switch them?",
+   "failures": [
+    "without touching the settings, holding the mode key does not give English: {'mode': 'T9', 'lang': '', 'status': '[ Español ]', 'suggestions': []}"
+   ],
+   "traceback": null,
+   "notes": {
+    "first_open": {
+     "mode": "T9",
+     "lang": "",
+     "status": "[ Cargando / ES… 55% ]",
+     "suggestions": []
+    },
+    "dictionary": {
+     "seconds": 7.7,
+     "progress": [
+      "[ Cargando / ES… 55% ]",
+      "[ Cargando / ES… 75% ]",
+      "[ Cargando / ES… 86% ]",
+      "[ Cargando / ES… 98% ]"
+     ]
+    },
+    "languages_in_prefs": [
+     "628325"
+    ],
+    "mode_key": {
+     "text": "T9",
+     "desc": "Modo de entrada siguiente",
+     "enabled": true
+    },
+    "hold_mode_key": {
+     "before": {
+      "mode": "T9",
+      "lang": "",
+      "status": "[ Español ]",
+      "suggestions": []
+     },
+     "after": {
+      "mode": "T9",
+      "lang": "",
+      "status": "[ Español ]",
+      "suggestions": []
+     }
+    }
+   },
+   "shots": [
+    "fresh_install_defaults-first-open.png",
+    "fresh_install_defaults-after-hold.png",
+    "fresh_install_defaults-at-the-end.png"
+   ],
+   "seconds": 18.9
+  },
+  {
+   "name": "enable_english_in_settings",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "Settings > Languages: turn English on, like the user did.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "before": [
+     "628325"
+    ],
+    "switch_was_on": false,
+    "summary": [
+     "inglés, 173k palabras"
+    ],
+    "after": [
+     "453",
+     "628325"
+    ],
+    "keyboard": {
+     "mode": "T9",
+     "lang": "ES",
+     "status": "[ español ]",
+     "suggestions": []
+    }
+   },
+   "shots": [
+    "enable_english_in_settings-list.png",
+    "enable_english_in_settings-english-on.png"
+   ],
+   "seconds": 10.6
+  },
+  {
+   "name": "keyboard_layout",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "The keyboard renders with the toolbar, the 4 left keys and the right column.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "labels": {
+     "soft_key_left_arrow": "◀",
+     "soft_key_right_arrow": "▶",
+     "soft_key_toolbar_add_word": "Agregar palabra",
+     "soft_key_toolbar_edit_text": "Herramientas del portapapeles",
+     "soft_key_toolbar_voice_input": "Entrada por voz",
+     "soft_key_toolbar_show_emojis": "Mostrar emojis",
+     "soft_key_toolbar_settings": "Mostrar configuración",
+     "soft_key_toolbar_select_keyboard": "Cambiar el teclado",
+     "soft_key_custom_1": "SYM",
+     "soft_key_custom_2": "?",
+     "soft_key_custom_3": "¿",
+     "soft_key_custom_4": "¡",
+     "soft_key_1": ",:-)",
+     "soft_key_4": "ghi",
+     "soft_key_7": "pqrs",
+     "soft_key_2": "abc",
+     "soft_key_5": "jkl",
+     "soft_key_8": "tuv",
+     "soft_key_3": "def",
+     "soft_key_6": "mno",
+     "soft_key_9": "wxyz",
+     "soft_key_text_201": ",",
+     "soft_key_200": "ES\n␣",
+     "soft_key_text_202": ".",
+     "soft_key_numpad_backspace": "⌫",
+     "soft_key_lf4": "T9",
+     "soft_key_shift": "Shift",
+     "soft_key_numpad_ok": "OK"
+    },
+    "keyboard_height_px": 854
+   },
+   "shots": [
+    "keyboard_layout.png"
+   ],
+   "seconds": 3.1
+  },
+  {
+   "name": "type_spanish",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "hola / que tal / casa by digits, plus the proposals after the space.",
+   "failures": [
+    "the key '4' is not on the screen"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "type_spanish-at-the-end.png"
+   ],
+   "seconds": 4.6
+  },
+  {
+   "name": "next_word_hasta_los",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "\"estoy hasta los \" proposes \"huevos\".",
+   "failures": [
+    "the key '5' is not on the screen"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "next_word_hasta_los-at-the-end.png"
+   ],
+   "seconds": 2.2
+  },
+  {
+   "name": "next_word_he",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "\"he \" proposes participles (comido, ido, hecho...).",
+   "failures": [
+    "no participle in []"
+   ],
+   "traceback": null,
+   "notes": {
+    "result": {
+     "context": "he",
+     "typed_ok": true,
+     "suggestions": [],
+     "expected_any": [
+      "comido",
+      "ido",
+      "hecho",
+      "estado",
+      "sido",
+      "visto",
+      "tenido",
+      "dicho",
+      "podido",
+      "quedado"
+     ],
+     "hits": [],
+     "best_rank": null
+    }
+   },
+   "shots": [
+    "next_word_he.png",
+    "next_word_he-at-the-end.png"
+   ],
+   "seconds": 7.7
+  },
+  {
+   "name": "next_word_probes_es",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Proposals after everyday Spanish contexts.",
+   "failures": [
+    "no next words after: ['buenos', 'me da igual', 'cómo estás', 'voy a ir', 'ya he llegado']"
+   ],
+   "traceback": null,
+   "notes": {
+    "probes": [
+     {
+      "context": "estoy hasta los",
+      "typed_ok": true,
+      "suggestions": [
+       "huevos"
+      ],
+      "expected_any": [
+       "huevos",
+       "cojones"
+      ],
+      "hits": [
+       "huevos"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "he",
+      "typed_ok": true,
+      "suggestions": [
+       "comido",
+       "ido",
+       "trabajado",
+       "estado"
+      ],
+      "expected_any": [
+       "comido",
+       "ido",
+       "hecho",
+       "estado",
+       "sido",
+       "visto",
+       "tenido",
+       "dicho",
+       "podido",
+       "quedado"
+      ],
+      "hits": [
+       "comido",
+       "ido",
+       "estado"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "buenos",
+      "typed_ok": false,
+      "suggestions": [],
+      "expected_any": [
+       "días"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "buenas",
+      "typed_ok": true,
+      "suggestions": [
+       "noches",
+       "tardes",
+       "costumbres",
+       "críticas"
+      ],
+      "expected_any": [
+       "noches",
+       "tardes"
+      ],
+      "hits": [
+       "noches",
+       "tardes"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "muchas",
+      "typed_ok": true,
+      "suggestions": [
+       "gracias",
+       "felicidades",
+       "de",
+       "veces"
+      ],
+      "expected_any": [
+       "gracias"
+      ],
+      "hits": [
+       "gracias"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "por",
+      "typed_ok": true,
+      "suggestions": [
+       "favor",
+       "cierto",
+       "supuesto",
+       "el"
+      ],
+      "expected_any": [
+       "favor"
+      ],
+      "hits": [
+       "favor"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "te",
+      "typed_ok": true,
+      "suggestions": [
+       "quiero",
+       "llamo",
+       "aviso",
+       "lo"
+      ],
+      "expected_any": [
+       "quiero",
+       "amo",
+       "echo",
+       "llamo"
+      ],
+      "hits": [
+       "quiero",
+       "llamo"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "nos vemos",
+      "typed_ok": true,
+      "suggestions": [
+       "mañana",
+       "luego",
+       "pronto"
+      ],
+      "expected_any": [
+       "mañana",
+       "luego",
+       "allí",
+       "el",
+       "esta"
+      ],
+      "hits": [
+       "mañana",
+       "luego"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "hasta",
+      "typed_ok": true,
+      "suggestions": [
+       "luego",
+       "mañana",
+       "ahora",
+       "pronto"
+      ],
+      "expected_any": [
+       "luego",
+       "mañana",
+       "ahora",
+       "pronto"
+      ],
+      "hits": [
+       "luego",
+       "mañana",
+       "ahora",
+       "pronto"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "me da igual",
+      "typed_ok": true,
+      "suggestions": [],
+      "expected_any": [
+       "que",
+       "lo",
+       "todo"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "feliz",
+      "typed_ok": true,
+      "suggestions": [
+       "cumpleaños",
+       "navidad",
+       "aniversario",
+       "año"
+      ],
+      "expected_any": [
+       "cumpleaños",
+       "año",
+       "navidad"
+      ],
+      "hits": [
+       "cumpleaños",
+       "año",
+       "navidad"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "cómo estás",
+      "typed_ok": true,
+      "suggestions": [],
+      "expected_any": [
+       "tú",
+       "hoy",
+       "guapa",
+       "bien"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "qué tal",
+      "typed_ok": true,
+      "suggestions": [
+       "estás"
+      ],
+      "expected_any": [
+       "estás",
+       "todo",
+       "el",
+       "te",
+       "vas"
+      ],
+      "hits": [
+       "estás"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "voy a ir",
+      "typed_ok": true,
+      "suggestions": [],
+      "expected_any": [
+       "a",
+       "al"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "tengo",
+      "typed_ok": true,
+      "suggestions": [
+       "hambre",
+       "frío",
+       "que",
+       "una"
+      ],
+      "expected_any": [
+       "que",
+       "hambre",
+       "ganas",
+       "sueño"
+      ],
+      "hits": [
+       "que",
+       "hambre"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "no me lo",
+      "typed_ok": true,
+      "suggestions": [
+       "creo",
+       "digas",
+       "dijo"
+      ],
+      "expected_any": [
+       "puedo",
+       "creo",
+       "digas",
+       "esperaba"
+      ],
+      "hits": [
+       "creo",
+       "digas"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "ya he llegado",
+      "typed_ok": true,
+      "suggestions": [],
+      "expected_any": [
+       "a",
+       "al"
+      ],
+      "hits": [],
+      "best_rank": null
+     }
+    ],
+    "score": "12 of 17 contexts show one of the expected words"
+   },
+   "shots": [
+    "next_word_probes_es-estoy-hasta-los.png",
+    "next_word_probes_es-he.png",
+    "next_word_probes_es-buenos.png",
+    "next_word_probes_es-at-the-end.png"
+   ],
+   "seconds": 78.9
+  },
+  {
+   "name": "tap_next_word",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "Tapping a proposed next word writes it, and the chain goes on.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "offered": [
+     "gracias",
+     "felicidades",
+     "de",
+     "veces"
+    ],
+    "text": "Muchas gracias ",
+    "then": [
+     "por"
+    ]
+   },
+   "shots": [
+    "tap_next_word.png"
+   ],
+   "seconds": 4.9
+  },
+  {
+   "name": "typo_tolerance",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "\"como\" with one neighbouring key pressed by mistake (2566 instead of 2666).",
+   "failures": [
+    "como, 5 for 6: ['Clon', 'Almo', 'Alón', 'Alem', 'Aleo', 'Cuño']",
+    "hola, 8 for 5: ['Gota', 'Iota', 'Goza', 'Goya', 'Hoya', 'Rota']"
+   ],
+   "traceback": null,
+   "notes": {
+    "suggestions": {
+     "como, 5 for 6": [
+      "Clon",
+      "Almo",
+      "Alón",
+      "Alem",
+      "Aleo",
+      "Cuño",
+      "Alfo"
+     ],
+     "casa, 5 for 2": [
+      "Caso",
+      "Casa",
+      "Caro",
+      "Cara",
+      "Casó",
+      "Capa"
+     ],
+     "hola, 8 for 5": [
+      "Gota",
+      "Iota",
+      "Goza",
+      "Goya",
+      "Hoya",
+      "Rota",
+      "Inzá"
+     ]
+    }
+   },
+   "shots": [
+    "typo_tolerance.png",
+    "typo_tolerance-at-the-end.png"
+   ],
+   "seconds": 8.7
+  },
+  {
+   "name": "fast_typing",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "A sentence with a tap every 80 ms: no key may get lost. Measures the time from finger-up to text.",
+   "failures": [
+    "lost or extra keys: 'Gol quetal estáshoy  A come en casa'",
+    "other keys than the ones pressed: 465 783825 37827469  2 2663 36 2272 instead of 4652 783 825 37827 469 82667 2 26637 36 2272"
+   ],
+   "traceback": null,
+   "notes": {
+    "text": "Gol quetal estáshoy  A come en casa",
+    "real_gap_ms": 103,
+    "latency_ms": {
+     "median": 35,
+     "p95": 91,
+     "max": 103,
+     "keys_answered_before_the_next_one": "30 of 44"
+    }
+   },
+   "shots": [
+    "fast_typing.png",
+    "fast_typing-at-the-end.png"
+   ],
+   "seconds": 9.8
+  },
+  {
+   "name": "record_video",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "A short video of a sentence being typed.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "bytes": 236408
+   },
+   "shots": [],
+   "seconds": 21.2
+  },
+  {
+   "name": "left_keys",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "Tap and hold of the 4 keys on the left (the defaults: SYM, ? …, ¿ ?, ¡ !).",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "typed": {
+     "soft_key_custom_2 tap": "? ",
+     "soft_key_custom_2 hold": "…",
+     "soft_key_custom_3 tap": "¿",
+     "soft_key_custom_3 hold": "? ",
+     "soft_key_custom_4 tap": "¡",
+     "soft_key_custom_4 hold": "! "
+    }
+   },
+   "shots": [
+    "left_keys.png"
+   ],
+   "seconds": 13.0
+  },
+  {
+   "name": "modes_cycle",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "The mode key goes T9 -> Abc -> 123 -> T9 and each mode types.",
+   "failures": [
+    "the cycle is ['T9', '123', 'ABC', 'T9']"
+   ],
+   "traceback": null,
+   "notes": {
+    "cycle": [
+     "T9",
+     "123",
+     "ABC",
+     "T9"
+    ],
+    "abc_text": "Bj",
+    "123_text": "2580"
+   },
+   "shots": [
+    "modes_cycle-123.png",
+    "modes_cycle-ABC.png",
+    "modes_cycle-T9.png",
+    "modes_cycle-at-the-end.png"
+   ],
+   "seconds": 18.2
+  },
+  {
+   "name": "language_long_press",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "Holding the mode key switches ES -> EN and back; the space bar shows it.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "steps": [
+     {
+      "mode": "T9",
+      "lang": "EN",
+      "status": "[ english ]",
+      "suggestions": [],
+      "dialog": [],
+      "pref": 453
+     },
+     {
+      "mode": "T9",
+      "lang": "ES",
+      "status": "[ español ]",
+      "suggestions": [],
+      "dialog": [],
+      "pref": 628325
+     },
+     {
+      "mode": "T9",
+      "lang": "EN",
+      "status": "[ english ]",
+      "suggestions": [],
+      "dialog": [],
+      "pref": 453
+     }
+    ],
+    "log": [
+     "D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'",
+     "D tt9/DictionaryLoader: Indexes dropped for language 'English' (453) in: 194686 ms",
+     "D tt9/DictionaryLoader: Storage cleared for language 'English' (453) in: 0 ms",
+     "D tt9/DictionaryLoader: Letters imported for language 'English' (453) in: 0 ms",
+     "D tt9/DictionaryLoader: Dictionary file imported for language 'English' (453) in: 741 ms",
+     "D tt9/DictionaryLoader: Indexes restored for language 'English' (453) in: 154 ms",
+     "D tt9/DictionaryLoader: Removed 0 custom words, which are already in the dictionary for language 'English' (453) in: 1 ms",
+     "D tt9/DictionaryLoader: Custom words restored for language 'English' (453) in: 0 ms",
+     "D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'",
+     "D tt9/MAIN: Not a zombie after 2 checks",
+     "D tt9/MainLayoutNumpad: Preserving current key order: 'WXYZ,5438'"
+    ]
+   },
+   "shots": [
+    "language_long_press-hold-1.png",
+    "language_long_press-hold-2.png",
+    "language_long_press-hold-3.png"
+   ],
+   "seconds": 9.4
+  },
+  {
+   "name": "type_english",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "hello / the / how are in English.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "hello": {
+     "text": "Hello ",
+     "words": [
+      {
+       "word": "hello",
+       "suggestions": [
+        "Hello",
+        "Hallo",
+        "Helle",
+        "Hellos",
+        "Hellman",
+        "HelloFresh"
+       ],
+       "composed": "Hello",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "there",
+      "again"
+     ]
+    },
+    "the": {
+     "text": "The ",
+     "words": [
+      {
+       "word": "the",
+       "suggestions": [
+        "The",
+        "Tie",
+        "Vie",
+        "UHD",
+        "She",
+        "Via",
+        "Rid",
+        "VGA"
+       ],
+       "composed": "The",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "truth",
+      "what",
+      "police",
+      "end"
+     ]
+    },
+    "how are": {
+     "text": "How are ",
+     "words": [
+      {
+       "word": "how",
+       "suggestions": [
+        "How",
+        "Hoy",
+        "Goy",
+        "Got",
+        "Hot",
+        "Gov",
+        "Iou",
+        "Gnu"
+       ],
+       "composed": "How",
+       "rank": 1
+      },
+      {
+       "word": "are",
+       "suggestions": [
+        "are",
+        "ape",
+        "arc",
+        "age",
+        "ASA",
+        "aid",
+        "cpa",
+        "bid"
+       ],
+       "composed": "are",
+       "rank": 1
+      }
+     ],
+     "next": [
+      "you",
+      "Ya",
+      "things"
+     ]
+    }
+   },
+   "shots": [
+    "type_english-hello.png",
+    "type_english-the.png",
+    "type_english-how-are.png"
+   ],
+   "seconds": 15.7
+  },
+  {
+   "name": "next_word_probes_en",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Proposals after everyday English contexts.",
+   "failures": [
+    "no next words after: ['i love you', 'let me know', 'i have to', 'on my way', \"i don't know\"]",
+    "only 6 of 11 contexts show an expected word"
+   ],
+   "traceback": null,
+   "notes": {
+    "probes": [
+     {
+      "context": "how are",
+      "typed_ok": true,
+      "suggestions": [
+       "you",
+       "ya",
+       "things"
+      ],
+      "expected_any": [
+       "you"
+      ],
+      "hits": [
+       "you"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "thank",
+      "typed_ok": true,
+      "suggestions": [
+       "you",
+       "god",
+       "goodness"
+      ],
+      "expected_any": [
+       "you"
+      ],
+      "hits": [
+       "you"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "see you",
+      "typed_ok": true,
+      "suggestions": [
+       "later",
+       "tomorrow",
+       "soon"
+      ],
+      "expected_any": [
+       "later",
+       "tomorrow",
+       "soon",
+       "there",
+       "at"
+      ],
+      "hits": [
+       "later",
+       "tomorrow",
+       "soon"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "good",
+      "typed_ok": true,
+      "suggestions": [
+       "night",
+       "morning",
+       "luck",
+       "evening"
+      ],
+      "expected_any": [
+       "morning",
+       "night",
+       "luck"
+      ],
+      "hits": [
+       "morning",
+       "night",
+       "luck"
+      ],
+      "best_rank": 1
+     },
+     {
+      "context": "i love you",
+      "typed_ok": true,
+      "suggestions": [],
+      "expected_any": [
+       "so",
+       "too"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "let me know",
+      "typed_ok": true,
+      "suggestions": [],
+      "expected_any": [
+       "if",
+       "when",
+       "what"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "i have to",
+      "typed_ok": true,
+      "suggestions": [],
+      "expected_any": [
+       "go",
+       "be",
+       "do"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "on my way",
+      "typed_ok": true,
+      "suggestions": [],
+      "expected_any": [
+       "to",
+       "home"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "what are you",
+      "typed_ok": true,
+      "suggestions": [
+       "saying",
+       "thinking",
+       "doing"
+      ],
+      "expected_any": [
+       "doing",
+       "up"
+      ],
+      "hits": [
+       "doing"
+      ],
+      "best_rank": 3
+     },
+     {
+      "context": "i don't know",
+      "typed_ok": true,
+      "suggestions": [],
+      "expected_any": [
+       "what",
+       "if",
+       "how"
+      ],
+      "hits": [],
+      "best_rank": null
+     },
+     {
+      "context": "do you want",
+      "typed_ok": true,
+      "suggestions": [
+       "some",
+       "to",
+       "one"
+      ],
+      "expected_any": [
+       "to"
+      ],
+      "hits": [
+       "to"
+      ],
+      "best_rank": 2
+     }
+    ],
+    "score": "6 of 11 contexts show one of the expected words"
+   },
+   "shots": [
+    "next_word_probes_en-how-are.png",
+    "next_word_probes_en-thank.png",
+    "next_word_probes_en-see-you.png",
+    "next_word_probes_en-at-the-end.png"
+   ],
+   "seconds": 49.7
+  },
+  {
+   "name": "language_persists",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "English stays after hiding the keyboard, in the second field and in a new screen.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "language": {
+     "after_hiding": "EN",
+     "second_field": "EN",
+     "new_screen": "EN"
+    }
+   },
+   "shots": [
+    "language_persists.png"
+   ],
+   "seconds": 7.2
+  },
+  {
+   "name": "language_in_other_modes",
+   "suite": "fresh",
+   "feature": null,
+   "status": "pass",
+   "doc": "Holding the mode key also works in ABC, and does nothing odd in 123.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "result": {
+     "ABC": {
+      "before": "EN",
+      "after": "ES",
+      "mode_after": "ABC"
+     },
+     "123": {
+      "before": "",
+      "after": "",
+      "mode_after": "123"
+     }
+    }
+   },
+   "shots": [
+    "language_in_other_modes-ABC.png",
+    "language_in_other_modes-123.png"
+   ],
+   "seconds": 12.6
+  },
+  {
+   "name": "language_swipe_on_space",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "Swiping on the space bar changes the language, without writing anything.",
+   "failures": [
+    "swiping right: ['ES', 'ES']",
+    "swiping left: ['ES', 'ES']",
+    "the swipe wrote '  '"
+   ],
+   "traceback": null,
+   "notes": {
+    "languages": [
+     "ES",
+     "ES",
+     "ES"
+    ],
+    "text": "  "
+   },
+   "shots": [
+    "language_swipe_on_space-right.png",
+    "language_swipe_on_space-left.png",
+    "language_swipe_on_space-at-the-end.png"
+   ],
+   "seconds": 5.9
+  },
+  {
+   "name": "symbol_panel_t9",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "SYM in T9 mode: write symbols, delete, go through the tabs, come back.",
+   "failures": [
+    "SYM does not open the symbol panel"
+   ],
+   "traceback": null,
+   "notes": {
+    "instead": {
+     "key": "SYM",
+     "suggestions": [
+      ",",
+      ".",
+      "-",
+      "«",
+      "»",
+      "(",
+      ")",
+      "&",
+      "`"
+     ]
+    }
+   },
+   "shots": [
+    "symbol_panel_t9-no-panel.png",
+    "symbol_panel_t9-at-the-end.png"
+   ],
+   "seconds": 5.1
+  },
+  {
+   "name": "symbol_panel_abc",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "SYM in ABC mode.",
+   "failures": [
+    "SYM does not open the symbol panel"
+   ],
+   "traceback": null,
+   "notes": {
+    "instead": {
+     "key": "SYM",
+     "suggestions": []
+    }
+   },
+   "shots": [
+    "symbol_panel_abc-no-panel.png",
+    "symbol_panel_abc-at-the-end.png"
+   ],
+   "seconds": 7.3
+  },
+  {
+   "name": "symbol_panel_123",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "SYM in 123 mode.",
+   "failures": [
+    "SYM does not open the symbol panel"
+   ],
+   "traceback": null,
+   "notes": {
+    "instead": {
+     "key": "SYM",
+     "suggestions": []
+    }
+   },
+   "shots": [
+    "symbol_panel_123-no-panel.png",
+    "symbol_panel_123-at-the-end.png"
+   ],
+   "seconds": 7.2
+  },
+  {
+   "name": "emoji_key_opens_smileys",
+   "suite": "fresh",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "The smiley of the toolbar opens the smileys tab of the panel.",
+   "failures": [
+    "no panel; the suggestion bar shows ['🙂', '😀', '🤣', '🤓', '😎', '😛', '😉']"
+   ],
+   "traceback": null,
+   "notes": {},
+   "shots": [
+    "emoji_key_opens_smileys.png",
+    "emoji_key_opens_smileys-at-the-end.png"
+   ],
+   "seconds": 4.6
+  },
+  {
+   "name": "landscape",
+   "suite": "fresh",
+   "feature": null,
+   "status": "fail",
+   "doc": "Landscape: it does not crash and it types.",
+   "failures": [
+    "typing hola gives 'A'"
+   ],
+   "traceback": null,
+   "notes": {
+    "text": "A",
+    "missing_keys": []
+   },
+   "shots": [
+    "landscape.png",
+    "landscape-at-the-end.png"
+   ],
+   "seconds": 8.9
+  },
+  {
+   "name": "old_release_in_use",
+   "suite": "upgrade",
+   "feature": null,
+   "status": "pass",
+   "doc": "The current public release, installed and used for a while: English on, some text.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "dictionary": {
+     "seconds": 6.4,
+     "progress": [
+      "[ Cargando / ES… 34% ]",
+      "[ Cargando / ES… 62% ]",
+      "[ Cargando / ES… 86% ]",
+      "[ Cargando / ES… 98% ]"
+     ]
+    },
+    "before": [
+     "628325"
+    ],
+    "switch_was_on": false,
+    "summary": [
+     "inglés, 173k palabras"
+    ],
+    "after": [
+     "453",
+     "628325"
+    ],
+    "keyboard": {
+     "mode": "T9",
+     "lang": "ES",
+     "status": "[ español ]",
+     "suggestions": []
+    },
+    "rows": {
+     "t9dict.db/android_metadata": 1,
+     "tt9.db/android_metadata": 1,
+     "tt9.db/custom_words": 0,
+     "tt9.db/languages_meta": 2,
+     "tt9.db/words_665225": 0,
+     "tt9.db/word_positions_665225": 0,
+     "tt9.db/word_pairs_665225": 0,
+     "tt9.db/words_668300": 0,
+     "tt9.db/word_positions_668300": 0,
+     "tt9.db/word_pairs_668300": 0,
+     "tt9.db/words_169605": 0,
+     "tt9.db/word_positions_169605": 0,
+     "tt9.db/word_pairs_169605": 0,
+     "tt9.db/words_407950": 0,
+     "tt9.db/word_positions_407950": 0,
+     "tt9.db/word_pairs_407950": 0,
+     "tt9.db/words_597381": 0,
+     "tt9.db/word_positions_597381": 0,
+     "tt9.db/word_pairs_597381": 0,
+     "tt9.db/words_282900": 0,
+     "tt9.db/word_positions_282900": 0,
+     "tt9.db/word_pairs_282900": 0,
+     "tt9.db/words_774426": 0,
+     "tt9.db/word_positions_774426": 0,
+     "tt9.db/word_pairs_774426": 0,
+     "tt9.db/words_410000": 0,
+     "tt9.db/word_positions_410000": 0,
+     "tt9.db/word_pairs_410000": 0,
+     "tt9.db/words_314771": 0,
+     "tt9.db/word_positions_314771": 0,
+     "tt9.db/word_pairs_314771": 0,
+     "tt9.db/words_592528": 0,
+     "tt9.db/word_positions_592528": 0,
+     "tt9.db/word_pairs_592528": 0,
+     "tt9.db/words_672400": 0,
+     "tt9.db/word_positions_672400": 0,
+     "tt9.db/word_pairs_672400": 0,
+     "tt9.db/words_545300": 0,
+     "tt9.db/word_positions_545300": 0,
+     "tt9.db/word_pairs_545300": 0,
+     "tt9.db/words_462106": 0,
+     "tt9.db/word_positions_462106": 0,
+     "tt9.db/word_pairs_462106": 0,
+     "tt9.db/words_468647": 0,
+     "tt9.db/word_positions_468647": 0,
+     "tt9.db/word_pairs_468647": 0,
+     "tt9.db/words_364580": 0,
+     "tt9.db/word_positions_364580": 0,
+     "tt9.db/word_pairs_364580": 0,
+     "tt9.db/words_301350": 0,
+     "tt9.db/word_positions_301350": 0,
+     "tt9.db/word_pairs_301350": 0,
+     "tt9.db/words_697000": 0,
+     "tt9.db/word_positions_697000": 0,
+     "tt9.db/word_pairs_697000": 0,
+     "tt9.db/words_534570": 0,
+     "tt9.db/word_positions_534570": 0,
+     "tt9.db/word_pairs_534570": 0,
+     "tt9.db/words_173095": 0,
+     "tt9.db/word_positions_173095": 0,
+     "tt9.db/word_pairs_173095": 0,
+     "tt9.db/words_168100": 0,
+     "tt9.db/word_positions_168100": 0,
+     "tt9.db/word_pairs_168100": 0,
+     "tt9.db/words_627747": 0,
+     "tt9.db/word_positions_627747": 0,
+     "tt9.db/word_pairs_627747": 0,
+     "tt9.db/words_55340": 0,
+     "tt9.db/word_positions_55340": 0,
+     "tt9.db/word_pairs_55340": 0,
+     "tt9.db/words_821410": 0,
+     "tt9.db/word_positions_821410": 0,
+     "tt9.db/word_pairs_821410": 0,
+     "tt9.db/words_8925478": 0,
+     "tt9.db/word_positions_8925478": 0,
+     "tt9.db/word_pairs_8925478": 0,
+     "tt9.db/words_305450": 0,
+     "tt9.db/word_positions_305450": 0,
+     "tt9.db/word_pairs_305450": 0,
+     "tt9.db/words_599078": 0,
+     "tt9.db/word_positions_599078": 0,
+     "tt9.db/word_pairs_599078": 0,
+     "tt9.db/words_468264": 0,
+     "tt9.db/word_positions_468264": 0,
+     "tt9.db/word_pairs_468264": 0,
+     "tt9.db/words_481590": 0,
+     "tt9.db/word_positions_481590": 0,
+     "tt9.db/word_pairs_481590": 0,
+     "tt9.db/words_707250": 0,
+     "tt9.db/word_positions_707250": 0,
+     "tt9.db/word_pairs_707250": 0,
+     "tt9.db/words_598600": 0,
+     "tt9.db/word_positions_598600": 0,
+     "tt9.db/word_pairs_598600": 0,
+     "tt9.db/words_468421": 0,
+     "tt9.db/word_positions_468421": 0,
+     "tt9.db/word_pairs_468421": 0,
+     "tt9.db/words_453": 173916,
+     "tt9.db/word_positions_453": 155069,
+     "tt9.db/word_pairs_453": 0,
+     "tt9.db/words_502337": 0,
+     "tt9.db/word_positions_502337": 0,
+     "tt9.db/word_pairs_502337": 0,
+     "tt9.db/words_733900": 0,
+     "tt9.db/word_positions_733900": 0,
+     "tt9.db/word_pairs_733900": 0,
+     "tt9.db/words_505934": 0,
+     "tt9.db/word_positions_505934": 0,
+     "tt9.db/word_pairs_505934": 0,
+     "tt9.db/words_506318": 0,
+     "tt9.db/word_positions_506318": 0,
+     "tt9.db/word_pairs_506318": 0,
+     "tt9.db/words_140745": 0,
+     "tt9.db/word_positions_140745": 0,
+     "tt9.db/word_pairs_140745": 0,
+     "tt9.db/words_596550": 0,
+     "tt9.db/word_positions_596550": 0,
+     "tt9.db/word_pairs_596550": 0,
+     "tt9.db/words_184019": 0,
+     "tt9.db/word_positions_184019": 0,
+     "tt9.db/word_pairs_184019": 0,
+     "tt9.db/words_641619": 0,
+     "tt9.db/word_positions_641619": 0,
+     "tt9.db/word_pairs_641619": 0,
+     "tt9.db/words_598611": 0,
+     "tt9.db/word_positions_598611": 0,
+     "tt9.db/word_pairs_598611": 0,
+     "tt9.db/words_610900": 0,
+     "tt9.db/word_positions_610900": 0,
+     "tt9.db/word_pairs_610900": 0,
+     "tt9.db/words_231650": 0,
+     "tt9.db/word_positions_231650": 0,
+     "tt9.db/word_pairs_231650": 0,
+     "tt9.db/words_601579": 0,
+     "tt9.db/word_positions_601579": 0,
+     "tt9.db/word_pairs_601579": 0,
+     "tt9.db/words_374125": 0,
+     "tt9.db/word_positions_374125": 0,
+     "tt9.db/word_pairs_374125": 0,
+     "tt9.db/words_628325": 1035954,
+     "tt9.db/word_positions_628325": 797688,
+     "tt9.db/word_pairs_628325": 0,
+     "tt9.db/words_855651": 0,
+     "tt9.db/word_positions_855651": 0,
+     "tt9.db/word_pairs_855651": 0,
+     "tt9.db/words_403177": 0,
+     "tt9.db/word_positions_403177": 0,
+     "tt9.db/word_pairs_403177": 0,
+     "tt9.db/words_510450": 0,
+     "tt9.db/word_positions_510450": 0,
+     "tt9.db/word_pairs_510450": 0,
+     "tt9.db/words_54645": 0,
+     "tt9.db/word_positions_54645": 0,
+     "tt9.db/word_pairs_54645": 0,
+     "tt9.db/words_380275": 0,
+     "tt9.db/word_positions_380275": 0,
+     "tt9.db/word_pairs_380275": 0,
+     "tt9.db/words_856314": 0,
+     "tt9.db/word_positions_856314": 0,
+     "tt9.db/word_pairs_856314": 0,
+     "tt9.db/words_46330": 0,
+     "tt9.db/word_positions_46330": 0,
+     "tt9.db/word_pairs_46330": 0,
+     "tt9.db/words_873203": 0,
+     "tt9.db/word_positions_873203": 0,
+     "tt9.db/word_pairs_873203": 0,
+     "tt9.mindreader.db/android_metadata": 1,
+     "tt9.mindreader.db/mind_reader_ngrams_665225": 0,
+     "tt9.mindreader.db/mind_reader_tokens_665225": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_668300": 0,
+     "tt9.mindreader.db/mind_reader_tokens_668300": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_169605": 0,
+     "tt9.mindreader.db/mind_reader_tokens_169605": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_407950": 0,
+     "tt9.mindreader.db/mind_reader_tokens_407950": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_597381": 0,
+     "tt9.mindreader.db/mind_reader_tokens_597381": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_282900": 0,
+     "tt9.mindreader.db/mind_reader_tokens_282900": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_774426": 0,
+     "tt9.mindreader.db/mind_reader_tokens_774426": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_410000": 0,
+     "tt9.mindreader.db/mind_reader_tokens_410000": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_314771": 0,
+     "tt9.mindreader.db/mind_reader_tokens_314771": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_592528": 0,
+     "tt9.mindreader.db/mind_reader_tokens_592528": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_672400": 0,
+     "tt9.mindreader.db/mind_reader_tokens_672400": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_545300": 0,
+     "tt9.mindreader.db/mind_reader_tokens_545300": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_462106": 0,
+     "tt9.mindreader.db/mind_reader_tokens_462106": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_468647": 0,
+     "tt9.mindreader.db/mind_reader_tokens_468647": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_364580": 0,
+     "tt9.mindreader.db/mind_reader_tokens_364580": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_301350": 0,
+     "tt9.mindreader.db/mind_reader_tokens_301350": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_697000": 0,
+     "tt9.mindreader.db/mind_reader_tokens_697000": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_534570": 0,
+     "tt9.mindreader.db/mind_reader_tokens_534570": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_173095": 0,
+     "tt9.mindreader.db/mind_reader_tokens_173095": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_168100": 0,
+     "tt9.mindreader.db/mind_reader_tokens_168100": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_627747": 0,
+     "tt9.mindreader.db/mind_reader_tokens_627747": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_55340": 0,
+     "tt9.mindreader.db/mind_reader_tokens_55340": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_821410": 0,
+     "tt9.mindreader.db/mind_reader_tokens_821410": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_8925478": 0,
+     "tt9.mindreader.db/mind_reader_tokens_8925478": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_305450": 0,
+     "tt9.mindreader.db/mind_reader_tokens_305450": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_599078": 0,
+     "tt9.mindreader.db/mind_reader_tokens_599078": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_468264": 0,
+     "tt9.mindreader.db/mind_reader_tokens_468264": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_481590": 0,
+     "tt9.mindreader.db/mind_reader_tokens_481590": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_707250": 0,
+     "tt9.mindreader.db/mind_reader_tokens_707250": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_598600": 0,
+     "tt9.mindreader.db/mind_reader_tokens_598600": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_468421": 0,
+     "tt9.mindreader.db/mind_reader_tokens_468421": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_453": 0,
+     "tt9.mindreader.db/mind_reader_tokens_453": 15,
+     "tt9.mindreader.db/mind_reader_ngrams_502337": 0,
+     "tt9.mindreader.db/mind_reader_tokens_502337": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_733900": 0,
+     "tt9.mindreader.db/mind_reader_tokens_733900": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_505934": 0,
+     "tt9.mindreader.db/mind_reader_tokens_505934": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_506318": 0,
+     "tt9.mindreader.db/mind_reader_tokens_506318": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_140745": 0,
+     "tt9.mindreader.db/mind_reader_tokens_140745": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_596550": 0,
+     "tt9.mindreader.db/mind_reader_tokens_596550": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_184019": 0,
+     "tt9.mindreader.db/mind_reader_tokens_184019": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_641619": 0,
+     "tt9.mindreader.db/mind_reader_tokens_641619": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_598611": 0,
+     "tt9.mindreader.db/mind_reader_tokens_598611": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_610900": 0,
+     "tt9.mindreader.db/mind_reader_tokens_610900": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_231650": 0,
+     "tt9.mindreader.db/mind_reader_tokens_231650": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_601579": 0,
+     "tt9.mindreader.db/mind_reader_tokens_601579": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_374125": 0,
+     "tt9.mindreader.db/mind_reader_tokens_374125": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_628325": 24767,
+     "tt9.mindreader.db/mind_reader_tokens_628325": 8047,
+     "tt9.mindreader.db/mind_reader_ngrams_855651": 0,
+     "tt9.mindreader.db/mind_reader_tokens_855651": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_403177": 0,
+     "tt9.mindreader.db/mind_reader_tokens_403177": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_510450": 0,
+     "tt9.mindreader.db/mind_reader_tokens_510450": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_54645": 0,
+     "tt9.mindreader.db/mind_reader_tokens_54645": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_380275": 0,
+     "tt9.mindreader.db/mind_reader_tokens_380275": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_856314": 0,
+     "tt9.mindreader.db/mind_reader_tokens_856314": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_46330": 0,
+     "tt9.mindreader.db/mind_reader_tokens_46330": 0,
+     "tt9.mindreader.db/mind_reader_ngrams_873203": 0,
+     "tt9.mindreader.db/mind_reader_tokens_873203": 0
+    }
+   },
+   "shots": [
+    "old_release_in_use-list.png",
+    "old_release_in_use-english-on.png",
+    "old_release_in_use-in-use.png"
+   ],
+   "seconds": 67.9
+  },
+  {
+   "name": "install_over_old_release",
+   "suite": "upgrade",
+   "feature": null,
+   "status": "pass",
+   "doc": "The new APK installs over the release and nothing is lost.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "install": "Performing Streamed Install\nSuccess",
+    "changed_settings": {},
+    "tables_with_fewer_rows": {},
+    "version": [
+     "versionCode=1",
+     "versionName=0.0"
+    ]
+   },
+   "shots": [],
+   "seconds": 4.3
+  },
+  {
+   "name": "works_after_upgrade",
+   "suite": "upgrade",
+   "feature": null,
+   "status": "fail",
+   "doc": "After the update: typing, next word, languages.",
+   "failures": [
+    "after 'hola' + space the bar shows [], not words",
+    "no \"huevos\" in []"
+   ],
+   "traceback": null,
+   "notes": {
+    "dictionary": {
+     "seconds": 2.0,
+     "progress": []
+    },
+    "keyboard": {
+     "mode": "T9",
+     "lang": "ES",
+     "status": "[ Español ]",
+     "suggestions": []
+    },
+    "hola": {
+     "text": "Hola ",
+     "words": [
+      {
+       "word": "hola",
+       "suggestions": [
+        "Hola",
+        "Hoja",
+        "Gola",
+        "Sola",
+        "Roja",
+        "Soja",
+        "Hojas"
+       ],
+       "composed": "Hola",
+       "rank": 1
+      }
+     ],
+     "next": []
+    },
+    "hasta los": {
+     "context": "estoy hasta los",
+     "typed_ok": true,
+     "suggestions": [],
+     "expected_any": [
+      "huevos"
+     ],
+     "hits": [],
+     "best_rank": null
+    },
+    "languages": [
+     "ES",
+     "EN"
+    ]
+   },
+   "shots": [
+    "works_after_upgrade.png",
+    "works_after_upgrade-hola.png",
+    "works_after_upgrade-at-the-end.png"
+   ],
+   "seconds": 24.7
+  },
+  {
+   "name": "symbols_after_upgrade",
+   "suite": "upgrade",
+   "feature": "v6",
+   "status": "fail",
+   "doc": "After the update: SYM.",
+   "failures": [
+    "SYM does not open the symbol panel"
+   ],
+   "traceback": null,
+   "notes": {
+    "instead": {
+     "key": "SYM",
+     "suggestions": [
+      ",",
+      ".",
+      "-",
+      "«",
+      "»",
+      "(",
+      ")",
+      "&",
+      "`"
+     ]
+    }
+   },
+   "shots": [
+    "symbols_after_upgrade-no-panel.png",
+    "symbols_after_upgrade-at-the-end.png"
+   ],
+   "seconds": 5.8
+  }
+ ]
+}
