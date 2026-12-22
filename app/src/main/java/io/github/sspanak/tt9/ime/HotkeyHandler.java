@@ -76,6 +76,10 @@ public abstract class HotkeyHandler extends CommandHandler {
 
 
 	protected boolean onOK(int fromKey) {
+		if (deferUntilWordIsReady(() -> onOK(fromKey))) {
+			return true;
+		}
+
 		suggestionOps.cancelDelayedAccept();
 		stopWaitingForSpaceTrimKey();
 

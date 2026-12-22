@@ -9,6 +9,7 @@ import android.view.inputmethod.EditorInfo;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 
 import io.github.sspanak.tt9.commands.CmdSuggestionNext;
@@ -59,6 +60,13 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 	// output: mind-reading
 	@NonNull protected final MindReader mindReader = new MindReader();
+
+	// TT9 Plus: key presses waiting for the current word to load
+	@NonNull private final ArrayDeque<Runnable> deferredKeys = new ArrayDeque<>();
+	@NonNull private final Handler wordTimeoutHandler = new Handler(Looper.getMainLooper());
+	private boolean isRunningDeferredKey = false;
+	private boolean isWaitingForWord = false;
+	private boolean lastKeyEndedWord = false;
 	abstract protected void autoCompleteOnNumber(double loadingId, @NonNull String[] surroundingChars, @Nullable String lastWord, int number);
 	abstract protected void guessNextWord(@NonNull String[] surroundingText, @Nullable String lastWord);
 	abstract protected boolean shouldAcceptGuessesOnNumber(int key);
@@ -147,6 +155,8 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 
 	protected void onFinishTyping(boolean willExitInput) {
+		discardDeferredKeys();
+
 		if (shiftStateDebounceHandler != null) {
 			shiftStateDebounceHandler.removeCallbacksAndMessages(null);
 			shiftStateDebounceHandler = null;
@@ -167,6 +177,10 @@ public abstract class TypingHandler extends KeyPadHandler {
 		// otherwise, a keyDown race condition occurs for all keys.
 		if (InputModeKind.isPassthrough(mInputMode)) {
 			return false;
+		}
+
+		if (!deferredKeys.isEmpty() && deferUntilWordIsReady(() -> onBackspace(repeat))) {
+			return true;
 		}
 
 		mindReader.clearContext();
@@ -211,6 +225,19 @@ public abstract class TypingHandler extends KeyPadHandler {
 	 * @return boolean
 	 */
 	protected boolean onNumber(int key, boolean hold, int repeat) {
+		// The keys of a word may come faster than the suggestions, but the ones that end it, and the first
+		// one after it must wait.
+		final boolean endsWord = key < 2 || hold;
+		if ((endsWord || lastKeyEndedWord || !deferredKeys.isEmpty()) && deferUntilWordIsReady(() -> typeNumber(key, hold, repeat))) {
+			return true;
+		}
+
+		return typeNumber(key, hold, repeat);
+	}
+
+
+	private boolean typeNumber(int key, boolean hold, int repeat) {
+		lastKeyEndedWord = key < 2 || hold;
 		suggestionOps.cancelDelayedAccept();
 
 		hold = hold && settings.getHoldToType();
@@ -259,7 +286,7 @@ public abstract class TypingHandler extends KeyPadHandler {
 			return false;
 		}
 
-		if (validateOnly) {
+		if (validateOnly || deferUntilWordIsReady(() -> onText(text, false))) {
 			return true;
 		}
 
@@ -338,6 +365,10 @@ public abstract class TypingHandler extends KeyPadHandler {
 			return false;
 		}
 
+		if (deferUntilWordIsReady(() -> onSymbol(symbol))) {
+			return true;
+		}
+
 		finishCurrentWord();
 		resetKeyRepeat();
 		stopWaitingForSpaceTrimKey();
@@ -346,6 +377,54 @@ public abstract class TypingHandler extends KeyPadHandler {
 		updateShiftStateDebounced(null, true, false);
 
 		return true;
+	}
+
+
+	/**
+	 * TT9 Plus: the suggestions are loaded in the background. When the user types quickly, Space or OK may
+	 * come before the word on the screen includes the last key press, which would then be lost. Hence, we
+	 * keep such actions and run them, in order, when the word is ready.
+	 */
+	protected boolean deferUntilWordIsReady(@NonNull Runnable action) {
+		if (isRunningDeferredKey || (!isWaitingForWord && deferredKeys.isEmpty())) {
+			return false;
+		}
+
+		deferredKeys.add(action);
+		return true;
+	}
+
+
+	protected void onWordRequested() {
+		isWaitingForWord = InputModeKind.isPredictive(mInputMode) && mInputMode.isTyping();
+		wordTimeoutHandler.removeCallbacksAndMessages(null);
+		if (isWaitingForWord) {
+			wordTimeoutHandler.postDelayed(this::onWordReady, SettingsStore.MAX_WAIT_FOR_WORD);
+		}
+	}
+
+
+	protected void onWordReady() {
+		isWaitingForWord = false;
+		wordTimeoutHandler.removeCallbacksAndMessages(null);
+
+		while (!isWaitingForWord && !isRunningDeferredKey && !deferredKeys.isEmpty()) {
+			final Runnable action = deferredKeys.poll();
+			isRunningDeferredKey = true;
+			try {
+				action.run();
+			} finally {
+				isRunningDeferredKey = false;
+			}
+		}
+	}
+
+
+	private void discardDeferredKeys() {
+		deferredKeys.clear();
+		isWaitingForWord = false;
+		lastKeyEndedWord = false;
+		wordTimeoutHandler.removeCallbacksAndMessages(null);
 	}
 
 
@@ -504,6 +583,13 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 		// in case the app has modified the InputField and moved the cursor without notifying us...
 		if (CursorOps.isInputReset(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)) {
+			// TT9 Plus: Apps report the changes with a delay. If there is text before the cursor (or we can't
+			// tell), this is an old report about the previous text, for example, a message that was just sent.
+			// The user is already typing the next one, so we must not delete it.
+			if (mInputMode.isTyping() && (suggestionOps.isEmpty() || !textField.getStringBeforeCursor(1).isEmpty())) {
+				return;
+			}
+
 			stopWaitingForSpaceTrimKey();
 			mindReader.clearContext();
 			if (!appHacks.acceptComposingTextOnCursorReset(mInputMode, suggestionOps, textField)) {

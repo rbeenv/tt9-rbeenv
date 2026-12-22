@@ -33,6 +33,7 @@ public class SettingsStatic extends SettingsColors {
 	public static final int SETTINGS_IMPORT_MAX_SIZE = 65536; // bytes
 	public final static int SHIFT_STATE_DEBOUNCE_TIME = 175; // ms
 	public final static byte SLOW_QUERY_TIME = 50; // ms
+	public final static int MAX_WAIT_FOR_WORD = 1000; // ms, TT9 Plus
 	public final static int SLOW_QUERY_TIMEOUT = 3000; // ms
 	public final static float SOFT_KEY_AMOUNT_OF_KEY_SIZE_FOR_SWIPE = 0.5f; // 1 = full key size
 	public final static int SOFT_KEY_DOUBLE_CLICK_DELAY = 500; // ms

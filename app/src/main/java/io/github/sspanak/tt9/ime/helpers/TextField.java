@@ -41,8 +41,9 @@ public class TextField extends InputField {
 		final String before = getStringBeforeCursor(1);
 
 		return
-			(after.isEmpty() || after.equals(InputConnectionAsync.TIMEOUT_SENTINEL))
-			&& (before.isEmpty() || before.equals(InputConnectionAsync.TIMEOUT_SENTINEL));
+			// TT9 Plus: when the app is too slow to answer, we do not know what is there, so it is not "empty".
+			// Otherwise, the word being typed would be discarded.
+			after.isEmpty() && before.isEmpty();
 	}
 
 

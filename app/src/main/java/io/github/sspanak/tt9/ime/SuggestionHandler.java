@@ -130,6 +130,7 @@ abstract public class SuggestionHandler extends TypingHandler {
 				onComplete.run();
 			}
 		} else {
+			onWordRequested();
 			mInputMode
 				.setOnSuggestionsUpdated(() -> handleSuggestionsAsync(loadingId, onComplete))
 				.loadSuggestions(currentWord == null ? suggestionOps.getCurrent() : currentWord);
@@ -153,6 +154,13 @@ abstract public class SuggestionHandler extends TypingHandler {
 
 	@MainThread
 	protected void handleSuggestions(double loadingId, @Nullable Runnable onComplete) {
+		showSuggestions(loadingId, onComplete);
+		onWordReady();
+	}
+
+
+	@MainThread
+	private void showSuggestions(double loadingId, @Nullable Runnable onComplete) {
 		// Second pass, analyze the available suggestions and decide if combining them with the
 		// last key press makes up a compound word like: (it)'s, (I)'ve, l'(oiseau), or it is
 		// just the end of a sentence, like: "word." or "another?"
@@ -260,7 +268,7 @@ abstract public class SuggestionHandler extends TypingHandler {
 		mindReader
 			.setTextCase(mInputMode.getTextCaseRaw())
 			.setLanguage(mLanguage)
-			.guess(mInputMode, surroundingText, lastWord, this::handleGuessesAsync);
+			.guess(mInputMode, surroundingText, lastWord, this::handleNextWordGuessesAsync);
 	}
 
 
@@ -269,6 +277,19 @@ abstract public class SuggestionHandler extends TypingHandler {
 		final Handler handler = getAsyncHandler();
 		handler.removeCallbacks(this::handleGuesses);
 		handler.post(this::handleGuesses);
+	}
+
+
+	/**
+	 * TT9 Plus: the predictions for the next word are useless, if the user has already started typing it.
+	 */
+	@WorkerThread
+	private void handleNextWordGuessesAsync() {
+		getAsyncHandler().post(() -> {
+			if (!mInputMode.isTyping()) {
+				handleGuesses();
+			}
+		});
 	}
 
 
