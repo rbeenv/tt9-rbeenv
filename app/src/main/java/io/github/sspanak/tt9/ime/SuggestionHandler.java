@@ -13,8 +13,10 @@ import java.util.ArrayList;
 
 import io.github.sspanak.tt9.R;
 import io.github.sspanak.tt9.db.words.DictionaryLoader;
+import io.github.sspanak.tt9.ime.helpers.InputConnectionAsync;
 import io.github.sspanak.tt9.ime.helpers.SuggestionOps;
 import io.github.sspanak.tt9.ime.modes.InputModeKind;
+import io.github.sspanak.tt9.preferences.settings.SettingsStore;
 import io.github.sspanak.tt9.ui.UI;
 import io.github.sspanak.tt9.util.Text;
 import io.github.sspanak.tt9.util.TextTools;
@@ -23,6 +25,7 @@ import io.github.sspanak.tt9.util.sys.Clipboard;
 
 abstract public class SuggestionHandler extends TypingHandler {
 	@Nullable private Handler suggestionHandler;
+	private int nextWordRequest = 0;
 
 
 	@Override
@@ -268,6 +271,34 @@ abstract public class SuggestionHandler extends TypingHandler {
 
 	@Override
 	protected void guessNextWord(@NonNull String[] surroundingText, @Nullable String lastWord) {
+		guessNextWord(surroundingText, lastWord, ++nextWordRequest, SettingsStore.NEXT_WORD_MAX_RETRIES);
+	}
+
+
+	/**
+	 * TT9 Plus: when the app is too slow to say what is before the cursor, there is nothing to base the
+	 * predictions on, so ask it again a bit later, unless the user has already continued typing.
+	 */
+	@MainThread
+	private void guessNextWord(@NonNull String[] surroundingText, @Nullable String lastWord, int request, int retries) {
+		if (surroundingText[0].startsWith(InputConnectionAsync.TIMEOUT_SENTINEL)) {
+			if (retries > 0) {
+				getAsyncHandler().postDelayed(() -> {
+					if (request != nextWordRequest || mInputMode.isTyping() || !suggestionOps.isEmpty()) {
+						return;
+					}
+
+					final String[] newText = textField.getSurroundingStringForAutoAssistance(settings, mInputMode);
+					if (!newText[0].startsWith(InputConnectionAsync.TIMEOUT_SENTINEL)) {
+						mInputMode.determineNextWordTextCase(newText[0], -1);
+						updateShiftState(newText[0], false, false);
+					}
+					guessNextWord(newText, lastWord, request, retries - 1);
+				}, SettingsStore.NEXT_WORD_RETRY_DELAY);
+			}
+			return;
+		}
+
 		mindReader
 			.setTextCase(mInputMode.getTextCaseRaw())
 			.setLanguage(mLanguage)

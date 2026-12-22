@@ -676,7 +676,7 @@ def customize_left_keys(k, t):
         return
     k.tap(row)
     time.sleep(1)
-    for id_, text in (("left_key_tap", "#"), ("left_key_hold", "voy%sde%scamino")):
+    for id_, text in (("left_key_tap", "vale"), ("left_key_hold", "voy%sde%scamino")):
         k.tap(k.screen().one(id_, pkg=PKG))
         time.sleep(0.8)
         shell("input keyevent KEYCODE_MOVE_END")
@@ -700,7 +700,7 @@ def customize_left_keys(k, t):
         got.append(k.text())
     t.shot("keyboard")
     t.note("typed", got)
-    t.check(got == ["#", "voy de camino"], f"button 2 types {got}")
+    t.check(got == ["vale", "voy de camino"], f"button 2 types {got}")
 
 
 @test("features")
