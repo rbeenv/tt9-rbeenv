@@ -299,6 +299,22 @@
 	</style>
 
 	<!-- any column, including digit columns inside the CentralBlock -->
+	<!-- TT9 Plus: toolbar row above the keys -->
+	<style name="TTheme.Numpad.Toolbar" parent="">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:orientation">horizontal</item>
+		<item name="android:gravity">center_vertical</item>
+	</style>
+
+	<style name="TTheme.Numpad.Toolbar.Wrapper" parent="">
+		<item name="android:layout_width">0dp</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_weight">1</item>
+		<item name="android:layout_margin">0dp</item>
+		<item name="android:padding">0dp</item>
+	</style>
+
 	<style name="TTheme.Numpad.Column" parent="">
 		<item name="android:layout_width">0dp</item>
 		<item name="android:layout_height">wrap_content</item>

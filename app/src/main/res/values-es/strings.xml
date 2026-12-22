@@ -330,4 +330,12 @@
 	<string name="backup_import_summary">Importar una copia de seguridad exportada anteriormente.\n ● ¡ADVERTENCIA! Nunca importes archivos creados por otras personas, ya que podrían provocar que la aplicación se cierre inesperadamente.\n ● Algunos ajustes se omitirán si la copia de seguridad se creó en un dispositivo de otra marca o modelo.</string>
 	<string name="pref_fuzzy_keys">Corrección de teclas equivocadas</string>
 	<string name="pref_fuzzy_keys_summary">Sugerir también palabras como si hubieras pulsado por error una tecla vecina.</string>
+	<string name="pref_custom_keys_title">Teclas con tus propios caracteres</string>
+	<string name="pref_custom_keys_summary">Pon W, X, Y o Z en una columna para usarlas. Escribe el carácter al pulsar, un espacio y el carácter al mantener pulsado, por ejemplo: ¡ !. SYM muestra la lista de símbolos.</string>
+	<string name="pref_custom_keys_legend">teclas con tus propios caracteres (más abajo)</string>
+	<string name="pref_custom_key_w">Tecla W</string>
+	<string name="pref_custom_key_x">Tecla X</string>
+	<string name="pref_custom_key_y">Tecla Y</string>
+	<string name="pref_custom_key_z">Tecla Z</string>
+	<string name="pref_color_scheme_touchpal">TouchPal (oscuro)</string>
 </resources>

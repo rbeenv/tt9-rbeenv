@@ -37,6 +37,14 @@ Fork personal de [Traditional T9](https://github.com/sspanak/tt9) (licencia Apac
    - El APK solo lleva los diccionarios de español e inglés (`-Ptt9Dictionaries=es,en`) y se compila sin modo depuración, para que vaya más rápido.
    - Firma fija: el workflow usa la clave del secreto `TT9PLUS_KEYSTORE_B64`. Sin ese secreto no se publica la Release, para no repartir un APK que luego no se pueda actualizar.
 
+7. **Versión 4 (disposición TouchPal / TyNi)**
+   - Columna izquierda con 4 teclas configurables (W, X, Y, Z en "Orden de teclas"): por defecto SYM, ? (mantener: …), ¿ (mantener: ?), ¡ (mantener: !). Se cambian en Ajustes → Teclado → Orden de teclas Fn → "Teclas con tus propios caracteres", con el formato "pulsar mantener", por ejemplo "¡ !". "SYM" abre la lista de símbolos.
+   - Columna derecha: borrar, modo (pulsar: T9 → Abc → 123; mantener: cambiar de idioma), mayúsculas e intro.
+   - Barra espaciadora con el idioma (ES / EN) cuando hay más de uno activado; coma y punto a los lados.
+   - Barra de herramientas encima de las teclas: añadir palabra, edición/portapapeles, dictado, emojis, ajustes y cambiar de teclado.
+   - Tema oscuro "TouchPal" con el intro en turquesa (por defecto; se puede cambiar en Apariencia).
+   - Palabra siguiente activada en todos los campos de texto (WhatsApp incluido) y más expresiones coloquiales ("estoy hasta los…", "he comido / ido / trabajado"...).
+
 ## Resultados (simulación con el diccionario español de TT9)
 
 Palabras comunes con una tecla vecina mal pulsada:

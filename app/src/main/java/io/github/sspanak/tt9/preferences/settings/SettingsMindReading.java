@@ -41,6 +41,6 @@ public class SettingsMindReading extends SettingsKeyChars {
 	}
 
 	public boolean getMindReadingInAllFields() {
-		return prefs.getBoolean("auto_mind_reading_in_all_fields", false);
+		return prefs.getBoolean("auto_mind_reading_in_all_fields", true); // TT9 Plus: also in WhatsApp and other apps that ask for no suggestions
 	}
 }

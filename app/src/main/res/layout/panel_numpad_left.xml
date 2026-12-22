@@ -56,28 +56,40 @@
 		<include layout="@layout/key_overlay_icons" />
 	</RelativeLayout>
 
-	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_i">
-		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCharInvertedExclamation
+	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_w">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCustomChar1
 			style="@style/TTheme.Numpad.Key.Large"
-			android:id="@+id/soft_key_extra_inverted_exclamation"
+			android:id="@+id/soft_key_custom_1"
 			tools:ignore="Instantiatable" />
 		<include layout="@layout/key_overlay_icons" />
+		<include layout="@layout/key_overlay_number_hold_text" />
 	</RelativeLayout>
 
-	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_q">
-		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCharInvertedQuestion
+	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_x">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCustomChar2
 			style="@style/TTheme.Numpad.Key.Large"
-			android:id="@+id/soft_key_extra_inverted_question"
+			android:id="@+id/soft_key_custom_2"
 			tools:ignore="Instantiatable" />
 		<include layout="@layout/key_overlay_icons" />
+		<include layout="@layout/key_overlay_number_hold_text" />
 	</RelativeLayout>
 
-	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_a">
-		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCharAt
+	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_y">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCustomChar3
 			style="@style/TTheme.Numpad.Key.Large"
-			android:id="@+id/soft_key_extra_at"
+			android:id="@+id/soft_key_custom_3"
 			tools:ignore="Instantiatable" />
 		<include layout="@layout/key_overlay_icons" />
+		<include layout="@layout/key_overlay_number_hold_text" />
+	</RelativeLayout>
+
+	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_z">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyCustomChar4
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_custom_4"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+		<include layout="@layout/key_overlay_number_hold_text" />
 	</RelativeLayout>
 
 	<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_v">

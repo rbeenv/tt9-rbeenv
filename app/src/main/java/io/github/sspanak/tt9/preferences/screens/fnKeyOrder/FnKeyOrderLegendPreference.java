@@ -38,7 +38,7 @@ public class FnKeyOrderLegendPreference extends PreferencePlainText {
 			.append("\n8 = OK\n")
 			.append("\nL = ").append(__(R.string.accessibility_key_left))
 			.append("\nR = ").append(__(R.string.accessibility_key_right))
-			.append("\nI = ¡").append("\nQ = ¿").append("\nA = @")
+			.append("\nW, X, Y, Z = ").append(__(R.string.pref_custom_keys_legend))
 			.append("\nC = ").append(__(new CmdEditText().getName()))
 			.append("\nE = ").append(__(new CmdShowEmojis().getName()))
 			.append("\nN = ").append(__(new CmdNextLanguage().getName()))

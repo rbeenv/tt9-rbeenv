@@ -12,6 +12,8 @@ public class CollectionColorScheme {
 
 	public static AbstractColorScheme[] getAll(@NonNull Context context) {
 		return new AbstractColorScheme[] {
+			new ColorSchemeTouchPal(context), // TT9 Plus
+			new ColorSchemeTouchPal(context), // TT9 Plus
 			new ColorSchemeSystem(context),
 			new ColorSchemeSystemDark(context),
 			new ColorSchemeSystemLight(context)

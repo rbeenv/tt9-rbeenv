@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TT9 Plus: toolbar above the keys, like on TouchPal / TyNi -->
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	style="@style/TTheme.Numpad.Toolbar"
+	android:id="@+id/numpad_toolbar">
+
+	<RelativeLayout style="@style/TTheme.Numpad.Toolbar.Wrapper">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyAddWord
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_toolbar_add_word"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+	</RelativeLayout>
+
+	<RelativeLayout style="@style/TTheme.Numpad.Toolbar.Wrapper">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyEditText
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_toolbar_edit_text"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+	</RelativeLayout>
+
+	<RelativeLayout style="@style/TTheme.Numpad.Toolbar.Wrapper">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyVoiceInput
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_toolbar_voice_input"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+	</RelativeLayout>
+
+	<RelativeLayout style="@style/TTheme.Numpad.Toolbar.Wrapper">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyShowEmojis
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_toolbar_show_emojis"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+	</RelativeLayout>
+
+	<RelativeLayout style="@style/TTheme.Numpad.Toolbar.Wrapper">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyToolbarSettings
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_toolbar_settings"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+	</RelativeLayout>
+
+	<RelativeLayout style="@style/TTheme.Numpad.Toolbar.Wrapper">
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeySelectKeyboard
+			style="@style/TTheme.Numpad.Key.Large"
+			android:id="@+id/soft_key_toolbar_select_keyboard"
+			tools:ignore="Instantiatable" />
+		<include layout="@layout/key_overlay_icons" />
+	</RelativeLayout>
+</LinearLayout>

@@ -9,5 +9,27 @@
 		app:title="@string/fn_key_order_column_2"
 		/>
 	<Preference app:key="pref_reset_fn_key_order" app:title="@string/fn_key_order_restore_default" />
+	<PreferenceCategory app:title="@string/pref_custom_keys_title" app:summary="@string/pref_custom_keys_summary">
+		<EditTextPreference
+			app:key="pref_custom_key_1"
+			app:title="@string/pref_custom_key_w"
+			app:defaultValue="SYM"
+			app:useSimpleSummaryProvider="true" />
+		<EditTextPreference
+			app:key="pref_custom_key_2"
+			app:title="@string/pref_custom_key_x"
+			app:defaultValue="? …"
+			app:useSimpleSummaryProvider="true" />
+		<EditTextPreference
+			app:key="pref_custom_key_3"
+			app:title="@string/pref_custom_key_y"
+			app:defaultValue="¿ ?"
+			app:useSimpleSummaryProvider="true" />
+		<EditTextPreference
+			app:key="pref_custom_key_4"
+			app:title="@string/pref_custom_key_z"
+			app:defaultValue="¡ !"
+			app:useSimpleSummaryProvider="true" />
+	</PreferenceCategory>
 	<io.github.sspanak.tt9.preferences.screens.fnKeyOrder.FnKeyOrderLegendPreference />
 </PreferenceScreen>

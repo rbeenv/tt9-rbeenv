@@ -384,4 +384,12 @@
 	<string name="voice_input_error_not_available">Voice input is not available</string>
 	<string name="pref_fuzzy_keys">Mistyped key correction</string>
 	<string name="pref_fuzzy_keys_summary">Also suggest words as if you had pressed a neighbouring key by mistake.</string>
+	<string name="pref_custom_keys_title">Keys with your own characters</string>
+	<string name="pref_custom_keys_summary">Put W, X, Y or Z in a column to use them. Write the character for a tap, a space and the character for a long press, for example: ¡ !. SYM shows the list of symbols.</string>
+	<string name="pref_custom_keys_legend">keys with your own characters (see below)</string>
+	<string name="pref_custom_key_w">Key W</string>
+	<string name="pref_custom_key_x">Key X</string>
+	<string name="pref_custom_key_y">Key Y</string>
+	<string name="pref_custom_key_z">Key Z</string>
+	<string name="pref_color_scheme_touchpal">TouchPal (dark)</string>
 </resources>

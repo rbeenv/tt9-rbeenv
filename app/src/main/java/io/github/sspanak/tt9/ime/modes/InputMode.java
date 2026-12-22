@@ -271,6 +271,16 @@ abstract public class InputMode {
 	}
 
 
+	/**
+	 * TT9 Plus: shows the punctuation and symbols of the 1-key in the suggestion bar (the "SYM" key).
+	 */
+	public void loadSymbols() {
+		reset();
+		digitSequence = seq.CHARS_1_SEQUENCE;
+		loadSpecialCharacters();
+	}
+
+
 	protected int getEmojiGroup() {
 		return digitSequence.length() - seq.EMOJI_SEQUENCE.length();
 	}

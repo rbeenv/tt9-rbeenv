@@ -1,5 +1,7 @@
 package io.github.sspanak.tt9.ui.main.keys;
 
+import io.github.sspanak.tt9.ime.modes.InputModeKind;
+
 import android.content.Context;
 import android.util.AttributeSet;
 import android.view.Gravity;
@@ -90,7 +92,14 @@ public class SoftKeyLF4 extends BaseSwipeableKey {
 
 	@Override
 	protected String getTitle() {
-		return tt9 != null ? tt9.getInputModeName() : getContext().getString(R.string.virtual_key_input_mode);
+		if (tt9 == null) {
+			return getContext().getString(R.string.virtual_key_input_mode);
+		}
+		// TT9 Plus: "T9" like on TouchPal / TyNi. The language is shown on the space key instead.
+		if (InputModeKind.isPredictive(tt9.getInputMode()) && !tt9.getSettings().isMainLayoutClassic()) {
+			return "T9";
+		}
+		return tt9.getInputModeName();
 	}
 
 	@Override

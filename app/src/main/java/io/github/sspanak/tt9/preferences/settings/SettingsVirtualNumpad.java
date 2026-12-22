@@ -27,9 +27,15 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 	public final static int NUMPAD_SHAPE_V = 1;
 	public final static int NUMPAD_SHAPE_LONG_SPACE = 2;
 
-	// fork: left = ¡ ¿ @ and add word (TyNi / TouchPal style); right = backspace, predictive toggle, shift, enter
-	public static final String DEFAULT_LFN_KEY_ORDER = "IQA2";
-	public static final String DEFAULT_RFN_KEY_ORDER = "5T38";
+	// TT9 Plus (TouchPal / TyNi layout):
+	//  left = 4 keys with characters chosen by the user (SYM, ?, ¿, ¡ by default)
+	//  right = backspace, input mode (tap: T9 / Abc / 123, hold: next language), shift, enter
+	public static final String DEFAULT_LFN_KEY_ORDER = "WXYZ";
+	public static final String DEFAULT_RFN_KEY_ORDER = "5438";
+
+	// TT9 Plus: user-defined keys. Format: "tap hold", e.g. "¡ !". "SYM" shows the symbol list.
+	public static final String CUSTOM_KEY_SYMBOLS = "SYM";
+	private static final String[] DEFAULT_CUSTOM_KEYS = { CUSTOM_KEY_SYMBOLS, "? …", "¿ ?", "¡ !" };
 
 	public static final HashMap<Character, Integer> KEY_ORDER_MAP = new HashMap<>() {{
 		put('1', R.id.soft_key_wrapper_1);
@@ -47,14 +53,26 @@ public class SettingsVirtualNumpad extends SettingsCustomKeyActions {
 		put('R', R.id.soft_key_wrapper_r);
 		put('T', R.id.soft_key_wrapper_t);
 		put('V', R.id.soft_key_wrapper_v);
-		// TT9 Plus: ¡ ¿ @
-		put('I', R.id.soft_key_wrapper_i);
-		put('Q', R.id.soft_key_wrapper_q);
-		put('A', R.id.soft_key_wrapper_a);
+		// TT9 Plus: user-defined keys
+		put('W', R.id.soft_key_wrapper_w);
+		put('X', R.id.soft_key_wrapper_x);
+		put('Y', R.id.soft_key_wrapper_y);
+		put('Z', R.id.soft_key_wrapper_z);
 	}};
 
 	SettingsVirtualNumpad(Context context) {
 		super(context);
+	}
+
+	/**
+	 * TT9 Plus: what the user-defined key number "slot" (1 to 4) types.
+	 */
+	public String getCustomKey(int slot) {
+		if (slot < 1 || slot > DEFAULT_CUSTOM_KEYS.length) {
+			return "";
+		}
+		final String value = prefs.getString("pref_custom_key_" + slot, DEFAULT_CUSTOM_KEYS[slot - 1]);
+		return value != null ? value : "";
 	}
 
 	public boolean getAllowSystemTapSound() {

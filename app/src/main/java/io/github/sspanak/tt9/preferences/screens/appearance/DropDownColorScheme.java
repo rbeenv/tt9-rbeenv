@@ -16,7 +16,7 @@ import io.github.sspanak.tt9.preferences.settings.SettingsStore;
 
 public class DropDownColorScheme extends EnhancedDropDownPreference {
 	public static final String NAME = "pref_theme";
-	public static final String DEFAULT = String.valueOf(ColorSchemeSystem.ID);
+	public static final String DEFAULT = String.valueOf(io.github.sspanak.tt9.colors.ColorSchemeTouchPal.ID); // TT9 Plus
 
 	@Nullable protected SettingsStore settings;
 

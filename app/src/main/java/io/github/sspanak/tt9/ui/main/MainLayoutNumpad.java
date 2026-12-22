@@ -88,6 +88,13 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 			final View wrapper = (View) key.getParent();
 			final View container = wrapper != null ? (View) wrapper.getParent() : null;
+
+			// TT9 Plus: the toolbar keys are flatter than the rest
+			if (container != null && container.getId() == R.id.numpad_toolbar) {
+				key.setHeight(Math.round(defaultHeight * SettingsStore.TOOLBAR_KEY_HEIGHT_RATIO));
+				continue;
+			}
+
 			final boolean isLastInColumn = wrapper != null && (wrapper.getId() == lastLFnWrapperId || wrapper.getId() == lastRFnWrapperId);
 
 			if (container != null && container.equals(leftColumn)) {
@@ -124,7 +131,8 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 	@Override
 	protected int getKeyColumnHeight(int keyHeight) {
-		return keyHeight * 3 + getLastSideKeyHeight(keyHeight);
+		// TT9 Plus: plus the toolbar row above the keys
+		return keyHeight * 3 + getLastSideKeyHeight(keyHeight) + Math.round(keyHeight * SettingsStore.TOOLBAR_KEY_HEIGHT_RATIO);
 	}
 
 
@@ -160,6 +168,20 @@ class MainLayoutNumpad extends MainLayoutClassic {
 		addKey(R.id.soft_key_extra_text_editing);
 		addKey(R.id.soft_key_extra_toggle_predictive_mode);
 		addKey(R.id.soft_key_extra_voice_input);
+
+		// TT9 Plus: user-defined keys
+		addKey(R.id.soft_key_custom_1);
+		addKey(R.id.soft_key_custom_2);
+		addKey(R.id.soft_key_custom_3);
+		addKey(R.id.soft_key_custom_4);
+
+		// TT9 Plus: toolbar
+		addKey(R.id.soft_key_toolbar_add_word);
+		addKey(R.id.soft_key_toolbar_edit_text);
+		addKey(R.id.soft_key_toolbar_voice_input);
+		addKey(R.id.soft_key_toolbar_show_emojis);
+		addKey(R.id.soft_key_toolbar_settings);
+		addKey(R.id.soft_key_toolbar_select_keyboard);
 
 		return keys;
 	}
