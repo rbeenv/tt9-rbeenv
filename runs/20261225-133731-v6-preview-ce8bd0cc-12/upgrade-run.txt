@@ -1,0 +1,15 @@
+{'android': '14', 'api': '34', 'size': 'Physical size: 1080x2340', 'density': 'Physical density: 440', 'locale': 'es-ES'}
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- old_release_in_use
+   pass (72.3 s) 
+-- install_over_old_release
+   pass (4.6 s) 
+-- works_after_upgrade
+   pass (25.9 s) 
+-- symbols_after_upgrade
+   pass (7.3 s) 
