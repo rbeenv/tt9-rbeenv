@@ -329,6 +329,21 @@
 		<item name="android:padding">0dp</item>
 	</style>
 
+	<!-- TT9 Plus: full keyboard with letters, in landscape -->
+	<style name="TTheme.Numpad.Qwerty" parent="">
+		<item name="android:gravity">bottom</item>
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:orientation">vertical</item>
+	</style>
+
+	<style name="TTheme.Numpad.Qwerty.Row" parent="">
+		<item name="android:gravity">center</item>
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:orientation">horizontal</item>
+	</style>
+
 	<style name="TTheme.Numpad.Column" parent="">
 		<item name="android:layout_width">0dp</item>
 		<item name="android:layout_height">wrap_content</item>

@@ -129,6 +129,11 @@ public class StaticMainView {
 		return main != null && main.isSymbolPanelShown();
 	}
 
+	/** TT9 Plus: the full keyboard with letters, in landscape. */
+	public boolean isQwertyShown() {
+		return main != null && main.isQwertyShown();
+	}
+
 	public boolean isBackgroundBlendingEnabled() {
 		return main != null && main.shouldEnableBackgroundBlending();
 	}

@@ -29,6 +29,9 @@ public class WordPredictions extends Predictions {
 	private String inputWord;
 	private boolean isStemFuzzy;
 
+	// TT9 Plus: the exact letters of the word, when typing on the QWERTY keyboard
+	@NonNull private String letterPrefix = "";
+
 	private String lastEnforcedTopWord;
 	protected String penultimateWord;
 
@@ -67,6 +70,12 @@ public class WordPredictions extends Predictions {
 
 	public WordPredictions setStem(String stem) {
 		this.stem = stem;
+		return this;
+	}
+
+
+	public WordPredictions setLetterPrefix(@NonNull String prefix) {
+		letterPrefix = prefix;
 		return this;
 	}
 
@@ -192,6 +201,10 @@ public class WordPredictions extends Predictions {
 			final String before = beforeCursor.toString();
 			final boolean isWholeText = before.length() < SettingsStore.AUTO_ASSISTANCE_BEFORE_TEXT;
 			final int[] context = LmTokenizer.getContext(model, LmTokenizer.removeCurrentWord(before), isWholeText);
+
+			if (!letterPrefix.isEmpty()) {
+				return WordRanker.rankByPrefix(model, context, letterPrefix, dbWords, userWords);
+			}
 
 			final WordRanker.Result ranked = WordRanker.rank(model, context, sequence, dbWords, userWords, isFuzzyMatchingAllowed());
 			final FuzzyResult result = new FuzzyResult(ranked.exactCount);

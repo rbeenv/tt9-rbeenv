@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TT9 Plus: replaces the number keys in landscape, see MainLayoutNumpad -->
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	style="@style/TTheme.Numpad.Qwerty"
+	android:id="@+id/qwerty_panel"
+	android:visibility="gone">
+
+	<LinearLayout style="@style/TTheme.Numpad.Qwerty.Row">
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_q"
+				android:tag="q"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_w"
+				android:tag="w"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_e"
+				android:tag="e"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_r"
+				android:tag="r"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_t"
+				android:tag="t"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_y"
+				android:tag="y"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_u"
+				android:tag="u"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_i"
+				android:tag="i"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_o"
+				android:tag="o"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_p"
+				android:tag="p"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+	</LinearLayout>
+
+	<LinearLayout style="@style/TTheme.Numpad.Qwerty.Row">
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_a"
+				android:tag="a"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_s"
+				android:tag="s"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_d"
+				android:tag="d"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_f"
+				android:tag="f"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_g"
+				android:tag="g"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_h"
+				android:tag="h"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_j"
+				android:tag="j"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_k"
+				android:tag="k"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_l"
+				android:tag="l"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_enie"
+				android:tag="ñ"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+	</LinearLayout>
+
+	<LinearLayout style="@style/TTheme.Numpad.Qwerty.Row">
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="3">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyShift
+				style="@style/TTheme.Numpad.Key.Large"
+				android:id="@+id/soft_key_qwerty_shift"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_icons" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_z"
+				android:tag="z"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_x"
+				android:tag="x"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_c"
+				android:tag="c"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_v"
+				android:tag="v"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_b"
+				android:tag="b"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_n"
+				android:tag="n"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyLetter
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_letter_m"
+				android:tag="m"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="3">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyBackspace
+				style="@style/TTheme.Numpad.Key.Large"
+				android:id="@+id/soft_key_qwerty_backspace"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+	</LinearLayout>
+
+	<LinearLayout style="@style/TTheme.Numpad.Qwerty.Row">
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="3">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyQwertyDigits
+				style="@style/TTheme.Numpad.Key.Large"
+				android:id="@+id/soft_key_qwerty_digits"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyQwertySymbols
+				style="@style/TTheme.Numpad.Key.Large"
+				android:id="@+id/soft_key_qwerty_symbols"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyQwertyChar
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_qwerty_comma"
+				android:tag=",!"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="6">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyQwertySpace
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_qwerty_space"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyQwertyChar
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_qwerty_period"
+				android:tag=".?"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="2">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyForwardDelete
+				style="@style/TTheme.Numpad.Key.Large"
+				android:id="@+id/soft_key_qwerty_forward_delete"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper.HalfWidth" android:layout_weight="3">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyOk
+				style="@style/TTheme.Numpad.Key.OK"
+				android:id="@+id/soft_key_qwerty_ok"
+				tools:ignore="Instantiatable" />
+		</RelativeLayout>
+	</LinearLayout>
+</LinearLayout>

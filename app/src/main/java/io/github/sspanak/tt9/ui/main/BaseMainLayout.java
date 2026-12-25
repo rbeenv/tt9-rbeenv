@@ -342,6 +342,9 @@ abstract public class BaseMainLayout {
 	boolean showSymbolPanel(int tab) { return false; }
 	boolean isSymbolPanelShown() { return false; }
 
+	// TT9 Plus: the full keyboard with letters
+	boolean isQwertyShown() { return false; }
+
 
 	/**
 	 * Determines if any function panel is visible. This method can be overridden by plugin layouts

@@ -467,6 +467,40 @@ public class NextWordModel {
 	}
 
 
+	/**
+	 * TT9 Plus: words that begin with the given letters, including the ones that are not longer. This is
+	 * for typing on the QWERTY keyboard, see PrefixMatcher.
+	 */
+	List<Candidate> getWordsWithPrefix(int[] context, String prefix, int limit) {
+		if (prefix.isEmpty() || limit <= 0) {
+			return new ArrayList<>();
+		}
+
+		final HashSet<Integer> ids = new HashSet<>();
+
+		// what usually comes after the previous words...
+		for (int n = Math.min(context.length, MAX_CONTEXT); n > 0; n--) {
+			final int c = orders[n].find(context, n);
+			for (int i = c < 0 ? 0 : orders[n].start[c], end = c < 0 ? 0 : orders[n].start[c + 1], found = 0; i < end && found < limit; i++) {
+				final int id = orders[n].next[i];
+				if (isSuggestible(id) && PrefixMatcher.matches(getWord(id), prefix) && ids.add(id)) {
+					found++;
+				}
+			}
+		}
+
+		// ... and what is common in general
+		for (int id = FIRST_WORD, found = 0; id < words.length + FIRST_WORD && found < limit; id++) {
+			if (isSuggestible(id) && PrefixMatcher.matches(getWord(id), prefix)) {
+				ids.add(id);
+				found++;
+			}
+		}
+
+		return toCandidates(context, ids, limit);
+	}
+
+
 	private static boolean isCompletion(long wordDigits, long prefix, int shift) {
 		return prefix != 0 && (wordDigits >>> shift) == (prefix >>> shift) && wordDigits != prefix;
 	}

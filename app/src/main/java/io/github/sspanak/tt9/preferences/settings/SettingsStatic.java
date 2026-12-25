@@ -40,6 +40,7 @@ public class SettingsStatic extends SettingsColors {
 	public final static float SOFT_KEY_AMOUNT_OF_KEY_SIZE_FOR_SWIPE = 0.5f; // 1 = full key size
 	public final static int SOFT_KEY_DOUBLE_CLICK_DELAY = 500; // ms
 	public final static int SOFT_KEY_REPEAT_DELAY = 40; // ms
+	public static final float LANDSCAPE_KEYS_MAX_HEIGHT_RATIO = 0.46f; // TT9 Plus
 	public static final float TOOLBAR_KEY_HEIGHT_RATIO = 0.62f; // TT9 Plus
 	public static final String SOFT_KEY_TEXT_LEFT_DEFAULT = ","; // TT9 Plus: comma and full stop beside the space bar
 	public static final String SOFT_KEY_TEXT_RIGHT_DEFAULT = ".";

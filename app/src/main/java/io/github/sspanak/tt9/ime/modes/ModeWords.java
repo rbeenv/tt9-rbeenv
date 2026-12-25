@@ -12,6 +12,8 @@ import java.util.List;
 import io.github.sspanak.tt9.R;
 import io.github.sspanak.tt9.hacks.InputType;
 import io.github.sspanak.tt9.ime.helpers.TextField;
+import io.github.sspanak.tt9.ime.mindreader.lm.PrefixMatcher;
+import io.github.sspanak.tt9.ime.mindreader.lm.WordRanker;
 import io.github.sspanak.tt9.ime.modes.helpers.AutoTextCase;
 import io.github.sspanak.tt9.ime.modes.helpers.Sequences;
 import io.github.sspanak.tt9.ime.modes.predictions.WordPredictions;
@@ -33,6 +35,8 @@ class ModeWords extends ModeCheonjiin {
 	// TT9 Plus: Backspace only deletes. It must not replace the word with another one for the same keys.
 	@NonNull private String keptWord = ""; // what must remain on the screen after deleting
 	@NonNull private String chosenPrefix = ""; // the letters the user has confirmed, preferred when continuing the word
+
+	private boolean isLetterKeyboard = false; // QWERTY
 
 	// stem filter
 	private boolean isStemFuzzy = false;
@@ -158,7 +162,7 @@ class ModeWords extends ModeCheonjiin {
 		final ArrayList<String> list = super.getSuggestions();
 
 		if (!keptWord.isEmpty() && keptWord.length() == digitSequence.length()) {
-			list.removeIf(keptWord::equalsIgnoreCase);
+			list.removeIf(word -> keptWord.equalsIgnoreCase(word) || (isLetterKeyboard && !PrefixMatcher.matches(word, keptWord)));
 			list.add(0, keptWord);
 		} else if (!chosenPrefix.isEmpty() && chosenPrefix.length() < digitSequence.length()) {
 			final int length = chosenPrefix.length();
@@ -176,6 +180,56 @@ class ModeWords extends ModeCheonjiin {
 	@Override
 	public boolean containsGeneratedSuggestions() {
 		return keptWord.isEmpty() && super.containsGeneratedSuggestions();
+	}
+
+
+	@Nullable
+	@Override
+	public String onLetter(@NonNull String letter, @NonNull String visibleWord, @NonNull String[] surroundingChars) {
+		if (!canKeepWord()) {
+			return null;
+		}
+
+		final String word = (isTyping() ? visibleWord : "") + letter;
+		final String sequence;
+		try {
+			sequence = language.getDigitSequenceForWord(word);
+		} catch (InvalidLanguageCharactersException e) {
+			Logger.d(LOG_TAG, "Not composing: '" + word + "'. " + e.getMessage());
+			return null;
+		}
+
+		// punctuation and emojis are not a part of the word
+		if (sequence.length() != word.length() || !WordRanker.isLetterSequence(sequence)) {
+			return null;
+		}
+
+		setSurroundingText(surroundingChars);
+		basicReset();
+		isCursorDirectionForward = true;
+		disablePredictions = false;
+		ignoreNextSpace = false;
+		isStemFuzzy = false;
+		stem = "";
+
+		digitSequence = sequence;
+		keptWord = word;
+		chosenPrefix = word;
+		isLetterKeyboard = true;
+
+		return word;
+	}
+
+
+	@Override
+	public boolean isTypingLetters() {
+		return isLetterKeyboard && !keptWord.isEmpty();
+	}
+
+
+	@Override
+	public void setLetterKeyboard(boolean yes) {
+		isLetterKeyboard = yes;
 	}
 
 
@@ -449,6 +503,7 @@ class ModeWords extends ModeCheonjiin {
 			.setInputWord(currentWord.isEmpty() ? stem : currentWord)
 			.setIsStemFuzzy(isStemFuzzy)
 			.setStem(stem)
+			.setLetterPrefix(isTypingLetters() ? keptWord : "")
 			.setAfterCursor(afterCursor)
 			.setBeforeCursor(beforeCursor)
 			.setDigitSequence(digitSequence)
@@ -514,6 +569,7 @@ class ModeWords extends ModeCheonjiin {
 	@Override
 	public void onAcceptSuggestion(@NonNull String currentWord, boolean preserveWords) {
 		lastAcceptedWord = currentWord;
+		final boolean isTypedWithLetters = isTypingLetters();
 		clearKeptWord();
 		String previousSequence = digitSequence;
 
@@ -531,6 +587,11 @@ class ModeWords extends ModeCheonjiin {
 		}
 
 		if (TextTools.isGraphic(currentWord) || new Text(currentWord).isNumeric()) {
+			return;
+		}
+
+		// The exact letters say nothing about which word is preferred for the same T9 keys.
+		if (isTypedWithLetters) {
 			return;
 		}
 

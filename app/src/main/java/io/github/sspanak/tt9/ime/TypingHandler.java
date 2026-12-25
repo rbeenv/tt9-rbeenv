@@ -372,6 +372,99 @@ public abstract class TypingHandler extends KeyPadHandler {
 
 
 	/**
+	 * TT9 Plus: a letter from the QWERTY keyboard, in lowercase. The text on the screen is always exactly
+	 * what has been typed. The suggestions are only longer words, or the same one with accents.
+	 */
+	public boolean onLetter(@NonNull String letter) {
+		if (letter.isEmpty() || shouldBeOff()) {
+			return false;
+		}
+
+		// No need to wait for the suggestions, unless there are other keys before this one, or we must first
+		// know which word they will put on the screen.
+		if ((!deferredKeys.isEmpty() || !mInputMode.isTypingLetters()) && deferUntilWordIsReady(() -> onLetter(letter))) {
+			return true;
+		}
+
+		lastKeyEndedWord = false;
+		suggestionOps.cancelDelayedAccept();
+		resetKeyRepeat();
+		stopWaitingForSpaceTrimKey();
+		mindReader.clearContext();
+
+		String word = null;
+		if (!DictionaryLoader.isRunning()) {
+			recomposeBeforeLetter();
+			word = composeLetter(letter);
+			if (word == null && mInputMode.isTyping()) {
+				finishCurrentWord(); // e.g. punctuation
+				word = composeLetter(letter);
+			}
+		}
+
+		if (word == null) {
+			finishCurrentWord();
+			mInputMode.determineNextWordTextCase(textField.getStringBeforeCursor(), -1);
+			textField.setText(toLetterCase(letter));
+			updateShiftStateDebounced(null, true, false);
+		} else {
+			appHacks.setComposingText(word);
+			getSuggestions(0, word, null);
+		}
+
+		forceShowWindow();
+
+		return true;
+	}
+
+
+	@Nullable
+	private String composeLetter(@NonNull String letter) {
+		final String[] surroundingText = textField.getSurroundingStringForAutoAssistance(settings, mInputMode);
+		if (!mInputMode.isTyping()) {
+			mInputMode.determineNextWordTextCase(surroundingText[0], -1);
+		}
+
+		return mInputMode.onLetter(toLetterCase(letter), textField.getComposingText(), surroundingText);
+	}
+
+
+	/**
+	 * When the cursor is right after a word, the letter continues it. For example, when the phone is
+	 * rotated in the middle of the word.
+	 */
+	private void recomposeBeforeLetter() {
+		if (!InputModeKind.isPredictive(mInputMode) || mInputMode.isTyping() || !textSelection.isEmpty()) {
+			return;
+		}
+
+		final String before = textField.getStringBeforeCursor(1);
+		if (before.isEmpty() || !Character.isLetter(before.charAt(before.length() - 1))) {
+			return;
+		}
+
+		if (!textField.recompose(mInputMode.recompose())) {
+			mInputMode.reset();
+		}
+	}
+
+
+	@NonNull
+	private String toLetterCase(@NonNull String letter) {
+		return isNextLetterUpperCase() ? letter.toUpperCase(mLanguage.getLocale()) : letter;
+	}
+
+
+	/**
+	 * TT9 Plus: how the next letter from the QWERTY keyboard will be typed.
+	 */
+	public boolean isNextLetterUpperCase() {
+		final int textCase = mInputMode.getTextCaseRaw();
+		return textCase == InputMode.CASE_UPPER || (textCase == InputMode.CASE_CAPITALIZE && !mInputMode.isTyping());
+	}
+
+
+	/**
 	 * TT9 Plus: finishes the word being typed and leaves no suggestions. The next-word predictions the
 	 * user has not selected are discarded.
 	 */

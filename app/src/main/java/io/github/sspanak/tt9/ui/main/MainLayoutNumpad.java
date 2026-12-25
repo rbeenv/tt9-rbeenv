@@ -10,16 +10,20 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 
 import io.github.sspanak.tt9.R;
 import io.github.sspanak.tt9.ime.TraditionalT9;
+import io.github.sspanak.tt9.ime.modes.InputModeKind;
+import io.github.sspanak.tt9.languages.LanguageKind;
 import io.github.sspanak.tt9.preferences.settings.SettingsStore;
 import io.github.sspanak.tt9.preferences.settings.SettingsVirtualNumpad;
 import io.github.sspanak.tt9.ui.main.keys.SoftKey;
 import io.github.sspanak.tt9.ui.main.keys.SoftKeyArrow;
 import io.github.sspanak.tt9.ui.main.keys.SoftKeyText;
 import io.github.sspanak.tt9.util.Logger;
+import io.github.sspanak.tt9.util.sys.DeviceInfo;
 
 class MainLayoutNumpad extends MainLayoutClassic {
 	private static final String LOG_TAG = MainLayoutNumpad.class.getSimpleName();
@@ -29,6 +33,9 @@ class MainLayoutNumpad extends MainLayoutClassic {
 	private int lastRFnWrapperId = -1;
 
 	@Nullable private SymbolPanel symbolPanel; // TT9 Plus
+	// TT9 Plus: QWERTY
+	@NonNull private final HashSet<SoftKey> qwertyKeys = new HashSet<>();
+	private boolean isQwertyShown = false;
 
 
 	MainLayoutNumpad(TraditionalT9 tt9) {
@@ -44,7 +51,13 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 	@Override
 	protected int[] calculateKeyHeight() {
-		final int defaultHeight = super.calculateKeyHeight()[0];
+		int defaultHeight = super.calculateKeyHeight()[0];
+
+		// TT9 Plus: there is an extra row with the toolbar, and the text must remain visible
+		if (DeviceInfo.isLandscapeOrientation(tt9)) {
+			final int maxHeight = Math.round(DeviceInfo.getScreenHeight(tt9.getApplicationContext()) * SettingsStore.LANDSCAPE_KEYS_MAX_HEIGHT_RATIO);
+			defaultHeight = Math.min(defaultHeight, Math.round(maxHeight / (4 + SettingsStore.TOOLBAR_KEY_HEIGHT_RATIO)));
+		}
 
 		// in case some of the Fn keys are hidden, we need to stretch the rest
 		final int lfnCount = tt9.getSettings().getLfnKeyOrder().length();
@@ -79,8 +92,16 @@ class MainLayoutNumpad extends MainLayoutClassic {
 		final View leftColumn = view.findViewById(R.id.numpad_column_fn_left);
 		final View rightColumn = view.findViewById(R.id.numpad_column_fn_right);
 
+		// all 4 rows of QWERTY have the same height, and take the same space as the number keys and the toolbar
+		final int qwertyKeyHeight = getKeyColumnHeight(defaultHeight) / 4;
+
 		for (SoftKey key : getKeys()) {
 			if (key instanceof SoftKeyArrow && ((SoftKeyArrow) key).isSmall()) {
+				continue;
+			}
+
+			if (qwertyKeys.contains(key)) {
+				key.setHeight(qwertyKeyHeight);
 				continue;
 			}
 
@@ -186,7 +207,23 @@ class MainLayoutNumpad extends MainLayoutClassic {
 		addKey(R.id.soft_key_toolbar_settings);
 		addKey(R.id.soft_key_toolbar_forward_delete);
 
+		// TT9 Plus: QWERTY
+		addQwertyKeys(view.findViewById(R.id.qwerty_panel));
+		keys.addAll(qwertyKeys);
+
 		return keys;
+	}
+
+
+	private void addQwertyKeys(@Nullable ViewGroup container) {
+		for (int i = 0; container != null && i < container.getChildCount(); i++) {
+			final View child = container.getChildAt(i);
+			if (child instanceof SoftKey) {
+				qwertyKeys.add((SoftKey) child);
+			} else if (child instanceof ViewGroup) {
+				addQwertyKeys((ViewGroup) child);
+			}
+		}
 	}
 
 
@@ -318,8 +355,66 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 	private void toggleKeys(boolean show) {
 		togglePanel(R.id.status_bar_container, show);
-		togglePanel(R.id.numpad_toolbar, show);
-		togglePanel(R.id.main_soft_keys, show);
+		togglePanel(R.id.numpad_toolbar, show && !isQwertyShown);
+		togglePanel(R.id.main_soft_keys, show && !isQwertyShown);
+		togglePanel(R.id.qwerty_panel, show && isQwertyShown);
+	}
+
+
+	/**
+	 * TT9 Plus: when the phone is in landscape, there is enough space for all letters. The number keys are
+	 * still necessary for typing numbers and for editing text.
+	 */
+	private boolean shouldShowQwerty() {
+		return
+			view != null
+			&& DeviceInfo.isLandscapeOrientation(tt9)
+			&& !tt9.isInputModeNumeric()
+			&& !InputModeKind.isPassthrough(tt9.getInputMode())
+			&& !isTextEditingShown
+			&& tt9.getLanguage() != null
+			&& tt9.getLanguage().hasABC()
+			&& LanguageKind.isLatinBased(tt9.getLanguage());
+	}
+
+
+	@Override
+	boolean isQwertyShown() {
+		return isQwertyShown;
+	}
+
+
+	private void updateQwerty() {
+		final boolean wasShown = isQwertyShown;
+		isQwertyShown = shouldShowQwerty();
+
+		if (!isSymbolPanelShown()) {
+			toggleKeys(true);
+		}
+
+		if (isQwertyShown != wasShown) {
+			setWidth(tt9.getSettings().getWidthPercent(!DeviceInfo.isLandscapeOrientation(tt9), null), tt9.getSettings().getAlignment(null));
+			setBackgroundBlending();
+		}
+	}
+
+
+	@Override
+	void setWidth(int widthPercent, int gravity) {
+		super.setWidth(isQwertyShown ? 100 : widthPercent, gravity);
+	}
+
+
+	@Override
+	public boolean shouldEnableBackgroundBlending() {
+		return isQwertyShown ? DeviceInfo.AT_LEAST_ANDROID_12 : super.shouldEnableBackgroundBlending();
+	}
+
+
+	@Override
+	void renderKeys(boolean onlyDynamic) {
+		updateQwerty();
+		super.renderKeys(onlyDynamic);
 	}
 
 
@@ -339,6 +434,7 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 	@Override
 	protected void beforeRender() {
+		updateQwerty();
 		reorderFnKeys();
 		setKeyColumnWidth(tt9.getSettings().getNumpadFnKeyScale(null));
 	}

@@ -28,6 +28,7 @@
 
 		</LinearLayout>
 
+		<include layout="@layout/panel_qwerty" />
 		<include layout="@layout/panel_symbols" />
 
 		<include

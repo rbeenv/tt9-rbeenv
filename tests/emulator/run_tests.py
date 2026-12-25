@@ -29,6 +29,7 @@ LEFT_KEYS = ["soft_key_custom_1", "soft_key_custom_2", "soft_key_custom_3", "sof
 RIGHT_KEYS = ["soft_key_numpad_backspace", "soft_key_lf4", "soft_key_shift", "soft_key_numpad_ok"]
 TOOLBAR = ["soft_key_toolbar_add_word", "soft_key_toolbar_edit_text", "soft_key_toolbar_voice_input",
            "soft_key_toolbar_show_emojis", "soft_key_toolbar_settings", "soft_key_toolbar_forward_delete"]
+QWERTY = {"ñ": "soft_key_letter_enie", ",": "soft_key_qwerty_comma", ".": "soft_key_qwerty_period"}
 SYMBOL_TABS = ["recent", "symbols", "smileys", "nature", "objects", "travel", "shapes"]
 
 # (text already in the field, last word typed on the keyboard, words a person would expect)
@@ -124,7 +125,8 @@ class Keyboard:
 
     def space(self, screen=None):
         screen = screen or self.screen()
-        return screen.one("soft_key_200", pkg=PKG) or screen.one("soft_key_0", pkg=PKG)
+        return (screen.one("soft_key_200", pkg=PKG) or screen.one("soft_key_0", pkg=PKG)
+                or screen.one("soft_key_qwerty_space", pkg=PKG))
 
     def lang(self, screen=None):
         """The language on the space bar; "" when it is not shown (only one language enabled)."""
@@ -165,6 +167,21 @@ class Keyboard:
                 raise AssertionError(f"the key {c!r} is not on the screen")
             points.append(node.center)
         return self.p.call("taps", points=points, gap=gap, hold=hold)
+
+    def write(self, text, gap=130, hold=40):
+        """Taps the letters of the QWERTY keyboard."""
+        s = self.screen()
+        points = []
+        for c in text:
+            node = self.space(s) if c == " " else s.one(QWERTY.get(c, f"soft_key_letter_{c}"), pkg=PKG)
+            if not node:
+                raise AssertionError(f"the key {c!r} is not on the screen")
+            points.append(node.center)
+        return self.p.call("taps", points=points, gap=gap, hold=hold)
+
+    def rotate(self, landscape):
+        self.p.call("rotate", rotation=1 if landscape else 0)
+        time.sleep(2)
 
     def swipe_on(self, node, dx, dy, ms=200):
         x, y = node.center
@@ -240,7 +257,8 @@ class Keyboard:
                 state = self.state()
             except RuntimeError:
                 return None
-            key = self.screen().one("soft_key_5", pkg=PKG)
+            s = self.screen()
+            key = s.one("soft_key_5", pkg=PKG) or s.one("soft_key_letter_g", pkg=PKG)
             return key["b"] if key and state["ime"] and state["instance"] > previous_instance else None
         first = look()
         if not first:
@@ -278,6 +296,15 @@ class Keyboard:
                 return {"seconds": round(time.time() - start, 1), "progress": seen[:3] + seen[-1:]}
             time.sleep(1)
         raise AssertionError(f"the dictionary did not load in {timeout} s; status: {self.status()!r}")
+
+    def wait_qwerty_words(self, word, timeout=240):
+        """Like wait_dictionary(), but with the QWERTY keyboard."""
+        def look():
+            self.open()
+            self.write(word)
+            return len(self.stable_words()) > 1
+        if not poll(look, timeout, 2):
+            raise AssertionError(f"no suggestions for {word}; status: {self.status()!r}")
 
     def wait_predictions(self, word="por", timeout=150):
         """The keyboard learns its n-grams after the dictionary, in silence. Returns the seconds it took."""
@@ -1135,36 +1162,170 @@ def emoji_key_opens_smileys(k, t):
         t.check(any(n["text"] in "😀😃😄😁😆😅😂🙂😊" for n in s.all(pkg=PKG) if n["text"]), "no smileys in it")
 
 
+def is_qwerty(k):
+    s = k.screen()
+    return bool(s.one("soft_key_letter_q", pkg=PKG)) and not s.one("soft_key_5", pkg=PKG)
+
+
 @test("features")
-def landscape(k, t):
-    """Landscape: it does not crash and it types."""
-    k.p.call("rotate", rotation=1)
+def qwerty_typing(k, t):
+    """Landscape: all letters, typed exactly as pressed, with suggestions, accents and predictions."""
+    k.open()
+    if k.lang() not in ("ES", ""):
+        k.set_lang("ES")
+    k.set_mode("T9")
+    k.rotate(True)
     try:
-        time.sleep(2)
         k.open()
-        k.set_mode("T9")
-        t.shot()
-        # just opened, later on the same screen, and slowly: a word may be dropped only in the first moments
-        tries = {}
-        for name, wait, gap in (("just opened", 0, 130), ("4 s later", 4, 130), ("slowly", 0, 500)):
-            if tries:
-                k.open()
-            time.sleep(wait)
-            k.state(clear=True)
-            r = k.press("4652", gap=gap)
-            time.sleep(0.8)
-            state = k.state()
-            tries[name] = {"text": state["input"]["text"], "history": history(state, r["downs"])}
-        t.note("tries", tries)
-        for name, x in tries.items():
-            t.check(x["text"].lower() == "hola", f"typing hola, {name}, gives {x['text']!r}")
+        if not t.check(is_qwerty(k), "there is no QWERTY keyboard in landscape"):
+            t.shot("missing")
+            return
         s = k.screen()
-        t.note("missing_keys", [i for i in LEFT_KEYS + RIGHT_KEYS if not s.one(i, pkg=PKG)])
+        t.check(s.one("soft_key_letter_enie", pkg=PKG), "no ñ in Spanish")
+        t.note("missing_keys", [c for c in "qwertyuiopasdfghjklñzxcvbnm,." if not s.one(QWERTY.get(c, f"soft_key_letter_{c}"), pkg=PKG)])
+        t.check(not t.notes["missing_keys"], f"missing keys: {t.notes['missing_keys']}")
+        t.shot("empty")
+
+        out = {}
+        k.write("hola")
+        out["hola"] = [k.stable_words()[:6], k.text()]
+        t.shot("word")
+        t.check(k.text() == "Hola", f"typing hola: {k.text()!r}")
+        t.check(all(plain(w).startswith("hola") for w in out["hola"][0]), f"suggestions for hola: {out['hola'][0]}")
+        out["after hola"] = k.next_words()[:6]
+        t.check(out["after hola"], "no next words after a space")
+        t.shot("next")
+
+        # exactly what is typed, quickly too
+        for name, gap in (("normal", 130), ("fast", 60)):
+            k.open()
+            k.write("me gusta el pan con ajo y la xilografia", gap=gap)
+            time.sleep(1.5)
+            out[name] = k.text()
+            t.check(k.text().lower() == "me gusta el pan con ajo y la xilografia", f"{name}: {k.text()!r}")
+
+        # accents: from the suggestions and holding
+        k.open(text="esta ")
+        k.write("cancion")
+        out["cancion"] = k.stable_words()[:5]
+        node = next((n for n in k.screen().suggestions if n["text"].lower() == "canción"), None)
+        if t.check(node, f"canción is not suggested: {out['cancion']}"):
+            k.tap(node)
+            time.sleep(0.6)
+            t.check(k.text().rstrip() == "esta canción", f"tapping canción: {k.text()!r}")
+        k.open(text="bebo ")
+        k.write("caf")
+        k.hold("soft_key_letter_e", 800)
+        time.sleep(0.6)
+        out["holding e"] = k.text()
+        t.check(k.text() == "bebo café", f"holding e: {k.text()!r}")
+
+        # deleting, and continuing a word that is already there
+        for _ in range(2):
+            k.tap("soft_key_qwerty_backspace")
+            time.sleep(0.6)
+        out["deleting"] = k.text()
+        t.check(k.text() == "bebo ca", f"deleting: {k.text()!r}")
+        k.write("ldo")
+        k.stable_words()
+        t.check(k.text() == "bebo caldo", f"continuing: {k.text()!r}")
+        k.open(text="una casa")
+        k.write("s")
+        k.stable_words()
+        out["continuing casa"] = [k.text(), k.words()[:5]]
+        t.check(k.text() == "una casas", f"continuing casa: {k.text()!r}")
+
+        # nothing after the cursor, so "Supr" must do nothing
+        k.open(text="una casa")
+        k.tap("soft_key_qwerty_forward_delete")
+        time.sleep(0.4)
+        t.check(k.text() == "una casa", f"Supr at the end: {k.text()!r}")
+
+        # punctuation and Shift
+        k.open(text="ya ")
+        k.write("voy")
+        k.stable_words()
+        k.write(",")
+        time.sleep(0.5)
+        out["comma"] = k.text()
+        t.check(k.text().startswith("ya voy,"), f"comma: {k.text()!r}")
+        k.open(text="soy ")
+        k.tap("soft_key_qwerty_shift")
+        time.sleep(0.5)
+        k.write("ana")
+        k.stable_words()
+        out["shift"] = k.text()
+        t.check(k.text() == "soy Ana", f"Shift: {k.text()!r}")
+        t.note("texts", out)
     finally:
-        k.p.call("rotate", rotation=0)
-        time.sleep(2)
+        k.rotate(False)
+
+
+@test("features")
+def qwerty_switching(k, t):
+    """From QWERTY to the numbers, the symbols and English; and T9 comes back in portrait."""
+    k.open()
+    if k.lang() not in ("ES", ""):
+        k.set_lang("ES")
+    k.set_mode("T9")
+    k.press("4652")
+    k.stable_words()
+    k.rotate(True)
+    try:
+        t.check(poll(lambda: is_qwerty(k), 4), "rotating does not show the QWERTY keyboard")
+        t.check(k.text().lower() == "hola", f"rotating changes the text to {k.text()!r}")
+        k.open()
+        k.write("tengo ")
+        time.sleep(0.8)
+        k.tap("soft_key_qwerty_digits")
+        t.check(poll(lambda: k.screen().one("soft_key_5", pkg=PKG), 2), "123 does not show the numbers")
+        time.sleep(0.4)
+        t.shot("numbers")
+        k.press("45")
+        time.sleep(0.5)
+        t.check(k.text().lower() == "tengo 45", f"numbers: {k.text()!r}")
+        k.tap("soft_key_lf4")
+        t.check(poll(lambda: is_qwerty(k), 2), "the letters do not come back after the numbers")
+
+        k.tap("soft_key_qwerty_symbols")
+        if t.check(poll(lambda: panel_open(k), 2.5), "SYM does not open the panel"):
+            time.sleep(0.4)
+            t.shot("symbols")
+            k.tap("symbol_tab_back")
+            time.sleep(0.6)
+        t.check(is_qwerty(k) and not panel_open(k), "the letters do not come back after the symbols")
+
+        if k.lang():
+            k.hold("soft_key_qwerty_space", 900)
+            time.sleep(1.0)
+            k.pick_in_dialog("EN")
+            t.check(k.lang() == "EN", f"holding space: the language is {k.lang()!r}")
+            t.check(not k.screen().one("soft_key_letter_enie", pkg=PKG), "there is ñ in English")
+            k.wait_qwerty_words("the")
+            k.open(text="i ")
+            k.write("dont")
+            t.note("dont", k.stable_words()[:5])
+            t.check("don't" in t.notes["dont"], f"don't is not suggested: {t.notes['dont']}")
+            t.shot("english")
+            k.hold("soft_key_qwerty_space", 900)
+            time.sleep(1.0)
+            k.pick_in_dialog("ES")
+
+        k.open()
+        k.write("hol")
+        k.stable_words()
+        k.rotate(False)
+        t.check(poll(lambda: k.screen().one("soft_key_5", pkg=PKG), 4), "T9 does not come back in portrait")
+        t.check(k.text().lower() == "hol", f"rotating back changes the text to {k.text()!r}")
+        t.shot("portrait")
+        k.tap("soft_key_numpad_ok")
+        t.check(poll(lambda: not k.screen().keyboard_shown, 3), "Hecho does not close the keyboard")
+    finally:
+        k.rotate(False)
     k.open()
     t.check(k.space(), "the keyboard does not come back in portrait")
+    k.type_word("hola")
+    t.check(k.text().lower() == "hola", f"T9 after QWERTY gives {k.text()!r}")
 
 
 @test("features")

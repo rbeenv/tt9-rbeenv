@@ -28,6 +28,7 @@ public class WordRanker {
 	private static final int MIN_FUZZY_LENGTH = 3;
 	private static final int MAX_FUZZY = 4;
 	private static final int MAX_COMPLETIONS = 5;
+	private static final int MAX_PREFIX_WORDS = 12;
 
 	// All costs are in 1/16 nat, see NextWordModel.
 	private static final int COMPLETION_COST = 24; // e^-1.5
@@ -138,6 +139,41 @@ public class WordRanker {
 		}
 
 		return result;
+	}
+
+
+	/**
+	 * TT9 Plus: same as rank(), but the exact letters are known, because they come from the QWERTY keyboard.
+	 * Only words that begin with them are returned.
+	 */
+	public static ArrayList<String> rankByPrefix(NextWordModel model, int[] context, String prefix, List<String> dbWords, Map<String, Integer> userWords) {
+		final HashSet<String> seen = new HashSet<>();
+		final ArrayList<Item> items = new ArrayList<>();
+
+		for (NextWordModel.Candidate c : model.getWordsWithPrefix(context, prefix, MAX_PREFIX_WORDS)) {
+			if (seen.add(c.word.toLowerCase(Locale.ROOT))) {
+				items.add(new Item(c.word, c.cost + getCompletionCost(c.word, prefix), items.size()));
+			}
+		}
+
+		for (String word : dbWords) {
+			if (PrefixMatcher.matches(word, prefix) && seen.add(word.toLowerCase(Locale.ROOT))) {
+				items.add(new Item(word, getWordCost(model, context, word, userWords, items.size()) + getCompletionCost(word, prefix), items.size()));
+			}
+		}
+
+		sort(items);
+		final ArrayList<String> words = new ArrayList<>(items.size());
+		for (Item item : items) {
+			words.add(item.word);
+		}
+
+		return words;
+	}
+
+
+	private static int getCompletionCost(String word, String prefix) {
+		return PrefixMatcher.isWhole(word, prefix) ? 0 : COMPLETION_COST;
 	}
 
 

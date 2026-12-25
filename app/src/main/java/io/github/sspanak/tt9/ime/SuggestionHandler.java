@@ -135,6 +135,7 @@ abstract public class SuggestionHandler extends TypingHandler {
 		} else {
 			onWordRequested();
 			final int request = wordRequestId;
+			mInputMode.setLetterKeyboard(mainView.isQwertyShown()); // TT9 Plus
 			mInputMode
 				.setOnSuggestionsUpdated(() -> handleSuggestionsAsync(loadingId, onComplete, request))
 				.loadSuggestions(currentWord == null ? suggestionOps.getCurrent() : currentWord);

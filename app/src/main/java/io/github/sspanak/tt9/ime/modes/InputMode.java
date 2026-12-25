@@ -111,6 +111,15 @@ abstract public class InputMode {
 	 * its last letter. "isChosen" means the user has selected that word instead of the first suggestion.
 	 */
 	public boolean onBackspace(@NonNull String visibleWord, boolean isChosen) { return onBackspace(); }
+	/**
+	 * TT9 Plus: a letter from the QWERTY keyboard. Returns the word on the screen with the letter added to
+	 * it, or null when it must be typed directly, because the mode does not compose words.
+	 */
+	@Nullable public String onLetter(@NonNull String letter, @NonNull String visibleWord, @NonNull String[] surroundingChars) { return null; }
+	/** TT9 Plus: whether the current word consists of exact letters, instead of digits to be guessed. */
+	public boolean isTypingLetters() { return false; }
+	/** TT9 Plus: with the QWERTY keyboard, only the words that begin with the visible letters are suggested. */
+	public void setLetterKeyboard(boolean yes) {}
 	abstract public boolean onNumber(int number, boolean hold, int repeat, @NonNull String[] surroundingChars);
 
 	// Suggestions
