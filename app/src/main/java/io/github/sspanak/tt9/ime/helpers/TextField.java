@@ -187,6 +187,24 @@ public class TextField extends InputField {
 
 
 	/**
+	 * TT9 Plus: deletes the character after the cursor, without breaking emojis or complex letters.
+	 */
+	public void deleteNextChar(@Nullable Language language) {
+		final InputConnection connection = getConnection();
+		if (connection == null) {
+			return;
+		}
+
+		final String after = isNonText ? InputConnectionAsync.TIMEOUT_SENTINEL : getStringAfterCursor(30);
+		if (after.equals(InputConnectionAsync.TIMEOUT_SENTINEL)) {
+			sendDownUpKeyEvents(KeyEvent.KEYCODE_FORWARD_DEL);
+		} else if (!after.isEmpty()) {
+			connection.deleteSurroundingText(0, new Text(language, after).firstGraphemeLength());
+		}
+	}
+
+
+	/**
 	 * deletePrecedingSpace
 	 * Deletes the space before the given word. The word must be before the cursor.
 	 * No action is taken when there is no such word.

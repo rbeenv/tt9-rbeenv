@@ -77,7 +77,7 @@ public class SoftKeyLF4 extends BaseSwipeableKey {
 
 	@Override
 	protected void handleEndSwipeX(float position, float delta) {
-		// TT9 Plus: same as the space bar. Changing the keyboard is on the toolbar.
+		// TT9 Plus: same as the space bar. For changing the keyboard, swipe up or down.
 		if (nextLanguage.isAvailable(tt9)) {
 			nextLanguage.run(tt9, delta > 0);
 			return;

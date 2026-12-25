@@ -106,6 +106,11 @@ abstract public class InputMode {
 
 	// Key handlers. Return "true" when handling the key or "false", when is nothing to do.
 	public boolean onBackspace() { return false; }
+	/**
+	 * TT9 Plus: same as onBackspace(), but the mode may also keep the word on the screen as it is, without
+	 * its last letter. "isChosen" means the user has selected that word instead of the first suggestion.
+	 */
+	public boolean onBackspace(@NonNull String visibleWord, boolean isChosen) { return onBackspace(); }
 	abstract public boolean onNumber(int number, boolean hold, int repeat, @NonNull String[] surroundingChars);
 
 	// Suggestions

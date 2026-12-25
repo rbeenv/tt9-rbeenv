@@ -6,7 +6,9 @@ import android.view.KeyEvent;
 
 import androidx.annotation.NonNull;
 
+import io.github.sspanak.tt9.R;
 import io.github.sspanak.tt9.preferences.settings.SettingsStore;
+import io.github.sspanak.tt9.ui.Vibration;
 
 public class SoftKeyOk extends BaseSwipeableKey {
 	public SoftKeyOk(Context context) { super(context); }
@@ -22,13 +24,12 @@ public class SoftKeyOk extends BaseSwipeableKey {
 	}
 
 	@Override protected String getTitle() {
-		CharSequence layoutTitle = getText();
-		return layoutTitle.length() == 0 ? "OK" : layoutTitle.toString();
+		return getContext().getString(R.string.virtual_key_done);
 	}
 
 	@Override
 	protected boolean handleRelease() {
-		if (validateTT9Handler() && !tt9.onOK()) {
+		if (validateTT9Handler() && !tt9.onDone()) {
 			// If no standard editor action was performed, it probably means we can only type a new line,
 			// so we simulate the hardware ENTER key.
 			tt9.sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER);
@@ -39,8 +40,17 @@ public class SoftKeyOk extends BaseSwipeableKey {
 	}
 
 	@Override
+	protected void handleHold() {
+		preventRepeat();
+		if (validateTT9Handler()) {
+			vibrate(Vibration.getHoldVibration());
+			tt9.onNewLine();
+		}
+	}
+
+	@Override
 	protected float getTitleScale() {
-		return tt9 != null && tt9.getSettings().isMainLayoutLarge() ? super.getTitleScale() : 1;
+		return tt9 != null && tt9.getSettings().isMainLayoutLarge() ? super.getTitleScale() * 0.62f : 1;
 	}
 
 	@Override

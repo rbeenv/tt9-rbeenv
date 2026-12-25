@@ -184,7 +184,7 @@ class MainLayoutNumpad extends MainLayoutClassic {
 		addKey(R.id.soft_key_toolbar_voice_input);
 		addKey(R.id.soft_key_toolbar_show_emojis);
 		addKey(R.id.soft_key_toolbar_settings);
-		addKey(R.id.soft_key_toolbar_select_keyboard);
+		addKey(R.id.soft_key_toolbar_forward_delete);
 
 		return keys;
 	}

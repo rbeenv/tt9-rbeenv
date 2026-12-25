@@ -299,6 +299,20 @@ public class Text extends TextTools {
 
 
 	/**
+	 * Same as lastGraphemeLength(), but for the first grapheme.
+	 */
+	public int firstGraphemeLength() {
+		if (text == null || text.length() <= 1) {
+			return text == null ? 0 : text.length();
+		}
+
+		BreakIterator bi = BreakIterator.getCharacterInstance(language != null ? language.getLocale() : Locale.getDefault());
+		bi.setText(text);
+		return bi.following(0);
+	}
+
+
+	/**
 	 * Returns the starting index of the last word boundary. This could be start of a word, of a whitespace
 	 * block or of a punctuation block (e.g. "..."). In the case of languages that do not use spaces
 	 * it is not possible to determine where a word starts, so in case the text ends with letters only,

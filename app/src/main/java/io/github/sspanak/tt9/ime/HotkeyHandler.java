@@ -1,6 +1,7 @@
 package io.github.sspanak.tt9.ime;
 
 import android.view.KeyEvent;
+import android.view.inputmethod.EditorInfo;
 
 import io.github.sspanak.tt9.commands.CmdEditAdjacentLetter;
 import io.github.sspanak.tt9.commands.CmdEditDuplicateLetter;
@@ -119,6 +120,55 @@ public abstract class HotkeyHandler extends CommandHandler {
 		}
 
 		return actionPerformed;
+	}
+
+
+	/**
+	 * TT9 Plus: the on-screen "Done" key. Leaves the word exactly as it is on the screen, runs the action of
+	 * search boxes and forms, if any, and closes the keyboard. It never sends a message.
+	 */
+	public boolean onDone() {
+		if (deferUntilWordIsReady(this::onDone)) {
+			return true;
+		}
+
+		if (InputModeKind.isRecomposing(mInputMode) || mInputMode.shouldReplacePreviousSuggestion(suggestionOps.getCurrent())) {
+			return onOK();
+		}
+
+		finishCurrentWord();
+		stopWaitingForSpaceTrimKey();
+		mindReader.clearContext();
+
+		final int action = appHacks.getEditorAction(settings);
+		if (action == EditorInfo.IME_ACTION_NEXT) {
+			return textField.performAction(action); // the next field needs the keyboard
+		}
+
+		if (action == EditorInfo.IME_ACTION_DONE || action == EditorInfo.IME_ACTION_GO || action == EditorInfo.IME_ACTION_SEARCH) {
+			if (!appHacks.onAction(action)) {
+				textField.performAction(action);
+			}
+		}
+
+		requestHideSelf(0);
+		return true;
+	}
+
+
+	/**
+	 * TT9 Plus: holding the "Done" key.
+	 */
+	public void onNewLine() {
+		if (deferUntilWordIsReady(this::onNewLine)) {
+			return;
+		}
+
+		finishCurrentWord();
+		stopWaitingForSpaceTrimKey();
+		mindReader.clearContext();
+		sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER);
+		updateShiftStateDebounced(null, true, false);
 	}
 
 

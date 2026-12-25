@@ -28,7 +28,7 @@ KEYS = {c: d for d, letters in {2: "abc", 3: "def", 4: "ghi", 5: "jkl", 6: "mno"
 LEFT_KEYS = ["soft_key_custom_1", "soft_key_custom_2", "soft_key_custom_3", "soft_key_custom_4"]
 RIGHT_KEYS = ["soft_key_numpad_backspace", "soft_key_lf4", "soft_key_shift", "soft_key_numpad_ok"]
 TOOLBAR = ["soft_key_toolbar_add_word", "soft_key_toolbar_edit_text", "soft_key_toolbar_voice_input",
-           "soft_key_toolbar_show_emojis", "soft_key_toolbar_settings", "soft_key_toolbar_select_keyboard"]
+           "soft_key_toolbar_show_emojis", "soft_key_toolbar_settings", "soft_key_toolbar_forward_delete"]
 SYMBOL_TABS = ["recent", "symbols", "smileys", "nature", "objects", "travel", "shapes"]
 
 # (text already in the field, last word typed on the keyboard, words a person would expect)
@@ -662,6 +662,100 @@ def left_keys(k, t):
             t.check(got.strip() == want, f"{id_} {how}: {got!r} instead of {want!r}")
     t.note("typed", out)
     t.shot()
+
+
+@test("features")
+def backspace_only_deletes(k, t):
+    """Backspace takes the last letter away and leaves the rest of the word as it was."""
+    out = {}
+
+    def delete(name, count):
+        for _ in range(count):
+            before = k.text()
+            k.tap("soft_key_numpad_backspace")
+            time.sleep(0.7)
+            after = k.text()
+            out.setdefault(name, [before]).append(after)
+            t.check(after == before[:-1], f"{name}: {before!r} -> {after!r}")
+
+    for word in ("hola", "cosas", "mensaje", "trabajamos"):
+        k.open()
+        k.press(digits(word))
+        k.stable_words()
+        delete(f"typing {word}", len(word) - 1)
+
+    # a wrong key at the end of a word: delete it and go on
+    k.open()
+    k.press(digits("hola") + "9")
+    k.stable_words()
+    k.tap("soft_key_numpad_backspace")
+    time.sleep(0.7)
+    out["after a wrong key"] = [k.text(), k.stable_words()[:5]]
+    t.check(k.stable_words()[:1] and k.text() == k.stable_words()[0], f"the first proposal is not the word on the screen: {out['after a wrong key']}")
+
+    # words that are already in the text
+    for before, word, count in (("vamos a ", "cenar", 3), ("soy ", "Zubieta", 1), ("mira la ", "capa", 2)):
+        k.open(text=before + word)
+        delete(f"written {word}", count)
+        k.press(digits(word[-count:]))
+        k.stable_words()
+        got = k.text()
+        out[f"written {word}"].append(got)
+        t.check(got.startswith(before + word[:-count]) and len(got) == len(before + word), f"continuing {word}: {got!r}")
+
+    k.open(text="hola ")
+    delete("written with a space", 3)
+    t.note("texts", out)
+    t.shot()
+
+
+@test("features")
+def forward_delete(k, t):
+    """The "Supr" key deletes what is after the cursor, one by one or while held."""
+    k.open(text="hola mundo entero")
+    field = k.screen().one("input", pkg=HOST)
+    left, top, _, bottom = field["b"]
+    k.p.call("taps", points=[[left + 6, (top + bottom) / 2]], hold=40)
+    time.sleep(0.8)
+    got = [k.text()]
+    for _ in range(2):
+        k.tap("soft_key_toolbar_forward_delete")
+        time.sleep(0.5)
+        got.append(k.text())
+    t.check(got == ["hola mundo entero", "ola mundo entero", "la mundo entero"], f"tapping: {got}")
+    k.hold("soft_key_toolbar_forward_delete", 1000)
+    time.sleep(0.5)
+    got.append(k.text())
+    t.check(got[-1] and got[2].endswith(got[-1]) and len(got[-1]) < len(got[2]) - 1, f"holding: {got}")
+    t.note("texts", got)
+    t.shot()
+
+
+@test("features")
+def done_key(k, t):
+    """ "Hecho" leaves the text as it is and closes the keyboard; holding it starts a new line."""
+    out = {}
+    for name, keys in (("a word", "4652"), ("after a space", "4652 ")):
+        k.open()
+        k.press(keys)
+        k.stable_words()
+        before = k.text()
+        if name == "a word":
+            t.shot("before")
+        k.tap("soft_key_numpad_ok")
+        hidden = poll(lambda: not k.screen().keyboard_shown, 3)
+        out[name] = [before, k.text(), bool(hidden)]
+        t.check(hidden, f"{name}: the keyboard is still there")
+        t.check(k.text().strip().lower() == "hola", f"{name}: {before!r} -> {k.text()!r}")
+    t.shot("hidden")
+    k.open()
+    k.press("4652")
+    k.stable_words()
+    k.hold("soft_key_numpad_ok", 800)
+    time.sleep(0.6)
+    out["hold"] = k.text()
+    t.note("texts", out)
+    t.check(out["hold"].lower().startswith("hola") and out["hold"].endswith("\n"), f"holding: {out['hold']!r}")
 
 
 @test("features")

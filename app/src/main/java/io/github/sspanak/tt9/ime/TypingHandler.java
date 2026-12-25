@@ -180,7 +180,8 @@ public abstract class TypingHandler extends KeyPadHandler {
 			return false;
 		}
 
-		if (!deferredKeys.isEmpty() && deferUntilWordIsReady(() -> onBackspace(repeat))) {
+		// we must know which word is on the screen, to delete only its last letter
+		if (deferUntilWordIsReady(() -> onBackspace(repeat))) {
 			return true;
 		}
 
@@ -202,7 +203,7 @@ public abstract class TypingHandler extends KeyPadHandler {
 		mInputMode.beforeDeleteText();
 
 		// load new words only if there is no selected text, because it would be confusing
-		if (repeat == 0 && mInputMode.onBackspace() && textSelection.isEmpty()) {
+		if (repeat == 0 && textSelection.isEmpty() && mInputMode.onBackspace(textField.getComposingText(), isSuggestionChosen())) {
 			final Runnable onLoad = InputModeKind.isRecomposing(mInputMode) ? null : () -> recompose(repeat, false);
 			getSuggestions(0, null, onLoad);
 		} else {
@@ -212,6 +213,46 @@ public abstract class TypingHandler extends KeyPadHandler {
 			updateShiftStateDebounced(null, mInputMode.noSuggestions(), false); // backspace may change the text too much, so no beforeCursor cache for now
 			recompose(repeat, !textSelection.isEmpty());
 		}
+
+		return true;
+	}
+
+
+	/**
+	 * TT9 Plus: whether the user has selected a different suggestion from the first one.
+	 */
+	private boolean isSuggestionChosen() {
+		if (suggestionOps.isEmpty() || mInputMode.noSuggestions()) {
+			return false;
+		}
+
+		return !suggestionOps.getCurrent().equalsIgnoreCase(mInputMode.getSuggestions().get(0));
+	}
+
+
+	/**
+	 * TT9 Plus: deletes the selected text or the character after the cursor ("Delete" on a PC keyboard).
+	 */
+	public boolean onForwardDelete() {
+		if (shouldBeOff()) {
+			return false;
+		}
+
+		if (deferUntilWordIsReady(this::onForwardDelete)) {
+			return true;
+		}
+
+		finishCurrentWord();
+		stopWaitingForSpaceTrimKey();
+		resetKeyRepeat();
+		mindReader.clearContext();
+
+		if (textSelection.isEmpty()) {
+			textField.deleteNextChar(mLanguage);
+		} else {
+			deleteText(false);
+		}
+		updateShiftStateDebounced(null, true, false);
 
 		return true;
 	}

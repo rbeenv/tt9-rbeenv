@@ -263,6 +263,7 @@
 
 	<string name="function_add_word">Add Word</string>
 	<string name="function_backspace">Backspace</string>
+	<string name="function_forward_delete">Delete</string>
 	<string name="function_show_command_palette">Show Command List</string>
 	<string name="function_filter_clear">Clear Filter</string>
 	<string name="function_edit_text">Show Clipboard Tools</string>
@@ -366,6 +367,8 @@
 	<string name="virtual_numpad_alignment_right">Right</string>
 
 	<string name="virtual_key_command_palette" translatable="false">Cmd</string>
+	<string name="virtual_key_done">Done</string>
+	<string name="virtual_key_forward_delete">Del</string>
 	<string name="virtual_key_del" translatable="false">Del</string>
 	<string name="virtual_key_input_mode" translatable="false">Mode</string>
 	<string name="virtual_key_shift" translatable="false">Shift</string>

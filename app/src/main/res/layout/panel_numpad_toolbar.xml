@@ -47,9 +47,9 @@
 	</RelativeLayout>
 
 	<RelativeLayout style="@style/TTheme.Numpad.Toolbar.Wrapper">
-		<io.github.sspanak.tt9.ui.main.keys.SoftKeySelectKeyboard
+		<io.github.sspanak.tt9.ui.main.keys.SoftKeyForwardDelete
 			style="@style/TTheme.Numpad.Key.Large"
-			android:id="@+id/soft_key_toolbar_select_keyboard"
+			android:id="@+id/soft_key_toolbar_forward_delete"
 			tools:ignore="Instantiatable" />
 		<include layout="@layout/key_overlay_icons" />
 	</RelativeLayout>

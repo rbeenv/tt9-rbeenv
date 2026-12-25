@@ -52,6 +52,9 @@
 	<string name="dictionary_truncating">Borrando…</string>
 	<string name="add_word_not_available_in_language">No es posible agregar palabras en este idioma.</string>
 	<string name="function_backspace">Retroceso</string>
+	<string name="function_forward_delete">Suprimir</string>
+	<string name="virtual_key_done">Hecho</string>
+	<string name="virtual_key_forward_delete">Supr</string>
 	<string name="key_chars_after_group">Después del grupo (opcional)</string>
 	<string name="setup_keyboard_status">Estado</string>
 	<string name="setup_default_keyboard">Selecciona teclado predeterminado</string>

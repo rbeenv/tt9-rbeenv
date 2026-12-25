@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import io.github.sspanak.tt9.R;
@@ -28,6 +29,10 @@ class ModeWords extends ModeCheonjiin {
 
 	private boolean ignoreNextSpace = false;
 	private String lastAcceptedWord = "";
+
+	// TT9 Plus: Backspace only deletes. It must not replace the word with another one for the same keys.
+	@NonNull private String keptWord = ""; // what must remain on the screen after deleting
+	@NonNull private String chosenPrefix = ""; // the letters the user has confirmed, preferred when continuing the word
 
 	// stem filter
 	private boolean isStemFuzzy = false;
@@ -91,7 +96,92 @@ class ModeWords extends ModeCheonjiin {
 
 
 	@Override
+	public boolean onBackspace(@NonNull String visibleWord, boolean isChosen) {
+		final boolean hadPrefix = !chosenPrefix.isEmpty();
+		keptWord = "";
+
+		if (!onBackspace()) {
+			chosenPrefix = "";
+			return false;
+		}
+
+		// If the lengths differ, the screen is showing something else, for example, emojis.
+		final int length = digitSequence.length();
+		if (length > 0 && visibleWord.length() == length + 1 && canKeepWord()) {
+			keepWord(visibleWord.substring(0, length));
+		}
+
+		if (keptWord.isEmpty()) {
+			chosenPrefix = "";
+		} else if (isChosen) {
+			chosenPrefix = keptWord;
+		} else if (hadPrefix && chosenPrefix.length() > length) {
+			chosenPrefix = chosenPrefix.substring(0, length);
+		}
+
+		return true;
+	}
+
+
+	private boolean canKeepWord() {
+		return language.hasABC() && language.hasSpaceBetweenWords() && !language.isTranscribed();
+	}
+
+
+	private void keepWord(@NonNull String word) {
+		if (word.codePoints().noneMatch(Character::isLetter)) {
+			return;
+		}
+
+		try {
+			// The word on the screen could be a correction of the keys that were actually pressed.
+			final String sequence = language.getDigitSequenceForWord(word);
+			if (sequence.length() == digitSequence.length()) {
+				digitSequence = sequence;
+				keptWord = word;
+			}
+		} catch (InvalidLanguageCharactersException e) {
+			Logger.d(LOG_TAG, "Not keeping word: '" + word + "'. " + e.getMessage());
+		}
+	}
+
+
+	private void clearKeptWord() {
+		keptWord = "";
+		chosenPrefix = "";
+	}
+
+
+	@NonNull
+	@Override
+	public ArrayList<String> getSuggestions() {
+		final ArrayList<String> list = super.getSuggestions();
+
+		if (!keptWord.isEmpty() && keptWord.length() == digitSequence.length()) {
+			list.removeIf(keptWord::equalsIgnoreCase);
+			list.add(0, keptWord);
+		} else if (!chosenPrefix.isEmpty() && chosenPrefix.length() < digitSequence.length()) {
+			final int length = chosenPrefix.length();
+			// List.sort() is stable, so the order is otherwise the same
+			list.sort(Comparator.comparing(word -> !word.regionMatches(true, 0, chosenPrefix, 0, length)));
+		}
+
+		return list;
+	}
+
+
+	/**
+	 * The first word may be one that is not in the predictions, so there is no common stem to display.
+	 */
+	@Override
+	public boolean containsGeneratedSuggestions() {
+		return keptWord.isEmpty() && super.containsGeneratedSuggestions();
+	}
+
+
+	@Override
 	public boolean onNumber(int number, boolean hold, int repeat, @NonNull String[] surroundingChars) {
+		keptWord = "";
 		isCursorDirectionForward = true;
 		return super.onNumber(number, hold, repeat, surroundingChars);
 	}
@@ -196,6 +286,10 @@ class ModeWords extends ModeCheonjiin {
 			digitSequence = language.getDigitSequenceForWord(previousWord);
 			textCase = new Text(language, previousWord).getTextCase();
 			isRecomposing = true;
+			if (canKeepWord()) {
+				keptWord = previousWord;
+				chosenPrefix = previousWord;
+			}
 		} catch (InvalidLanguageCharactersException e) {
 			Logger.d(LOG_TAG, "Not recomposing word: '" + previousWord + "'. " + e.getMessage());
 			return null;
@@ -219,6 +313,7 @@ class ModeWords extends ModeCheonjiin {
 		digitSequence = "";
 		disablePredictions = false;
 		stem = "";
+		clearKeptWord();
 	}
 
 
@@ -277,6 +372,8 @@ class ModeWords extends ModeCheonjiin {
 	 */
 	@Override
 	public boolean setWordStem(String newStem, boolean exact) {
+		clearKeptWord();
+
 		if (newStem == null || newStem.isEmpty()) {
 			if (stem.isEmpty()) {
 				return false;
@@ -417,6 +514,7 @@ class ModeWords extends ModeCheonjiin {
 	@Override
 	public void onAcceptSuggestion(@NonNull String currentWord, boolean preserveWords) {
 		lastAcceptedWord = currentWord;
+		clearKeptWord();
 		String previousSequence = digitSequence;
 
 		if (preserveWords) {
@@ -509,6 +607,10 @@ class ModeWords extends ModeCheonjiin {
 
 		// since the user made an explicit choice, the app default matters no more
 		textFieldTextCase = changed ? CASE_UNDEFINED : textFieldTextCase;
+
+		if (changed && !keptWord.isEmpty()) {
+			keptWord = new Text(language, keptWord).toTextCase(textCase);
+		}
 
 		return changed;
 	}
