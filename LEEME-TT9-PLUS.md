@@ -57,6 +57,12 @@ Fork personal de [Traditional T9](https://github.com/sspanak/tt9) (licencia Apac
    - Ya no se pierden letras al escribir muy rápido ni en la primera palabra.
    - Pruebas automáticas en un Android emulado (`tests/emulator/`, workflow `emulator-tests.yml`) con cada push a una rama `v6-*`.
 
+10. **Versión 7**
+   - "Supr" sustituye en la barra a la tecla de cambiar de teclado: borra lo que hay detrás del cursor. Para cambiar de teclado, se desliza hacia arriba o hacia abajo sobre la tecla T9.
+   - Borrar hacia atrás solo quita la última letra. La palabra ya no se cambia por otra sugerencia.
+   - "Hecho" sustituye a OK: deja el texto como está y cierra el teclado. Manteniéndolo, salta de línea.
+   - En horizontal, el teclado pasa a QWERTY (con ñ en español) y en vertical vuelve a T9. Escribe exactamente lo que se pulsa y sugiere palabras más largas o con tilde. Las vocales llevan tilde al mantenerlas. Los números están en "123".
+
 ## Resultados (simulación con el diccionario español de TT9)
 
 Palabras comunes con una tecla vecina mal pulsada:
