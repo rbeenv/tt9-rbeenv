@@ -1,0 +1,53 @@
+{'android': '14', 'api': '34', 'size': 'Physical size: 1080x2340', 'density': 'Physical density: 440', 'locale': 'es-ES'}
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- fresh_install_defaults
+   pass (22.8 s) 
+-- predictions_ready
+   pass (5.6 s) 
+-- enable_english_in_settings
+   pass (9.4 s) 
+-- left_keys
+   pass (19.7 s) 
+-- backspace_only_deletes
+   pass (56.1 s) 
+-- forward_delete
+   pass (5.9 s) 
+-- done_key
+   pass (11.4 s) 
+-- customize_left_keys
+   pass (17.3 s) 
+-- modes_cycle
+   pass (16.7 s) 
+-- language_long_press
+   pass (10.0 s) 
+-- language_hold_like_a_finger
+   pass (31.5 s) 
+-- language_persists
+   pass (10.4 s) 
+-- language_in_other_modes
+   pass (11.3 s) 
+-- language_tap_then_hold
+   pass (6.7 s) 
+-- language_with_app_hint
+   pass (6.0 s) 
+-- language_swipe_on_space
+   pass (6.0 s) 
+-- symbol_panel_t9
+   pass (23.5 s) 
+-- symbol_panel_abc
+   pass (7.3 s) 
+-- symbol_panel_123
+   pass (7.0 s) 
+-- emoji_key_opens_smileys
+   pass (3.0 s) 
+-- landscape
+   pass (21.9 s) 
+-- predictions_survive_a_kill
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: already enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+   pass (18.2 s) 

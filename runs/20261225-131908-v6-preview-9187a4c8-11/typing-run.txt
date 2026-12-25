@@ -1,0 +1,41 @@
+{'android': '14', 'api': '34', 'size': 'Physical size: 1080x2340', 'density': 'Physical density: 440', 'locale': 'es-ES'}
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+   Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9: now enabled for user #0
+Input method io.github.sspanak.tt9.plus/io.github.sspanak.tt9.ime.TraditionalT9 selected for user #0
+-- fresh_install_defaults
+   pass (34.1 s) 
+-- predictions_ready
+   pass (8.4 s) 
+-- enable_english_in_settings
+   pass (11.7 s) 
+-- keyboard_layout
+   pass (3.9 s) 
+-- type_spanish
+   pass (27.2 s) 
+-- next_word_hasta_los
+   pass (5.7 s) 
+-- next_word_he
+   pass (6.7 s) 
+-- next_word_probes_es
+   pass (79.8 s) 
+-- tap_next_word
+   pass (6.6 s) 
+-- typo_tolerance
+   pass (10.6 s) 
+-- fast_typing_80ms
+   pass (11.7 s) 
+-- fast_typing_150ms
+   pass (13.1 s) 
+-- typing_soak
+   pass (76.1 s) 
+-- record_video
+   pass (22.0 s) 
+-- first_switch_to_english
+   pass (10.1 s) 
+-- type_english
+   pass (20.9 s) 
+-- next_word_probes_en
+   pass (51.3 s) 
