@@ -1,6 +1,8 @@
 package io.github.sspanak.tt9.ime.mindreader.lm;
 
 import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Converts the text before the cursor to the last few token IDs a NextWordModel understands. The
@@ -13,6 +15,9 @@ import java.text.Normalizer;
  * Pure Java, no Android dependencies.
  */
 public class LmTokenizer {
+	static final int NO_COST = -1;
+
+
 	/**
 	 * @param text        the text before the cursor
 	 * @param isWholeText false, when "text" could begin in the middle of a sentence or a word, because
@@ -20,6 +25,23 @@ public class LmTokenizer {
 	 * @return up to NextWordModel.MAX_CONTEXT token IDs, the most recent one is last
 	 */
 	public static int[] getContext(NextWordModel model, String text, boolean isWholeText) {
+		return tokenize(model, text, isWholeText, null);
+	}
+
+
+	/**
+	 * TT9 Plus: how well the model explains every word of the text, see LanguageMix. For the same text,
+	 * the number of words is the same with all models. The cost of proper names is NO_COST, because they
+	 * are the same in all languages.
+	 */
+	static List<Integer> getWordCosts(NextWordModel model, String text, boolean isWholeText) {
+		final ArrayList<Integer> costs = new ArrayList<>();
+		tokenize(model, text, isWholeText, costs);
+		return costs;
+	}
+
+
+	private static int[] tokenize(NextWordModel model, String text, boolean isWholeText, List<Integer> costs) {
 		final History history = new History();
 		if (text == null) {
 			return history.toArray();
@@ -46,7 +68,11 @@ public class LmTokenizer {
 
 			if (Character.isLetter(cp)) {
 				i = findEndOfWord(text, start);
-				final int id = model.getContextId(text.substring(start, i).replace('’', '\'').replace('‘', '\''));
+				final String word = text.substring(start, i).replace('’', '\'').replace('‘', '\'');
+				final int id = model.getContextId(word);
+				if (costs != null) {
+					costs.add(id == NextWordModel.NAME ? NO_COST : model.getCost(history.toArray(), id));
+				}
 				if (id == NextWordModel.UNKNOWN) {
 					history.clear();
 				} else {

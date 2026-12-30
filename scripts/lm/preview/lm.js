@@ -1,10 +1,12 @@
 /*
  * TT9 Plus language model for the web preview. No dependencies. The logic and the integer arithmetic are the same as in
- * NextWordModel, LmTokenizer, KeyNeighbours and WordRanker (Java). Works in browsers (window.TT9LM) and in node (require).
+ * NextWordModel, LmTokenizer, KeyNeighbours, LanguageMix and WordRanker (Java). Works in browsers (window.TT9LM) and in node (require).
  *
  * const es = TT9LM.loadModel(await (await fetch('es.json')).json());
  * es.next('estoy hasta los ', 8)                    -> ['huevos', ...]
  * es.candidates('2272', 'voy a la ', 8, true)       -> ['casa', ...]
+ *
+ * TT9LM.mix(es, en)                                  -> the same methods, for both languages at once
  *
  * "prevWords" is either the text before the cursor, or an array of words.
  * TT9LM.next(prevWords, k) and TT9LM.candidates(digits, prevWords, k, fuzzy) use the model that was loaded last, or the one
@@ -16,7 +18,9 @@
 	const START = 1, COMMA = 2, OPEN_QUESTION = 3, OPEN_EXCLAMATION = 4, NUMBER = 5, NAME = 6, FIRST_WORD = 7;
 	const MAX_CONTEXT = 3, BACKOFF_OFFSET = 32, MAX_DIGITS = 16;
 	const MAX_FUZZY = 4, MIN_FUZZY_LENGTH = 3, MAX_COMPLETIONS = 5;
-	const UNKNOWN_WORD_COST = 288, COMPLETION_COST = 24, LETTER_COST = 140, SIDE_SLIP_COST = 80, DIAGONAL_SLIP_COST = 104;
+	const UNKNOWN_WORD_COST = 288, COMPLETION_COST = 24, LETTER_COST = 140, OTHER_CASE_COST = 24, SIDE_SLIP_COST = 80, DIAGONAL_SLIP_COST = 104;
+
+	const MAX_OTHER_LANGUAGE = 4, PRIMARY_LANGUAGE = 0.9, SWITCH = 0.03;
 
 	const LETTER = /^\p{L}$/u, DIGIT = /^\p{Nd}$/u, SPACE = /^\s$/u;
 	const isLetter = c => c !== undefined && LETTER.test(c);
@@ -83,6 +87,12 @@
 				for (const c of w.toLowerCase()) { if (!digitOf.has(c)) return null; d += digitOf.get(c); }
 				return d;
 			});
+			this.extra = new Map(); // dictionary words that are not in the model
+			for (const w of (json.extra || '').split(' ').filter(Boolean)) {
+				const d = [...w.toLowerCase()].map(c => digitOf.get(c)).join('');
+				if (!this.extra.has(d)) this.extra.set(d, []);
+				this.extra.get(d).push(w);
+			}
 			this.bySequence = new Map();
 			this.digits.forEach((d, i) => { if (d) { if (!this.bySequence.has(d)) this.bySequence.set(d, []); this.bySequence.get(d).push(i + FIRST_WORD); } });
 		}
@@ -92,7 +102,7 @@
 		isSuggestible(id) { return !(this.flags[id - FIRST_WORD] & 1); }
 
 		/** LmTokenizer.getContext(). The text must be complete, i.e. it must not begin in the middle of a sentence. */
-		getContext(prevWords) {
+		getContext(prevWords, costs = null) {
 			const text = (Array.isArray(prevWords) ? prevWords.map(w => w + ' ').join('') : prevWords || '').normalize('NFC');
 			let ids = [START];
 			const add = id => { ids.push(id); if (ids.length > MAX_CONTEXT) ids.shift(); };
@@ -104,6 +114,7 @@
 					while (end < text.length && (isLetter(text[end]) || (isJoiner(text[end]) && isLetter(text[end + 1])))) end++;
 					if (end > start) i = end;
 					const id = this.getId(text.substring(start, i).replace(/[’‘]/g, "'"));
+					if (costs) costs.push(id && this.flags[id - FIRST_WORD] & 2 ? -1 : this.getCost(ids, id));
 					if (id) add(this.flags[id - FIRST_WORD] & 2 ? NAME : id); else ids = [];
 				} else if (isDigit(c)) {
 					while (i < text.length && (isLetter(text[i]) || isDigit(text[i]) || text[i] === '_' || (/[.,:]/.test(text[i]) && isDigit(text[i + 1])))) i++;
@@ -174,7 +185,7 @@
 			const ids = new Set();
 			const matches = id => {
 				const d = this.digits[id - FIRST_WORD];
-				return d !== null && d.length > sequence.length && d.startsWith(sequence) && this.isSuggestible(id);
+				return d && d.length > sequence.length && d.startsWith(sequence) && this.isSuggestible(id);
 			};
 			this.walk(context, (order, c) => {
 				for (let i = order.start[c], count = 0; i < order.start[c + 1] && count < limit; i++) {
@@ -186,6 +197,26 @@
 				if (matches(id)) { ids.add(id); count++; }
 			}
 			return sort([...ids].map(id => ({id, word: this.getWord(id), cost: this.getCost(context, id)}))).slice(0, limit);
+		}
+
+		getWordsWithPrefix(context, prefix, limit) {
+			const ids = new Set(), matches = id => this.isSuggestible(id) && getPrefixEnd(this.getWord(id), prefix) >= 0;
+			this.walk(context, (order, c) => {
+				for (let i = order.start[c], count = 0; i < order.start[c + 1] && count < limit; i++) {
+					if (!ids.has(order.next[i]) && matches(order.next[i])) { ids.add(order.next[i]); count++; }
+				}
+				return false;
+			});
+			for (let id = FIRST_WORD, count = 0; id < this.words.length + FIRST_WORD && count < limit; id++) {
+				if (matches(id)) { ids.add(id); count++; }
+			}
+			return sort([...ids].map(id => ({id, word: this.getWord(id), cost: this.getCost(context, id)}))).slice(0, limit);
+		}
+
+		/** words for exactly these keys, including proper names, but not the blocked ones */
+		getExact(context, sequence, limit) {
+			const ids = (this.bySequence.get(sequence) || []).filter(id => this.isSuggestible(id) || this.flags[id - FIRST_WORD] & 2);
+			return sort(ids.map(id => ({id, word: this.getWord(id), cost: this.getCost(context, id)}))).slice(0, limit);
 		}
 
 		/** words with exactly one neighbouring key pressed by mistake */
@@ -204,8 +235,58 @@
 			return sort(found).slice(0, limit);
 		}
 
+		next(prevWords, k, firstLetters) { return new Mix(this).next(prevWords, k, firstLetters); }
+		candidates(digits, prevWords, k, fuzzy) { return new Mix(this).candidates(digits, prevWords, k, fuzzy); }
+		withPrefix(prefix, prevWords, k) { return new Mix(this).withPrefix(prefix, prevWords, k); }
+	}
+
+
+	/** LanguageMix: predicts in one or two languages at the same time. The first one is the selected by the user. */
+	class Mix {
+		constructor(primary, secondary = null) { this.models = secondary ? [primary, secondary] : [primary]; }
+
+		getParts(text) {
+			if (this.models.length < 2) return [{model: this.models[0], context: this.models[0].getContext(text), penalty: 0}];
+			const costs = [[], []], contexts = this.models.map((m, i) => m.getContext(text, costs[i]));
+			let p = PRIMARY_LANGUAGE;
+			costs[0].forEach((cost, i) => {
+				if (cost < 0 || costs[1][i] < 0) return; // names are the same in all languages
+				p = p / (p + (1 - p) * Math.exp((cost - costs[1][i]) / 16));
+				p = p * (1 - SWITCH) + (1 - p) * SWITCH;
+			});
+			return this.models.map((model, i) => ({model, context: contexts[i], penalty: Math.round(-16 * Math.log(i ? 1 - p : p))}));
+		}
+
+		search(parts, limit, run) {
+			const best = new Map();
+			for (const {model, context, penalty} of parts) {
+				for (const c of run(model, context)) {
+					const key = c.word.toLowerCase(), cost = c.cost + penalty;
+					if (!best.has(key) || cost < best.get(key).cost) best.set(key, {id: c.id, word: c.word, cost});
+				}
+			}
+			return sort([...best.values()]).slice(0, limit);
+		}
+
+		getCost(parts, word, otherCaseCost) {
+			return Math.min(...parts.map(({model, context, penalty}) => {
+				const id = model.getId(word);
+				return id ? model.getCost(context, id) + penalty + (model.getWord(id) === word ? 0 : otherCaseCost) : Infinity;
+			}));
+		}
+
 		next(prevWords, k = 8, firstLetters = null) {
-			return this.getNext(this.getContext(prevWords), k, firstLetters).map(c => c.word);
+			return this.search(this.getParts(prevWords), k, (m, c) => m.getNext(c, k, firstLetters)).map(c => c.word);
+		}
+
+		/** WordRanker.rankByPrefix(): the words that begin with these letters, for the QWERTY keyboard */
+		withPrefix(prefix, prevWords = '', k = 8) {
+			const parts = this.getParts(prevWords), found = this.search(parts, 12, (m, c) => m.getWordsWithPrefix(c, prefix, 12));
+			const seen = new Set(found.map(c => c.word.toLowerCase()));
+			for (const words of prefix.length > 2 ? this.models[0].extra.values() : []) {
+				for (const word of words) if (getPrefixEnd(word, prefix) >= 0 && !seen.has(word.toLowerCase())) found.push({word, cost: UNKNOWN_WORD_COST + parts[0].penalty + word.length});
+			}
+			return sort(found.map((c, id) => ({id, word: c.word, cost: c.cost + (getPrefixEnd(c.word, prefix) === c.word.length ? 0 : COMPLETION_COST)}))).slice(0, k).map(c => c.word);
 		}
 
 		/** WordRanker.rank(). The first one is what appears in the text field while typing. */
@@ -214,25 +295,29 @@
 			if (!/^[2-9]+$/.test(digits)) return [];
 			let text = Array.isArray(prevWords) ? prevWords.map(w => w + ' ').join('') : prevWords || '';
 			while (text && (isLetter(text[text.length - 1]) || isJoiner(text[text.length - 1]))) text = text.slice(0, -1);
-			const context = this.getContext(text);
+			const parts = this.getParts(text), primary = this.models[0];
 
 			if (digits.length === 1) {
-				const letters = [...this.keys[digits]].map((word, order) => {
-					const id = this.getId(word);
-					return {word, id: order, cost: id ? Math.min(this.getCost(context, id), LETTER_COST) : LETTER_COST};
-				});
-				return sort(letters).map(c => c.word).slice(0, k);
+				return sort([...primary.keys[digits]].map((letter, id) => {
+					const best = parts.filter(p => p.model.getId(letter)).sort((a, b) => a.penalty - b.penalty)[0];
+					const word = !best || best === parts[0] ? letter : best.model.getWord(best.model.getId(letter));
+					return {word, id, cost: Math.min(this.getCost(parts, letter, 0), LETTER_COST)};
+				})).map(c => c.word).slice(0, k);
 			}
 
-			const exact = sort((this.bySequence.get(digits) || []).map((id, order) => ({id: order, word: this.getWord(id), cost: this.getCost(context, id)})));
-			const seen = new Set(exact.map(c => c.word.toLowerCase())), others = [];
+			let exact = (primary.bySequence.get(digits) || []).map((id, order) => ({id: order, word: primary.getWord(id), cost: this.getCost(parts, primary.getWord(id), OTHER_CASE_COST)}));
+			for (const word of primary.extra.get(digits) || []) exact.push({id: exact.length, word, cost: Math.min(this.getCost(parts, word, OTHER_CASE_COST), UNKNOWN_WORD_COST + parts[0].penalty)});
+			if (parts[1]) parts[1].model.getExact(parts[1].context, digits, MAX_OTHER_LANGUAGE).forEach(c => exact.push({id: exact.length, word: c.word, cost: c.cost + parts[1].penalty}));
+			const seen = new Set(), others = [];
 			const isNew = c => !seen.has(c.word.toLowerCase()) && seen.add(c.word.toLowerCase());
-			for (const c of this.getCompletions(context, digits, MAX_COMPLETIONS)) {
+			exact = sort(exact).filter(isNew);
+			for (const c of this.search(parts, MAX_COMPLETIONS, (m, c) => m.getCompletions(c, digits, MAX_COMPLETIONS))) {
 				if (isNew(c)) others.push({id: 1000 + others.length, word: c.word, cost: c.cost + COMPLETION_COST});
 			}
 			let firstFuzzy = null;
+			const likely = parts[1] && parts[1].penalty < parts[0].penalty ? parts[1] : parts[0]; // do not "correct" words to the other language
 			if (fuzzy && digits.length >= MIN_FUZZY_LENGTH) {
-				for (const c of this.getFuzzy(context, digits, MAX_FUZZY)) {
+				for (const c of likely.model.getFuzzy(likely.context, digits, MAX_FUZZY)) {
 					if (!isNew(c)) continue;
 					const item = {id: 1000 + others.length, word: c.word, cost: c.cost};
 					firstFuzzy = firstFuzzy || item;
@@ -244,6 +329,23 @@
 			const rest = sort(others.concat(exact).filter(c => c !== best));
 			return (best ? [best] : []).concat(rest).map(c => c.word).slice(0, k);
 		}
+	}
+
+
+	const baseLetter = c => c.normalize('NFD')[0];
+
+
+	/** PrefixMatcher.getEnd(): the position after the prefix, or -1. "cancion" matches "canción", "dont" matches "don't" */
+	function getPrefixEnd(word, prefix) {
+		let w = 0;
+		for (let p = 0; p < prefix.length; p++, w++) {
+			const typed = prefix[p].toLowerCase();
+			if (w > 0 && word[w] === "'" && typed !== "'") w++;
+			if (w >= word.length) return -1;
+			const letter = word[w].toLowerCase();
+			if (typed !== letter && typed !== baseLetter(letter)) return -1;
+		}
+		return w;
 	}
 
 
@@ -262,6 +364,7 @@
 	let current = null;
 	const api = {
 		loadModel: json => (current = new Model(json)),
+		mix: (primary, secondary) => new Mix(primary, secondary),
 		use: model => { current = model; },
 		next: (prevWords, k, firstLetters) => current.next(prevWords, k, firstLetters),
 		candidates: (digits, prevWords, k, fuzzy) => current.candidates(digits, prevWords, k, fuzzy),

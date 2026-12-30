@@ -955,6 +955,64 @@ def next_word_probes_en(k, t):
 
 
 @test("features")
+def two_languages(k, t):
+    """English words with Spanish selected, and the other way around, without switching."""
+    k.open()
+    was = k.lang() or "ES"
+    out = {}
+    cases = [
+        ("ES", "if i write in english", "english"),
+        ("ES", "si yo escribo en español me sale el predictivo", "spanish"),
+        ("ES", "i love you pero no puedo ir", "both"),
+        ("EN", "nos vemos mañana también", "spanish-in-english"),
+    ]
+    try:
+        for lang, phrase, name in cases:
+            k.open()
+            k.set_lang(lang)
+            k.open()
+            ranks = {}
+            for word in phrase.split():
+                info = k.type_word(word)
+                ranks[word] = info["rank"]
+                if not t.check(info["rank"], f"{name}: {word!r} is not suggested, but {info['suggestions']}"):
+                    break
+                words = k.next_words()
+            t.check(k.text().strip().lower() == phrase, f"{name}: the text is {k.text()!r}")
+            t.check(k.lang() == lang, f"{name}: the language has changed to {k.lang()}")
+            first = sum(1 for r in ranks.values() if r == 1)
+            t.check(first >= len(ranks) - 2, f"{name}: too few words come first: {ranks}")
+            t.shot(name)
+            out[name] = {"ranks": ranks, "next": words[:6]}
+
+        # what comes next is also in the language of the text
+        for lang, before, expected in (("ES", "I want to ", "be go have know see get do"), ("EN", "Tengo ganas de ", "que ir verte ver hacer la el un")):
+            k.open()
+            k.set_lang(lang)
+            k.open(text=before.strip())
+            words = [plain(w) for w in k.next_words()]
+            out[before] = words
+            t.check(set(words) & set(expected.split()), f"after {before!r}: {words}")
+
+        # deleting must keep a word with letters that the selected language does not have
+        k.open()
+        k.set_lang("EN")
+        k.open(text="Nos vemos")
+        k.press(" ")
+        k.type_word("mañana")
+        k.tap("soft_key_numpad_backspace")
+        time.sleep(0.6)
+        k.tap("soft_key_numpad_backspace")
+        time.sleep(0.6)
+        out["deleting"] = k.text()
+        t.check(k.text().strip().lower() in ("nos vemos mañan", "nos vemos maña"), f"deleting: {k.text()!r}")
+    finally:
+        t.note("result", out)
+        k.open()
+        k.set_lang(was)
+
+
+@test("features")
 def language_persists(k, t):
     """English stays after hiding the keyboard, in the second field and in a new screen."""
     k.open()
@@ -1294,6 +1352,12 @@ def qwerty_switching(k, t):
             k.tap("symbol_tab_back")
             time.sleep(0.6)
         t.check(is_qwerty(k) and not panel_open(k), "the letters do not come back after the symbols")
+
+        k.open()
+        k.write("if i write in en")
+        t.note("english_with_spanish", k.stable_words()[:5])
+        t.check("English" in t.notes["english_with_spanish"], f"English is not suggested: {t.notes['english_with_spanish']}")
+        t.shot("two-languages")
 
         if k.lang():
             k.hold("soft_key_qwerty_space", 900)

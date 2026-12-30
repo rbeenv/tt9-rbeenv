@@ -77,6 +77,19 @@ Word being typed (chat tests), % first / among the first 3:
 | one neighbouring key wrong | 27.9 / 49.8 | 84.7 / 93.9 | 21.5 / 35.3 | 88.2 / 95.2 |
 | keys needed until in the first 3 | 95.8 % | 53.3 % | 94.5 % | 50.9 % |
 
+Both languages at the same time (`sh eval.sh es - mix ES_TESTS EN_TESTS`), chat tests, without switching. % first / among
+the first 3, for the word being typed and for the next word:
+
+| Selected | Text | typed: one language | typed: both | next: one language | next: both |
+|---|---|---|---|---|---|
+| es | es | 95.9 / 99.6 | 95.8 / 99.7 | 19.9 / 32.7 | 19.9 / 32.7 |
+| es | en | 8.7 / 14.8 | 97.9 / 99.9 | 0.3 / 0.3 | 22.3 / 34.9 |
+| en | es | 20.8 / 28.1 | 94.5 / 99.4 | 0.0 / 0.3 | 17.7 / 30.0 |
+| en | en | 98.8 / 100 | 98.8 / 100 | 25.2 / 38.8 | 25.2 / 38.8 |
+
+`LanguageMix` detects the language of the previous words with the two models, and gives a higher cost to the words of the less
+likely one.
+
 Read them with care: the chat tests and the training phrases have the same author, so they are optimistic; the
 PersonaChat row is the most realistic one for text of a different kind. There is no such independent test for Spanish. The
 mistakes are simulated, and v5 is a simulation, too. In 0.1-0.7 % of the correctly typed words, the first suggestion is a

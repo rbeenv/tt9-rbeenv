@@ -11,9 +11,11 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import io.github.sspanak.tt9.languages.Language;
+import io.github.sspanak.tt9.languages.LanguageCollection;
 import io.github.sspanak.tt9.languages.NullLanguage;
 import io.github.sspanak.tt9.util.Logger;
 
@@ -35,6 +37,43 @@ public class LanguageModels {
 	@Nullable
 	public static NextWordModel get(@Nullable Language language) {
 		return language == null ? null : models.get(language.getId());
+	}
+
+
+	/**
+	 * TT9 Plus: the other language to predict in, without switching to it. It is one of the enabled
+	 * languages that has a model. Returns null if there is no such language, or it is not loaded yet.
+	 */
+	@Nullable
+	public static Language getSecondLanguage(@Nullable Language first, @NonNull List<Integer> enabledLanguages) {
+		if (get(first) == null) {
+			return null;
+		}
+
+		for (int id : models.keySet()) {
+			if (id != first.getId() && enabledLanguages.contains(id)) {
+				return LanguageCollection.getLanguage(id);
+			}
+		}
+
+		return null;
+	}
+
+
+	/**
+	 * Loads the model of the given language, and the one for getSecondLanguage().
+	 */
+	@WorkerThread
+	public static void load(@NonNull Context context, @NonNull Language language, @NonNull List<Integer> enabledLanguages) {
+		if (load(context, language) == null) {
+			return;
+		}
+
+		for (int id : enabledLanguages) {
+			if (id != language.getId() && load(context, LanguageCollection.getLanguage(id)) != null) {
+				return;
+			}
+		}
 	}
 
 

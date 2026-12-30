@@ -20,6 +20,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import io.github.sspanak.tt9.db.mindreader.MindReaderStore;
 import io.github.sspanak.tt9.db.words.DictionaryLoader;
 import io.github.sspanak.tt9.hacks.InputType;
+import io.github.sspanak.tt9.ime.mindreader.lm.LanguageMix;
 import io.github.sspanak.tt9.ime.mindreader.lm.LanguageModels;
 import io.github.sspanak.tt9.ime.mindreader.lm.LmTokenizer;
 import io.github.sspanak.tt9.ime.mindreader.lm.NextWordModel;
@@ -174,6 +175,11 @@ public class MindReader {
 			final String[] adjustedSurroundingText = MindReaderContext.handleStartOfSentenceInSurroundingText(language, surroundingText);
 			final ArrayList<String> initialLetters = settings.getOrderedKeyChars(language, number);
 
+			final Language secondLanguage = getSecondLanguage(language);
+			if (secondLanguage != null) {
+				initialLetters.addAll(settings.getOrderedKeyChars(secondLanguage, number));
+			}
+
 			if (initialLetters.isEmpty()) {
 				Timer.stop(TIMER_TAG);
 				return;
@@ -306,8 +312,21 @@ public class MindReader {
 		}
 
 		final boolean isWholeText = textBefore.length() < SettingsStore.AUTO_ASSISTANCE_BEFORE_TEXT;
-		final int[] context = LmTokenizer.getContext(model, textBefore, isWholeText);
-		return SuggestionBlender.blend(learned, model.getNext(context, limit, letters == null ? null : letters.toString()), limit);
+		final LanguageMix languages = new LanguageMix(model, LanguageModels.get(getSecondLanguage(language)), textBefore, isWholeText);
+		return SuggestionBlender.blend(learned, languages.getNext(limit, letters == null ? null : letters.toString()), limit);
+	}
+
+
+	@NonNull
+	private List<Integer> getEnabledLanguages() {
+		return settings == null ? List.of() : settings.getEnabledLanguageIds();
+	}
+
+
+	/** TT9 Plus: see LanguageMix */
+	@Nullable
+	private Language getSecondLanguage(@Nullable Language language) {
+		return LanguageModels.getSecondLanguage(language, getEnabledLanguages());
 	}
 
 
@@ -342,8 +361,11 @@ public class MindReader {
 
 
 	private void loadLanguageModel(@Nullable Context context, @Nullable Language language) {
-		if (context != null && language != null && LanguageModels.get(language) == null) {
-			runInThread(() -> LanguageModels.load(context, language));
+		if (context != null && language != null) {
+			final List<Integer> enabledLanguages = getEnabledLanguages();
+			if (LanguageModels.get(language) == null || LanguageModels.getSecondLanguage(language, enabledLanguages) == null) {
+				runInThread(() -> LanguageModels.load(context, language, enabledLanguages));
+			}
 		}
 	}
 
@@ -595,7 +617,7 @@ public class MindReader {
 			return;
 		}
 
-		dictionary.addAll(wordContext.language, wordContext.tokenize(dictionary, LanguageModels.get(wordContext.language)));
+		dictionary.addAll(wordContext.language, wordContext.tokenize(dictionary, LanguageModels.get(wordContext.language), LanguageModels.get(getSecondLanguage(wordContext.language))));
 		if (saveContext && wordContext.shouldAutoSave(inputMode)) {
 			ngrams.add(wordContext.toNgram(dictionary));
 		}
@@ -608,7 +630,7 @@ public class MindReader {
 		}
 
 		// "I", "I'm", "I'll"... are always the same, no matter how the sentence starts
-		if (textCase != InputMode.CASE_UPPER && LanguageKind.isEnglish(wordContext.language) && (word.equals("I") || word.startsWith("I'"))) {
+		if (textCase != InputMode.CASE_UPPER && (LanguageKind.isEnglish(wordContext.language) || LanguageKind.isEnglish(getSecondLanguage(wordContext.language))) && (word.equals("I") || word.startsWith("I'"))) {
 			return word;
 		}
 

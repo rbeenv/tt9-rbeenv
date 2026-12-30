@@ -12,6 +12,7 @@ import java.util.List;
 import io.github.sspanak.tt9.R;
 import io.github.sspanak.tt9.hacks.InputType;
 import io.github.sspanak.tt9.ime.helpers.TextField;
+import io.github.sspanak.tt9.ime.mindreader.lm.LanguageModels;
 import io.github.sspanak.tt9.ime.mindreader.lm.PrefixMatcher;
 import io.github.sspanak.tt9.ime.mindreader.lm.WordRanker;
 import io.github.sspanak.tt9.ime.modes.helpers.AutoTextCase;
@@ -139,7 +140,7 @@ class ModeWords extends ModeCheonjiin {
 
 		try {
 			// The word on the screen could be a correction of the keys that were actually pressed.
-			final String sequence = language.getDigitSequenceForWord(word);
+			final String sequence = getDigitSequence(word);
 			if (sequence.length() == digitSequence.length()) {
 				digitSequence = sequence;
 				keptWord = word;
@@ -147,6 +148,30 @@ class ModeWords extends ModeCheonjiin {
 		} catch (InvalidLanguageCharactersException e) {
 			Logger.d(LOG_TAG, "Not keeping word: '" + word + "'. " + e.getMessage());
 		}
+	}
+
+
+	/**
+	 * The word may be from the other language and have letters that do not exist in the current one,
+	 * such as "también", when English is selected.
+	 */
+	@NonNull
+	private String getDigitSequence(@NonNull String word) throws InvalidLanguageCharactersException {
+		try {
+			return language.getDigitSequenceForWord(word);
+		} catch (InvalidLanguageCharactersException e) {
+			final Language secondLanguage = LanguageModels.getSecondLanguage(language, settings.getEnabledLanguageIds());
+			if (secondLanguage == null) {
+				throw e;
+			}
+			return secondLanguage.getDigitSequenceForWord(word);
+		}
+	}
+
+
+	private boolean isValidWord(@NonNull String word) {
+		final Language secondLanguage = LanguageModels.getSecondLanguage(language, settings.getEnabledLanguageIds());
+		return language.isValidWord(word) || (secondLanguage != null && secondLanguage.isValidWord(word));
 	}
 
 
@@ -193,7 +218,7 @@ class ModeWords extends ModeCheonjiin {
 		final String word = (isTyping() ? visibleWord : "") + letter;
 		final String sequence;
 		try {
-			sequence = language.getDigitSequenceForWord(word);
+			sequence = getDigitSequence(word);
 		} catch (InvalidLanguageCharactersException e) {
 			Logger.d(LOG_TAG, "Not composing: '" + word + "'. " + e.getMessage());
 			return null;
@@ -337,7 +362,7 @@ class ModeWords extends ModeCheonjiin {
 
 		try {
 			reset();
-			digitSequence = language.getDigitSequenceForWord(previousWord);
+			digitSequence = getDigitSequence(previousWord);
 			textCase = new Text(language, previousWord).getTextCase();
 			isRecomposing = true;
 			if (canKeepWord()) {
@@ -441,7 +466,7 @@ class ModeWords extends ModeCheonjiin {
 		}
 
 		try {
-			digitSequence = Characters.getWhitespaces(language).contains(newStem) ? seq.CHARS_0_SEQUENCE : language.getDigitSequenceForWord(newStem);
+			digitSequence = Characters.getWhitespaces(language).contains(newStem) ? seq.CHARS_0_SEQUENCE : getDigitSequence(newStem);
 			isStemFuzzy = !exact;
 			stem = newStem.toLowerCase(language.getLocale());
 
@@ -581,7 +606,7 @@ class ModeWords extends ModeCheonjiin {
 		}
 		stem = "";
 
-		if (currentWord.isEmpty() || !language.isValidWord(currentWord)) {
+		if (currentWord.isEmpty() || !isValidWord(currentWord)) {
 			Logger.i(LOG_TAG, "Current word is empty or invalid. Nothing to accept.");
 			return;
 		}
@@ -596,7 +621,7 @@ class ModeWords extends ModeCheonjiin {
 		}
 
 		try {
-			String currentWordSeq = language.getDigitSequenceForWord(currentWord);
+			String currentWordSeq = getDigitSequence(currentWord);
 
 			// increment the frequency of the given word
 			predictions

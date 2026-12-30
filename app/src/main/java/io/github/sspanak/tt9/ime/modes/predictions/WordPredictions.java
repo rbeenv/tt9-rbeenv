@@ -9,6 +9,7 @@ import java.util.HashMap;
 import io.github.sspanak.tt9.db.DataStore;
 import io.github.sspanak.tt9.db.words.DictionaryWords;
 import io.github.sspanak.tt9.db.words.FuzzyResult;
+import io.github.sspanak.tt9.ime.mindreader.lm.LanguageMix;
 import io.github.sspanak.tt9.ime.mindreader.lm.LanguageModels;
 import io.github.sspanak.tt9.ime.mindreader.lm.LmTokenizer;
 import io.github.sspanak.tt9.ime.mindreader.lm.NextWordModel;
@@ -200,13 +201,14 @@ public class WordPredictions extends Predictions {
 			final HashMap<String, Integer> userWords = ((DictionaryWords) dbWords).userWords;
 			final String before = beforeCursor.toString();
 			final boolean isWholeText = before.length() < SettingsStore.AUTO_ASSISTANCE_BEFORE_TEXT;
-			final int[] context = LmTokenizer.getContext(model, LmTokenizer.removeCurrentWord(before), isWholeText);
+			final NextWordModel secondModel = LanguageModels.get(LanguageModels.getSecondLanguage(language, settings.getEnabledLanguageIds()));
+			final LanguageMix languages = new LanguageMix(model, secondModel, LmTokenizer.removeCurrentWord(before), isWholeText);
 
 			if (!letterPrefix.isEmpty()) {
-				return WordRanker.rankByPrefix(model, context, letterPrefix, dbWords, userWords);
+				return WordRanker.rankByPrefix(languages, letterPrefix, dbWords, userWords);
 			}
 
-			final WordRanker.Result ranked = WordRanker.rank(model, context, sequence, dbWords, userWords, isFuzzyMatchingAllowed());
+			final WordRanker.Result ranked = WordRanker.rank(languages, sequence, dbWords, userWords, isFuzzyMatchingAllowed());
 			final FuzzyResult result = new FuzzyResult(ranked.exactCount);
 			result.addAll(ranked.words);
 			return result;
@@ -389,8 +391,24 @@ public class WordPredictions extends Predictions {
 	 */
 	protected void makeTopWord(String word, String sequence) {
 		if (settings.getPredictTopWords() && !word.equals(lastEnforcedTopWord)) {
-			DataStore.makeTopWord(language, word, sequence);
+			DataStore.makeTopWord(getLanguageOf(word), word, sequence);
 		}
+	}
+
+
+	/**
+	 * TT9 Plus: the word may be from the other language, see LanguageMix.
+	 */
+	@NonNull
+	private Language getLanguageOf(@NonNull String word) {
+		final NextWordModel model = LanguageModels.get(language);
+		if (model == null || model.getId(word) != NextWordModel.UNKNOWN) {
+			return language;
+		}
+
+		final Language secondLanguage = LanguageModels.getSecondLanguage(language, settings.getEnabledLanguageIds());
+		final NextWordModel secondModel = LanguageModels.get(secondLanguage);
+		return secondModel != null && secondModel.getId(word) != NextWordModel.UNKNOWN ? secondLanguage : language;
 	}
 
 

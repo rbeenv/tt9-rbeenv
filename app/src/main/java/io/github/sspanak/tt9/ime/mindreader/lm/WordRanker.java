@@ -29,6 +29,7 @@ public class WordRanker {
 	private static final int MAX_FUZZY = 4;
 	private static final int MAX_COMPLETIONS = 5;
 	private static final int MAX_PREFIX_WORDS = 12;
+	private static final int MAX_OTHER_LANGUAGE = 4;
 
 	// All costs are in 1/16 nat, see NextWordModel.
 	private static final int COMPLETION_COST = 24; // e^-1.5
@@ -61,12 +62,13 @@ public class WordRanker {
 
 
 	/**
+	 * @param languages the models and what is before the word
 	 * @param dbWords   all dictionary words for the sequence, both of the same length and longer ones,
 	 *                  in their default order
 	 * @param userWords which of the above are special for the user, see the USER_WORD_* constants
 	 * @param fuzzy     whether to correct mistyped keys
 	 */
-	public static Result rank(NextWordModel model, int[] context, String sequence, List<String> dbWords, Map<String, Integer> userWords, boolean fuzzy) {
+	public static Result rank(LanguageMix languages, String sequence, List<String> dbWords, Map<String, Integer> userWords, boolean fuzzy) {
 		final Result result = new Result();
 		result.exactCount = dbWords.size();
 
@@ -76,7 +78,7 @@ public class WordRanker {
 		}
 
 		if (sequence.length() == 1) {
-			rankLetters(model, context, dbWords, userWords, result.words);
+			rankLetters(languages, dbWords, userWords, result.words);
 			return result;
 		}
 
@@ -91,16 +93,24 @@ public class WordRanker {
 			if (word.length() > sequence.length()) {
 				longer.add(word);
 			} else {
-				sameLength.add(new Item(word, getWordCost(model, context, word, userWords, sameLength.size()), sameLength.size()));
+				sameLength.add(new Item(word, getWordCost(languages, word, userWords, sameLength.size()), sameLength.size()));
 				seen.add(word.toLowerCase(Locale.ROOT));
 			}
 		}
+		for (NextWordModel.Candidate c : languages.getOtherWords(sequence, MAX_OTHER_LANGUAGE)) {
+			// The dictionary has only the words of the first language. When a word is in both of them, but
+			// it is written differently ("may" and "May"), the more likely one comes first.
+			sameLength.add(new Item(c.word, c.cost, sameLength.size()));
+			seen.add(c.word.toLowerCase(Locale.ROOT));
+		}
 		sort(sameLength);
+		removeRepeated(sameLength);
+		result.exactCount = sameLength.size() + longer.size();
 		if (!sameLength.isEmpty()) {
 			topIsPreferred = userWords.containsKey(sameLength.get(0).word);
 		}
 
-		for (NextWordModel.Candidate c : model.getCompletions(context, sequence, MAX_COMPLETIONS)) {
+		for (NextWordModel.Candidate c : languages.getCompletions(sequence, MAX_COMPLETIONS)) {
 			if (seen.add(c.word.toLowerCase(Locale.ROOT))) {
 				others.add(new Item(c.word, c.cost + COMPLETION_COST, 1000 + others.size()));
 			}
@@ -108,7 +118,7 @@ public class WordRanker {
 
 		Item firstFuzzy = null;
 		if (fuzzy && sequence.length() >= MIN_FUZZY_LENGTH) {
-			for (NextWordModel.Candidate c : model.getFuzzy(context, sequence, MAX_FUZZY)) {
+			for (NextWordModel.Candidate c : languages.getFuzzy(sequence, MAX_FUZZY)) {
 				if (seen.add(c.word.toLowerCase(Locale.ROOT))) {
 					final Item item = new Item(c.word, c.cost, 1000 + others.size());
 					firstFuzzy = firstFuzzy == null ? item : firstFuzzy;
@@ -146,11 +156,11 @@ public class WordRanker {
 	 * TT9 Plus: same as rank(), but the exact letters are known, because they come from the QWERTY keyboard.
 	 * Only words that begin with them are returned.
 	 */
-	public static ArrayList<String> rankByPrefix(NextWordModel model, int[] context, String prefix, List<String> dbWords, Map<String, Integer> userWords) {
+	public static ArrayList<String> rankByPrefix(LanguageMix languages, String prefix, List<String> dbWords, Map<String, Integer> userWords) {
 		final HashSet<String> seen = new HashSet<>();
 		final ArrayList<Item> items = new ArrayList<>();
 
-		for (NextWordModel.Candidate c : model.getWordsWithPrefix(context, prefix, MAX_PREFIX_WORDS)) {
+		for (NextWordModel.Candidate c : languages.getWordsWithPrefix(prefix, MAX_PREFIX_WORDS)) {
 			if (seen.add(c.word.toLowerCase(Locale.ROOT))) {
 				items.add(new Item(c.word, c.cost + getCompletionCost(c.word, prefix), items.size()));
 			}
@@ -158,7 +168,7 @@ public class WordRanker {
 
 		for (String word : dbWords) {
 			if (PrefixMatcher.matches(word, prefix) && seen.add(word.toLowerCase(Locale.ROOT))) {
-				items.add(new Item(word, getWordCost(model, context, word, userWords, items.size()) + getCompletionCost(word, prefix), items.size()));
+				items.add(new Item(word, getWordCost(languages, word, userWords, items.size()) + getCompletionCost(word, prefix), items.size()));
 			}
 		}
 
@@ -177,12 +187,11 @@ public class WordRanker {
 	}
 
 
-	private static void rankLetters(NextWordModel model, int[] context, List<String> dbWords, Map<String, Integer> userWords, ArrayList<String> output) {
+	private static void rankLetters(LanguageMix languages, List<String> dbWords, Map<String, Integer> userWords, ArrayList<String> output) {
 		final ArrayList<Item> letters = new ArrayList<>();
 		for (String letter : dbWords) {
-			final int id = model.getId(letter);
-			final int cost = id == NextWordModel.UNKNOWN ? LETTER_COST : Math.min(model.getCost(context, id), LETTER_COST);
-			letters.add(new Item(letter, cost - getUserBonus(userWords.get(letter)), letters.size()));
+			final int cost = languages.getCost(letter, 0);
+			letters.add(new Item(languages.getSpelling(letter), (cost < 0 ? LETTER_COST : Math.min(cost, LETTER_COST)) - getUserBonus(userWords.get(letter)), letters.size()));
 		}
 		sort(letters);
 		for (Item letter : letters) {
@@ -191,19 +200,15 @@ public class WordRanker {
 	}
 
 
-	private static int getWordCost(NextWordModel model, int[] context, String word, Map<String, Integer> userWords, int order) {
+	private static int getWordCost(LanguageMix languages, String word, Map<String, Integer> userWords, int order) {
 		final Integer userWord = userWords.get(word);
-		final int id = model.getId(word);
-
-		int cost;
-		if (id == NextWordModel.UNKNOWN) {
-			cost = NextWordModel.UNKNOWN_WORD_COST + Math.min(order, 30);
-		} else {
-			cost = model.getCost(context, id) + (word.equals(model.getWord(id)) ? 0 : OTHER_CASE_COST);
+		int cost = languages.getCost(word, OTHER_CASE_COST);
+		if (cost < 0) {
+			cost = NextWordModel.UNKNOWN_WORD_COST + languages.getPrimaryPenalty() + Math.min(order, 30);
 		}
 
 		if (userWord != null) {
-			cost = Math.min(cost, userWord == USER_WORD_CUSTOM ? CUSTOM_WORD_COST : PREFERRED_WORD_COST) - getUserBonus(userWord);
+			cost = Math.min(cost, userWord == USER_WORD_CUSTOM ? CUSTOM_WORD_COST : PREFERRED_WORD_COST + languages.getPrimaryPenalty()) - getUserBonus(userWord);
 		}
 
 		return cost;
@@ -216,6 +221,12 @@ public class WordRanker {
 		}
 
 		return userWord == USER_WORD_TOP ? TOP_BONUS : PREFERRED_BONUS;
+	}
+
+
+	private static void removeRepeated(ArrayList<Item> items) {
+		final HashSet<String> words = new HashSet<>();
+		items.removeIf(item -> !words.add(item.word.toLowerCase(Locale.ROOT)));
 	}
 
 

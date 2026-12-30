@@ -56,7 +56,7 @@ class MainLayoutNumpad extends MainLayoutClassic {
 		// TT9 Plus: there is an extra row with the toolbar, and the text must remain visible
 		if (DeviceInfo.isLandscapeOrientation(tt9)) {
 			final int maxHeight = Math.round(DeviceInfo.getScreenHeight(tt9.getApplicationContext()) * SettingsStore.LANDSCAPE_KEYS_MAX_HEIGHT_RATIO);
-			defaultHeight = Math.min(defaultHeight, Math.round(maxHeight / (4 + SettingsStore.TOOLBAR_KEY_HEIGHT_RATIO)));
+			defaultHeight = Math.min(defaultHeight, Math.round(maxHeight / (4 + getToolbarHeightRatio())));
 		}
 
 		// in case some of the Fn keys are hidden, we need to stretch the rest
@@ -67,6 +67,15 @@ class MainLayoutNumpad extends MainLayoutClassic {
 		final int rfnHeight = rfnCount > 0 ? defaultHeight * 4 / rfnCount : defaultHeight;
 
 		return new int[] {defaultHeight, lfnHeight, rfnHeight};
+	}
+
+
+	/**
+	 * TT9 Plus: the toolbar keys are flatter than the rest, but in landscape, there would be no space for
+	 * the icons and the text, because all keys are already flat.
+	 */
+	private float getToolbarHeightRatio() {
+		return DeviceInfo.isLandscapeOrientation(tt9) ? 1 : SettingsStore.TOOLBAR_KEY_HEIGHT_RATIO;
 	}
 
 
@@ -113,9 +122,9 @@ class MainLayoutNumpad extends MainLayoutClassic {
 			final View wrapper = (View) key.getParent();
 			final View container = wrapper != null ? (View) wrapper.getParent() : null;
 
-			// TT9 Plus: the toolbar keys are flatter than the rest
+			// TT9 Plus
 			if (container != null && container.getId() == R.id.numpad_toolbar) {
-				key.setHeight(Math.round(defaultHeight * SettingsStore.TOOLBAR_KEY_HEIGHT_RATIO));
+				key.setHeight(Math.round(defaultHeight * getToolbarHeightRatio()));
 				continue;
 			}
 
@@ -156,7 +165,7 @@ class MainLayoutNumpad extends MainLayoutClassic {
 	@Override
 	protected int getKeyColumnHeight(int keyHeight) {
 		// TT9 Plus: plus the toolbar row above the keys
-		return keyHeight * 3 + getLastSideKeyHeight(keyHeight) + Math.round(keyHeight * SettingsStore.TOOLBAR_KEY_HEIGHT_RATIO);
+		return keyHeight * 3 + getLastSideKeyHeight(keyHeight) + Math.round(keyHeight * getToolbarHeightRatio());
 	}
 
 

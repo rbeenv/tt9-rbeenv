@@ -79,7 +79,7 @@ class MindReaderContext {
 	 * replaced with MindReaderDictionary.GARBAGE. Existing ones are corrected to the text case in
 	 * the database.
 	 */
-	private void rectifyTokens(@NonNull MindReaderDictionary dictionary, @Nullable NextWordModel model) {
+	private void rectifyTokens(@NonNull MindReaderDictionary dictionary, @Nullable NextWordModel model, @Nullable NextWordModel secondModel) {
 		if (language == null) {
 			return;
 		}
@@ -91,7 +91,8 @@ class MindReaderContext {
 				}
 
 				// all words in the language model are valid, no need to search the database
-				final String modelWord = model != null ? model.getWord(tokens[i]) : null;
+				String modelWord = model != null ? model.getWord(tokens[i]) : null;
+				modelWord = modelWord == null && secondModel != null ? secondModel.getWord(tokens[i]) : modelWord;
 				if (modelWord != null) {
 					tokens[i] = modelWord;
 					continue;
@@ -228,10 +229,10 @@ class MindReaderContext {
 	 * checking the factory words in the database.
 	 */
 	@NonNull
-	String[] tokenize(@NonNull MindReaderDictionary dictionary, @Nullable NextWordModel model) {
+	String[] tokenize(@NonNull MindReaderDictionary dictionary, @Nullable NextWordModel model, @Nullable NextWordModel secondModel) {
 		if (!tokenized) {
 			tokens = ContextTokenizer.tokenize(dictionary, language, raw.toString(), unusedBeforeCursor, MAX_TOKENS);
-			rectifyTokens(dictionary, model);
+			rectifyTokens(dictionary, model, secondModel);
 			tokenized = true;
 		}
 

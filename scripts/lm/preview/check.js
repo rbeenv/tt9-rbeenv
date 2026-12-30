@@ -8,11 +8,19 @@ const KEYS = {
 
 if (mode === 'pack') {
 	const [lang, input, output] = args;
-	fs.writeFileSync(output, JSON.stringify({format: 'tt9-lm-1', lang, keys: KEYS[lang], model: fs.readFileSync(input).toString('base64')}));
+	// the most frequent words of the dictionary that are not in the model, because the preview has no database
+	const bytes = fs.readFileSync(input), read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
+	const known = new Set(bytes.subarray(12, 12 + bytes.readInt32BE(8)).toString().toLowerCase().split('\n'));
+	read(`../data/blocked_${lang}.txt`).toLowerCase().split(/\s+/).forEach(w => known.add(w));
+	const isTypeable = w => w.length > 2 && [...w].every(c => KEYS[lang].join('').toLowerCase().includes(c));
+	const extra = read(`../../../app/languages/dictionaries/${lang}-utf8.csv`).split('\n').map(l => l.trim().split('\t'))
+		.filter(([w]) => isTypeable(w.toLowerCase()) && !known.has(w.toLowerCase())).sort((a, b) => (b[1] || 0) - (a[1] || 0)).slice(0, 25000).map(l => l[0]).join(' ');
+	fs.writeFileSync(output, JSON.stringify({format: 'tt9-lm-1', lang, keys: KEYS[lang], model: bytes.toString('base64'), extra}));
 	process.exit();
 }
 
-const model = require('./lm.js').loadModel(JSON.parse(fs.readFileSync(args[0], 'utf8')));
+// LmEval.java does not have the extra words
+const model = require('./lm.js').loadModel({...JSON.parse(fs.readFileSync(args[0], 'utf8')), extra: ''});
 if (mode === 'cases') {
 	const out = [];
 	const TRICKY = ['', ' ', '¿', 'Hola, ', 'Hola. ', 'hola ¿', '¡¡', 'son las 10:30 ', 'a 3€ ', 'xqzzk ', 'I’m ', "don't ", 'Madrid ', '🙂 ', 'vale 😂 ', 'ok...', 'a-b ', 'foo-', 'camión ', 'cami\u006f\u0301n ', 'uno; dos ', '1º ', 'x2 ', '— ', 'hola?? ', 'ÁRBOL ', 'i '];

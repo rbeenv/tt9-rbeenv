@@ -278,6 +278,11 @@ public class NextWordModel {
 	}
 
 
+	private boolean isName(int id) {
+		return (flags[id - FIRST_WORD] & FLAG_NAME) != 0;
+	}
+
+
 	int getUnigramCost(int id) {
 		return unigramCosts[id - FIRST_WORD] & 0xff;
 	}
@@ -402,7 +407,7 @@ public class NextWordModel {
 	public void setDigits(DigitConverter converter) {
 		final long[] newDigits = new long[words.length];
 		for (int i = 0; i < words.length; i++) {
-			newDigits[i] = isSuggestible(i + FIRST_WORD) ? pack(converter.getDigits(words[i])) : 0;
+			newDigits[i] = isSuggestible(i + FIRST_WORD) || isName(i + FIRST_WORD) ? pack(converter.getDigits(words[i])) : 0;
 		}
 		digits = newDigits;
 	}
@@ -431,6 +436,23 @@ public class NextWordModel {
 
 
 	/**
+	 * TT9 Plus: words for exactly these keys, including proper names.
+	 */
+	List<Candidate> getExact(int[] context, String sequence, int limit) {
+		final long[] allDigits = digits;
+		final long typed = allDigits == null || sequence.length() > MAX_DIGITS ? 0 : pack(sequence);
+		final HashSet<Integer> ids = new HashSet<>();
+		for (int i = 0; typed != 0 && i < allDigits.length; i++) {
+			if (allDigits[i] == typed) {
+				ids.add(i + FIRST_WORD);
+			}
+		}
+
+		return toCandidates(context, ids, limit);
+	}
+
+
+	/**
 	 * Words longer than the given digit sequence, that start with it. Like getNext(), but for a word
 	 * that is already being typed.
 	 */
@@ -449,7 +471,7 @@ public class NextWordModel {
 		for (int n = Math.min(context.length, MAX_CONTEXT); n > 0; n--) {
 			final int c = orders[n].find(context, n);
 			for (int i = c < 0 ? 0 : orders[n].start[c], end = c < 0 ? 0 : orders[n].start[c + 1], found = 0; i < end && found < limit; i++) {
-				if (isCompletion(allDigits[orders[n].next[i] - FIRST_WORD], prefix, shift) && ids.add((int) orders[n].next[i])) {
+				if (isSuggestible(orders[n].next[i]) && isCompletion(allDigits[orders[n].next[i] - FIRST_WORD], prefix, shift) && ids.add((int) orders[n].next[i])) {
 					found++;
 				}
 			}
@@ -457,7 +479,7 @@ public class NextWordModel {
 
 		// ... and what is common in general
 		for (int i = 0, found = 0; i < allDigits.length && found < limit; i++) {
-			if (isCompletion(allDigits[i], prefix, shift)) {
+			if (isSuggestible(i + FIRST_WORD) && isCompletion(allDigits[i], prefix, shift)) {
 				ids.add(i + FIRST_WORD);
 				found++;
 			}
@@ -524,7 +546,7 @@ public class NextWordModel {
 		final ArrayList<Candidate> candidates = new ArrayList<>();
 		for (int i = 0; i < allDigits.length; i++) {
 			final int slip = getSlipCost(typed, allDigits[i]);
-			if (slip > 0) {
+			if (slip > 0 && isSuggestible(i + FIRST_WORD)) {
 				final int id = i + FIRST_WORD;
 				candidates.add(new Candidate(id, words[i], getCost(context, id) + slip));
 			}

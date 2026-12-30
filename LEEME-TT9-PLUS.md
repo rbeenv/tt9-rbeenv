@@ -63,6 +63,10 @@ Fork personal de [Traditional T9](https://github.com/sspanak/tt9) (licencia Apac
    - "Hecho" sustituye a OK: deja el texto como está y cierra el teclado. Manteniéndolo, salta de línea.
    - En horizontal, el teclado pasa a QWERTY (con ñ en español) y en vertical vuelve a T9. Escribe exactamente lo que se pulsa y sugiere palabras más largas o con tilde. Las vocales llevan tilde al mantenerlas. Los números están en "123".
 
+11. **Versión 8**
+   - Español e inglés a la vez, sin cambiar de idioma. El teclado detecta el idioma de lo que ya está escrito y sugiere en ese (`LanguageMix`). El idioma elegido solo decide cuál va primero cuando no hay nada escrito. Hace falta tener los dos activados en los ajustes.
+   - En horizontal, la barra de iconos de los números tiene la misma altura que las teclas, y "Supr" ya no se corta.
+
 ## Resultados (simulación con el diccionario español de TT9)
 
 Palabras comunes con una tecla vecina mal pulsada:

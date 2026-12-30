@@ -185,9 +185,9 @@ public class LmEval {
 
 					ArrayList<String> db = d.length() == 1 ? singleLetters(d) : dbWords(d, 20);
 					List<String> a = v5Fuzzy(d, db);
-					List<String> b = WordRanker.rank(model, NO_CONTEXT, d, db, Map.of(), true).words;
+					List<String> b = WordRanker.rank(new LanguageMix(model, NO_CONTEXT), d, db, Map.of(), true).words;
 					long start = System.nanoTime();
-					List<String> c = WordRanker.rank(model, context, d, db, Map.of(), true).words;
+					List<String> c = WordRanker.rank(new LanguageMix(model, context), d, db, Map.of(), true).words;
 					long took = System.nanoTime() - start;
 					time += took; calls++; max = Math.max(max, took);
 					n++;
@@ -205,7 +205,7 @@ public class LmEval {
 							String part = d.substring(0, k);
 							ArrayList<String> partDb = dbWords(part, 20);
 							if (ka == d.length() && indexOf(v5Fuzzy(part, partDb), s[i]) < 3) ka = k;
-							if (kb == d.length() && indexOf(WordRanker.rank(model, context, part, partDb, Map.of(), true).words, s[i]) < 3) kb = k;
+							if (kb == d.length() && indexOf(WordRanker.rank(new LanguageMix(model, context), part, partDb, Map.of(), true).words, s[i]) < 3) kb = k;
 						}
 						keysV5 += ka;
 						keysNew += kb;
@@ -214,8 +214,8 @@ public class LmEval {
 						ArrayList<String> typoDb = dbWords(typo, 20);
 						nt++;
 						count(t[0], indexOf(v5Fuzzy(typo, typoDb), s[i]), false);
-						count(t[1], indexOf(WordRanker.rank(model, NO_CONTEXT, typo, typoDb, Map.of(), true).words, s[i]), false);
-						count(t[2], indexOf(WordRanker.rank(model, context, typo, typoDb, Map.of(), true).words, s[i]), false);
+						count(t[1], indexOf(WordRanker.rank(new LanguageMix(model, NO_CONTEXT), typo, typoDb, Map.of(), true).words, s[i]), false);
+						count(t[2], indexOf(WordRanker.rank(new LanguageMix(model, context), typo, typoDb, Map.of(), true).words, s[i]), false);
 					}
 				}
 			}
@@ -265,7 +265,7 @@ public class LmEval {
 				List<String> out = new ArrayList<>();
 				String d = p[1].trim();
 				if (d.isEmpty()) for (NextWordModel.Candidate c : model.getNext(context, 8, null)) out.add(c.word + ":" + c.cost);
-				else out = WordRanker.rank(model, context, d, d.length() == 1 ? singleLetters(d) : dictionary.getOrDefault(d, new ArrayList<>()), Map.of(), true).words;
+				else out = WordRanker.rank(new LanguageMix(model, context), d, d.length() == 1 ? singleLetters(d) : dictionary.getOrDefault(d, new ArrayList<>()), Map.of(), true).words;
 				System.out.println(p[0].trim() + " | " + d + " | " + String.join(" ", out.subList(0, Math.min(8, out.size()))));
 			}
 			return;
@@ -289,7 +289,7 @@ public class LmEval {
 					System.out.println(sb.toString().trim());
 				} else {
 					int[] context = LmTokenizer.getContext(model, LmTokenizer.removeCurrentWord(p[0]), true);
-					System.out.println(String.join(" ", WordRanker.rank(model, context, p[1], p[1].length() == 1 ? singleLetters(p[1]) : vocabulary.getOrDefault(p[1], new ArrayList<>()), Map.of(), !p[2].isEmpty()).words));
+					System.out.println(String.join(" ", WordRanker.rank(new LanguageMix(model, context), p[1], p[1].length() == 1 ? singleLetters(p[1]) : vocabulary.getOrDefault(p[1], new ArrayList<>()), Map.of(), !p[2].isEmpty()).words));
 				}
 			}
 			return;
