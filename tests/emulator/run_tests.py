@@ -1564,6 +1564,7 @@ class Runner:
             wanted = ("upgrade",) if suite == "upgrade" else ("setup", suite)
             tests = [x for x in TESTS if x["suite"] in wanted and (not only or only.search(x["name"]) or x["name"] in ("fresh_install_defaults", "predictions_ready", "enable_english_in_settings", "old_release_in_use", "install_over_old_release"))]
             if only and not any(only.search(x["name"]) for x in tests):
+                self.write()
                 continue
             try:
                 self.install(apk)

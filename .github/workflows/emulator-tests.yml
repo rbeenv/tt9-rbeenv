@@ -3,6 +3,7 @@ name: Emulator tests
 # Builds the APK, uses it on an emulator like a person would (tests/emulator/run_tests.py) and puts
 # screenshots, logs and results into the branch "emulator-results". Never publishes a release:
 # that is only done by build-fork.yml, from master.
+# A line "Only-tests: <regular expression>" in the commit message repeats only those tests.
 on:
   push:
     branches:
@@ -127,6 +128,13 @@ jobs:
         pip install --quiet --break-system-packages pillow
         mkdir -p out
 
+    - name: Choose the tests
+      env:
+        MESSAGE: ${{ github.event.head_commit.message }}
+      run: |
+        only=$(printf '%s\n' "$MESSAGE" | sed -n 's/^Only-tests: *\([][A-Za-z0-9_|.*^$()-]*\)$/\1/p' | head -1)
+        echo "TT9_ONLY=$only" >> "$GITHUB_ENV"
+
     # Pixel 5: 1080x2340. google_apis images are rootable, the ones with Play Store are not.
     # The tests themselves never fail this step: see the job "results".
     - name: Run the tests on the emulator
@@ -141,7 +149,7 @@ jobs:
         disk-size: 6000M
         disable-animations: true
         emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
-        script: python3 -u tests/emulator/run_tests.py --suite ${{ matrix.suite }} --apk new.apk --old-apk old.apk --host host.apk --out out --sha ${{ github.sha }} --branch ${{ github.ref_name }} 2>&1 | tee out/run.txt
+        script: python3 -u tests/emulator/run_tests.py --suite ${{ matrix.suite }} --apk new.apk --old-apk old.apk --host host.apk --out out --sha ${{ github.sha }} --branch ${{ github.ref_name }} --only "$TT9_ONLY" 2>&1 | tee out/run.txt
 
     - uses: actions/upload-artifact@v4
       if: always()

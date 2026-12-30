@@ -73,6 +73,16 @@ public class ChatActivity extends Activity {
 
 	void focus(EditText field) {
 		field.requestFocus();
-		field.postDelayed(() -> getSystemService(InputMethodManager.class).showSoftInput(field, 0), 200);
+		showKeyboard(field, 15);
+	}
+
+	/** Until the window has the focus (it takes a while after a rotation), Android ignores the request. */
+	private void showKeyboard(EditText field, int attempts) {
+		field.postDelayed(() -> {
+			boolean accepted = getSystemService(InputMethodManager.class).showSoftInput(field, 0);
+			if (!accepted && attempts > 1 && field.isFocused() && !isDestroyed()) {
+				showKeyboard(field, attempts - 1);
+			}
+		}, 200);
 	}
 }
