@@ -1,0 +1,216 @@
+{
+ "sha": "fff6a76ca274d9c4ac7693edae098d23103447de",
+ "branch": "v6-preview",
+ "device": {
+  "android": "14",
+  "api": "34",
+  "size": "Physical size: 1080x2340",
+  "density": "Physical density: 440",
+  "locale": "es-ES"
+ },
+ "seconds": 158,
+ "counts": {
+  "pass": 5,
+  "fail": 0,
+  "error": 0
+ },
+ "crashes": 0,
+ "tests": [
+  {
+   "name": "fresh_install_defaults",
+   "suite": "features",
+   "feature": null,
+   "status": "pass",
+   "doc": "Fresh install, nothing configured: which languages are there and does the mode key switch them?",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "first_open": {
+     "mode": "T9",
+     "lang": "ES",
+     "status": "[ Cargando / ES… 71% ]",
+     "suggestions": []
+    },
+    "dictionary": {
+     "seconds": 6.1,
+     "progress": [
+      "[ Cargando / ES… 75% ]",
+      "[ Cargando / ES… 87% ]",
+      "[ Cargando / ES… 98% ]",
+      "[ Cargando / ES… 98% ]"
+     ]
+    },
+    "languages_in_prefs": [
+     "453",
+     "628325"
+    ],
+    "mode_key": {
+     "text": "T9",
+     "desc": "Modo de entrada siguiente",
+     "enabled": true
+    },
+    "hold_mode_key": {
+     "before": {
+      "mode": "T9",
+      "lang": "ES",
+      "status": "[ Español ]",
+      "suggestions": []
+     },
+     "after": {
+      "mode": "T9",
+      "lang": "EN",
+      "status": "[ Cargando / EN… 98% ]",
+      "suggestions": []
+     }
+    }
+   },
+   "shots": [
+    "features-fresh_install_defaults-first-open.png",
+    "features-fresh_install_defaults-after-hold.png"
+   ],
+   "seconds": 20.1
+  },
+  {
+   "name": "predictions_ready",
+   "suite": "features",
+   "feature": null,
+   "status": "pass",
+   "doc": "How long after the dictionary has loaded the next word starts to be proposed.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "seconds_after_dictionary": 3.6,
+    "log": []
+   },
+   "shots": [
+    "features-predictions_ready.png"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "name": "enable_english_in_settings",
+   "suite": "features",
+   "feature": null,
+   "status": "pass",
+   "doc": "Settings > Languages: turn English on, like the user did.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "before": [
+     "453",
+     "628325"
+    ],
+    "switch_was_on": true,
+    "summary": [
+     "inglés, 173k palabras (cargado)"
+    ],
+    "after": [
+     "453",
+     "628325"
+    ],
+    "keyboard": {
+     "mode": "T9",
+     "lang": "ES",
+     "status": "[ español ]",
+     "suggestions": []
+    }
+   },
+   "shots": [
+    "features-enable_english_in_settings-list.png",
+    "features-enable_english_in_settings-english-on.png"
+   ],
+   "seconds": 9.0
+  },
+  {
+   "name": "qwerty_typing",
+   "suite": "features",
+   "feature": null,
+   "status": "pass",
+   "doc": "Landscape: all letters, typed exactly as pressed, with suggestions, accents and predictions.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "missing_keys": [],
+    "texts": {
+     "hola": [
+      [
+       "Hola",
+       "Holanda",
+       "Holandés",
+       "Holandesa",
+       "Holandeses",
+       "Holandesas"
+      ],
+      "Hola"
+     ],
+     "after hola": [
+      "a",
+      "tío",
+      "guapa",
+      "por",
+      "que",
+      "de"
+     ],
+     "normal": "Me gusta el pan con ajo y la xilografia",
+     "fast": "Me gusta el pan con ajo y la xilografia",
+     "cancion": [
+      "cancion",
+      "canción",
+      "canciones",
+      "cancionero",
+      "cancioneta"
+     ],
+     "holding e": "bebo café",
+     "deleting": "bebo ca",
+     "continuing casa": [
+      "una casas",
+      [
+       "casas",
+       "casase",
+       "casasteis",
+       "casás"
+      ]
+     ],
+     "comma": "ya voy, ",
+     "shift": "soy Ana"
+    }
+   },
+   "shots": [
+    "features-qwerty_typing-empty.png",
+    "features-qwerty_typing-word.png",
+    "features-qwerty_typing-next.png"
+   ],
+   "seconds": 53.6
+  },
+  {
+   "name": "qwerty_switching",
+   "suite": "features",
+   "feature": null,
+   "status": "pass",
+   "doc": "From QWERTY to the numbers, the symbols and English; and T9 comes back in portrait.",
+   "failures": [],
+   "traceback": null,
+   "notes": {
+    "english_with_spanish": [
+     "en",
+     "English",
+     "England",
+     "enough",
+     "end"
+    ],
+    "dont": [
+     "dont",
+     "don't"
+    ]
+   },
+   "shots": [
+    "features-qwerty_switching-numbers.png",
+    "features-qwerty_switching-symbols.png",
+    "features-qwerty_switching-two-languages.png",
+    "features-qwerty_switching-english.png",
+    "features-qwerty_switching-portrait.png"
+   ],
+   "seconds": 38.2
+  }
+ ]
+}
