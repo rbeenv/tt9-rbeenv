@@ -8,6 +8,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 
 import io.github.sspanak.tt9.hacks.InputType;
+import io.github.sspanak.tt9.ime.helpers.InputConnectionAsync;
 import io.github.sspanak.tt9.ime.helpers.TextField;
 import io.github.sspanak.tt9.ime.modes.helpers.AutoSpace;
 import io.github.sspanak.tt9.ime.modes.helpers.Cheonjiin;
@@ -103,8 +104,14 @@ public class ModeCheonjiin extends InputMode {
 
 	public void setSurroundingText(@NonNull String[] surroundingChars) {
 		if (surroundingChars.length > 1) {
-			beforeCursor = new Text(language, surroundingChars[0]);
-			afterCursor = new Text(language, surroundingChars[1]);
+			// TT9 Plus: when the app is too slow to answer, the text from the previous key is almost the same,
+			// and much better than nothing for guessing the word and its language.
+			if (!InputConnectionAsync.TIMEOUT_SENTINEL.equals(surroundingChars[0])) {
+				beforeCursor = new Text(language, surroundingChars[0]);
+			}
+			if (!InputConnectionAsync.TIMEOUT_SENTINEL.equals(surroundingChars[1])) {
+				afterCursor = new Text(language, surroundingChars[1]);
+			}
 		}
 	}
 

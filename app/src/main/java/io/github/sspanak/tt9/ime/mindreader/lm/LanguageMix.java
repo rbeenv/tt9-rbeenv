@@ -20,6 +20,11 @@ public class LanguageMix {
 	private static final double PRIMARY_LANGUAGE = 0.9;
 	/** How probable it is for every next word to be in the other language */
 	private static final double SWITCH = 0.03;
+	/**
+	 * When nothing is typed yet, there is no evidence for the other language, so its words are only noise
+	 * ("and" after "estoy hasta los"), unless both languages are about equally probable.
+	 */
+	private static final int NEXT_WORD_PENALTY = 2;
 
 	private static final class Part {
 		final NextWordModel model;
@@ -144,12 +149,12 @@ public class LanguageMix {
 
 	/** The most likely next words, see NextWordModel.getNext() */
 	public List<NextWordModel.Candidate> getNext(int limit, String firstLetters) {
-		return search(limit, (model, context) -> model.getNext(context, limit, firstLetters));
+		return search(limit, NEXT_WORD_PENALTY, (model, context) -> model.getNext(context, limit, firstLetters));
 	}
 
 
 	List<NextWordModel.Candidate> getCompletions(String sequence, int limit) {
-		return search(limit, (model, context) -> model.getCompletions(context, sequence, limit));
+		return search(limit, 1, (model, context) -> model.getCompletions(context, sequence, limit));
 	}
 
 
@@ -167,11 +172,11 @@ public class LanguageMix {
 
 
 	List<NextWordModel.Candidate> getWordsWithPrefix(String prefix, int limit) {
-		return search(limit, (model, context) -> model.getWordsWithPrefix(context, prefix, limit));
+		return search(limit, 1, (model, context) -> model.getWordsWithPrefix(context, prefix, limit));
 	}
 
 
-	private List<NextWordModel.Candidate> search(int limit, Search search) {
+	private List<NextWordModel.Candidate> search(int limit, int penaltyFactor, Search search) {
 		if (parts.size() == 1) {
 			return search.run(parts.get(0).model, parts.get(0).context);
 		}
@@ -179,7 +184,7 @@ public class LanguageMix {
 		final HashMap<String, NextWordModel.Candidate> best = new HashMap<>();
 		for (Part part : parts) {
 			for (NextWordModel.Candidate c : search.run(part.model, part.context)) {
-				final NextWordModel.Candidate found = new NextWordModel.Candidate(c.id, c.word, c.cost + part.penalty);
+				final NextWordModel.Candidate found = new NextWordModel.Candidate(c.id, c.word, c.cost + penaltyFactor * part.penalty);
 				best.merge(c.word.toLowerCase(Locale.ROOT), found, (a, b) -> b.cost < a.cost ? b : a);
 			}
 		}

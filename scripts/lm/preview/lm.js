@@ -20,7 +20,7 @@
 	const MAX_FUZZY = 4, MIN_FUZZY_LENGTH = 3, MAX_COMPLETIONS = 5;
 	const UNKNOWN_WORD_COST = 288, COMPLETION_COST = 24, LETTER_COST = 140, OTHER_CASE_COST = 24, SIDE_SLIP_COST = 80, DIAGONAL_SLIP_COST = 104;
 
-	const MAX_OTHER_LANGUAGE = 4, PRIMARY_LANGUAGE = 0.9, SWITCH = 0.03;
+	const MAX_OTHER_LANGUAGE = 4, PRIMARY_LANGUAGE = 0.9, SWITCH = 0.03, NEXT_WORD_PENALTY = 2;
 
 	const LETTER = /^\p{L}$/u, DIGIT = /^\p{Nd}$/u, SPACE = /^\s$/u;
 	const isLetter = c => c !== undefined && LETTER.test(c);
@@ -257,11 +257,11 @@
 			return this.models.map((model, i) => ({model, context: contexts[i], penalty: Math.round(-16 * Math.log(i ? 1 - p : p))}));
 		}
 
-		search(parts, limit, run) {
+		search(parts, limit, run, penaltyFactor = 1) {
 			const best = new Map();
 			for (const {model, context, penalty} of parts) {
 				for (const c of run(model, context)) {
-					const key = c.word.toLowerCase(), cost = c.cost + penalty;
+					const key = c.word.toLowerCase(), cost = c.cost + penaltyFactor * penalty;
 					if (!best.has(key) || cost < best.get(key).cost) best.set(key, {id: c.id, word: c.word, cost});
 				}
 			}
@@ -276,7 +276,7 @@
 		}
 
 		next(prevWords, k = 8, firstLetters = null) {
-			return this.search(this.getParts(prevWords), k, (m, c) => m.getNext(c, k, firstLetters)).map(c => c.word);
+			return this.search(this.getParts(prevWords), k, (m, c) => m.getNext(c, k, firstLetters), NEXT_WORD_PENALTY).map(c => c.word);
 		}
 
 		/** WordRanker.rankByPrefix(): the words that begin with these letters, for the QWERTY keyboard */
